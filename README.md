@@ -25,8 +25,11 @@ Use Node.js 22.22+ and pnpm 12. The local browser monitoring package resolves
 from `../yukino-sentry/sentry`. Keep optional dependencies enabled for CodeGraph's
 native platform package.
 
+Start PostgreSQL and set `DATABASE_URL` in `.env` before initializing the schema.
+
 ```sh
 pnpm install
+pnpm db:push
 pnpm db:generate
 pnpm dev
 ```
@@ -60,6 +63,8 @@ and starts the optional DevFlow sync loop on startup.
 TanStack Start regenerates `src/routeTree.gen.ts` when route files change.
 Against a running server, `pnpm test:runtime` verifies SSR, metadata, APIs and SSE.
 Set `APP_URL` to verify a server on a different port.
+After `pnpm build`, `pnpm exec tsx tests/nitro-startup.smoke.ts` verifies that
+operational probes respond during startup indexing.
 
 ### CodeGraph
 

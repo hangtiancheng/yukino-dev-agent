@@ -172,7 +172,24 @@ export async function previewChunks(
   return { total: parts.length, chunks: parts.slice(0, limit) };
 }
 
-export async function indexDataDir(): Promise<void> {
+let initialIndex: Promise<void> | undefined;
+
+export function getInitialKnowledgeIndex() {
+  return initialIndex;
+}
+
+export function startInitialKnowledgeIndex() {
+  initialIndex ??= indexDataDir()
+    .catch((error: unknown) => {
+      console.error("[startup] knowledge indexing failed:", error);
+    })
+    .finally(() => {
+      initialIndex = undefined;
+    });
+  return initialIndex;
+}
+
+async function indexDataDir(): Promise<void> {
   const dir = path.resolve(config.fileDir);
   let entries;
   try {

@@ -1,6 +1,6 @@
 import { definePlugin } from "nitro";
 
-import { indexDataDir } from "@/server/ai/pipelines/knowledge-index";
+import { startInitialKnowledgeIndex } from "@/server/ai/pipelines/knowledge-index";
 import { prisma } from "@/server/db";
 import {
   startAutoSyncLoop,
@@ -12,21 +12,40 @@ import {
   shutdownObservability,
 } from "@/server/observability";
 
-export default definePlugin(async (app) => {
+const operationalPaths = new Set([
+  "/api/ready",
+  "/api/config_check",
+  "/api/metrics",
+  "/api/log",
+]);
+
+export default definePlugin((app) => {
   initObservability();
+
+  const indexing = startInitialKnowledgeIndex();
+  // Keep diagnostics reachable while application APIs wait for the initial index.
+  const releaseRequests = app.hooks.hook("request", (event) => {
+    const pathname = new URL(event.req.url).pathname.replace(/\/$/, "");
+    if (pathname.startsWith("/api/") && !operationalPaths.has(pathname)) {
+      return indexing;
+    }
+  });
+  let closing = false;
+  void indexing.then(() => {
+    releaseRequests();
+    if (!closing) {
+      startAutoSyncLoop();
+    }
+  });
+
   app.hooks.hook("close", async () => {
+    closing = true;
     stopAutoSyncLoop();
+    await indexing;
     await Promise.all([
       prisma.$disconnect(),
       closeMilvus(),
       shutdownObservability(),
     ]);
   });
-
-  try {
-    await indexDataDir();
-  } catch (error) {
-    console.error("[startup] knowledge indexing failed:", error);
-  }
-  startAutoSyncLoop();
 });

@@ -33,4 +33,9 @@ async function POST(request: Request) {
   });
 }
 
-export default defineApiRoute({ POST }, { cors: true });
+// The browser reporter probes the endpoint after a failed delivery.
+function HEAD() {
+  return new Response(null, { status: 204 });
+}
+
+export default defineApiRoute({ POST, HEAD }, { cors: true });

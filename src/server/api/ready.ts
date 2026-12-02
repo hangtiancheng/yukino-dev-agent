@@ -1,4 +1,5 @@
 import { probeAlertSources } from "@/server/ai/alerts";
+import { getInitialKnowledgeIndex } from "@/server/ai/pipelines/knowledge-index";
 import { config } from "@/server/config";
 import { prisma } from "@/server/db";
 import { getTranslations } from "@/server/http/i18n";
@@ -57,6 +58,26 @@ async function check(
 
 async function GET() {
   const t = getTranslations("api.oncall");
+
+  if (getInitialKnowledgeIndex()) {
+    return Response.json(
+      {
+        message: t("readinessDegraded"),
+        data: {
+          status: "degraded",
+          checks: [
+            {
+              name: "knowledgeIndex",
+              ok: false,
+              latencyMs: 0,
+              detail: "initial knowledge indexing in progress",
+            },
+          ],
+        },
+      },
+      { status: 503 },
+    );
+  }
 
   const database = await check("database", async () => {
     await prisma.$queryRaw`SELECT 1`;

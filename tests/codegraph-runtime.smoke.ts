@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { constants } from "node:fs";
-import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
@@ -14,15 +13,11 @@ const execFileAsync = promisify(execFile);
 const root = process.cwd();
 const isolated = await mkdtemp(path.join(os.tmpdir(), "codegraph-runtime-"));
 try {
+  const runtime = path.join(isolated, "codegraph-runtime");
   await execFileAsync(
     process.execPath,
-    ["scripts/prepare-codegraph-runtime.mjs"],
+    ["scripts/prepare-codegraph-runtime.mjs", isolated],
     { cwd: root },
-  );
-  await cp(
-    path.join(root, "generated/codegraph-runtime"),
-    path.join(isolated, "runtime"),
-    { recursive: true, mode: constants.COPYFILE_FICLONE },
   );
   const source = path.join(isolated, "source");
   await mkdir(source);
@@ -34,7 +29,7 @@ try {
     (resolve, reject) => {
       const child = execFile(
         process.execPath,
-        ["--liftoff-only", path.join(isolated, "runtime/codegraph-worker.mjs")],
+        ["--liftoff-only", path.join(runtime, "codegraph-worker.mjs")],
         {
           cwd: isolated,
           timeout: 60_000,
@@ -70,7 +65,7 @@ try {
   assert.equal(result.data.status.stale, false);
   assert.ok(result.data.status.nodeCount >= 3);
   console.log(
-    "CodeGraph runtime: copied artifact indexes source without project node_modules, pnpm links or a user bundle cache",
+    "CodeGraph runtime: isolated artifact indexes source without project node_modules, pnpm links or a user bundle cache",
   );
 } finally {
   await rm(isolated, { recursive: true, force: true });

@@ -6,7 +6,7 @@ import { requestLocale } from "./i18n";
 import { LOCALE_COOKIE } from "@/lib/i18n/config";
 import { resolveLocale } from "@/lib/i18n/negotiate";
 
-type ApiMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+type ApiMethod = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "DELETE";
 type ApiMethods<Param extends string> = Partial<
   Record<
     ApiMethod,
@@ -25,6 +25,7 @@ interface ApiOptions<Param extends string> {
 function isApiMethod(method: string): method is ApiMethod {
   return (
     method === "GET" ||
+    method === "HEAD" ||
     method === "POST" ||
     method === "PUT" ||
     method === "PATCH" ||
@@ -38,29 +39,33 @@ export function defineApiRoute<const Param extends string = never>(
 ) {
   const allow = [
     ...Object.keys(methods),
-    ...(methods.GET ? ["HEAD"] : []),
+    ...(methods.GET && !methods.HEAD ? ["HEAD"] : []),
     "OPTIONS",
   ].join(", ");
 
   return defineHandler(async (event) => {
     const request = event.req;
     if (cors) {
-      event.res.headers.set("Access-Control-Allow-Origin", "*");
-      event.res.headers.set("Access-Control-Allow-Methods", allow);
-      event.res.headers.set(
-        "Access-Control-Allow-Headers",
-        cors === "admin"
-          ? "Content-Type, Authorization, x-admin-token"
-          : "Content-Type",
-      );
+      for (const headers of [event.res.headers, event.res.errHeaders]) {
+        headers.set("Access-Control-Allow-Origin", "*");
+        headers.set("Access-Control-Allow-Methods", allow);
+        headers.set(
+          "Access-Control-Allow-Headers",
+          cors === "admin"
+            ? "Content-Type, Authorization, x-admin-token"
+            : "Content-Type",
+        );
+      }
     }
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: { Allow: allow } });
     }
 
-    const method = request.method === "HEAD" ? "GET" : request.method;
-    const handler = isApiMethod(method) ? methods[method] : undefined;
+    const { method } = request;
+    const handler = isApiMethod(method)
+      ? (methods[method] ?? (method === "HEAD" ? methods.GET : undefined))
+      : undefined;
     if (!handler) {
       return Response.json(
         { message: "Method Not Allowed", data: null },
@@ -70,14 +75,19 @@ export function defineApiRoute<const Param extends string = never>(
 
     const routeParams: Record<string, string> = {};
     for (const name of params) {
-      const value = getRouterParam(event, name, { decode: true });
-      if (value === undefined) {
-        return Response.json(
-          { message: "Invalid route parameter", data: null },
-          { status: 400 },
-        );
+      try {
+        const value = getRouterParam(event, name);
+        if (value !== undefined) {
+          routeParams[name] = decodeURIComponent(value);
+          continue;
+        }
+      } catch {
+        // Fall through to the same validation response for invalid escapes.
       }
-      routeParams[name] = value;
+      return Response.json(
+        { message: "Invalid route parameter", data: null },
+        { status: 400 },
+      );
     }
 
     const locale = resolveLocale(

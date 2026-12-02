@@ -24,10 +24,12 @@ const platformRoot = path.dirname(
 );
 const sdkRoot = path.dirname(sdkManifest);
 const zodRoot = path.dirname(loadPackage.resolve("zod/package.json"));
-const generated = path.join(root, "generated");
-await mkdir(generated, { recursive: true });
-const staging = await mkdtemp(path.join(generated, ".codegraph-runtime-"));
-const target = path.join(generated, "codegraph-runtime");
+const targetParent = path.resolve(
+  process.argv[2] ?? path.join(root, "generated"),
+);
+const target = path.join(targetParent, "codegraph-runtime");
+await mkdir(targetParent, { recursive: true });
+const staging = await mkdtemp(path.join(targetParent, ".codegraph-runtime-"));
 const copyOptions = {
   recursive: true,
   dereference: true,

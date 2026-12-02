@@ -11,7 +11,9 @@ const streamRequestSchema = z.object({
 });
 
 async function POST(request: Request) {
-  const parsed = streamRequestSchema.safeParse(await request.json());
+  const parsed = streamRequestSchema.safeParse(
+    await request.json().catch(() => null),
+  );
   if (!parsed.success) {
     const t = getTranslations("api.oncall");
     return Response.json(

@@ -77,6 +77,24 @@ assert.match(
 
 const unsupported = await request("/api/metrics", { method: "POST" });
 assert.equal(unsupported.status, 405);
+assert.equal(unsupported.headers.get("access-control-allow-origin"), "*");
+
+const reporterProbe = await request("/api/log", { method: "HEAD" });
+assert.equal(reporterProbe.status, 204);
+assert.equal(reporterProbe.headers.get("access-control-allow-origin"), "*");
+assert.equal(await reporterProbe.text(), "");
+
+const invalidChat = await request("/api/chat_stream", {
+  method: "POST",
+  body: "{",
+  headers: { cookie: "yukino_locale=zh-CN", "accept-language": "en" },
+});
+assert.equal(invalidChat.status, 400);
+assert.equal(invalidChat.headers.get("access-control-allow-origin"), "*");
+assert.equal(
+  envelope.parse(await invalidChat.json()).message,
+  zhCN.api.oncall.missingIdOrQuestion,
+);
 
 const form = new FormData();
 form.append("file", new File(["runtime smoke"], "sample.bin"));
@@ -96,6 +114,7 @@ const denied = await request("/api/prompts", {
   headers: { "content-type": "application/json" },
 });
 assert.ok([401, 403].includes(denied.status));
+assert.equal(denied.headers.get("access-control-allow-origin"), "*");
 await denied.json();
 
 await Promise.all(

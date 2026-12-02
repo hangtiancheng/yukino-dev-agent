@@ -34,8 +34,39 @@ export const Route = createRootRoute({
       ],
       links: [
         { rel: "stylesheet", href: stylesheet },
-        { rel: "icon", href: "/favicon.ico" },
+        {
+          rel: "icon",
+          href: "/h-mark.svg",
+          type: "image/svg+xml",
+          media: "(prefers-color-scheme: light)",
+        },
+        {
+          rel: "icon",
+          href: "/h-icon.svg",
+          type: "image/svg+xml",
+          media: "(prefers-color-scheme: dark)",
+        },
+        {
+          rel: "icon",
+          href: "/h-mark.png",
+          type: "image/png",
+          sizes: "1024x1024",
+          media: "(prefers-color-scheme: light)",
+        },
+        {
+          rel: "icon",
+          href: "/h-icon.png",
+          type: "image/png",
+          sizes: "1024x1024",
+          media: "(prefers-color-scheme: dark)",
+        },
+        {
+          rel: "apple-touch-icon",
+          href: "/apple-touch-icon-180x180.png",
+          sizes: "180x180",
+        },
       ],
+      scripts: [{ src: "/theme-icon.js" }],
     };
   },
   component: Outlet,
