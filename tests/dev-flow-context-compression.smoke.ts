@@ -11,7 +11,7 @@ import {
   RUN_EVENT_OUTPUT_CHARS,
   pushRunEvent,
   toRunEvent,
-} from "@/lib/ai/aiops-run";
+} from "@/server/ai/aiops-run";
 import {
   COMPACT_BOUNDARY_SUBTYPE,
   buildCompactionSummaryPayload,
@@ -31,7 +31,7 @@ import {
   thresholdsForWindow,
   extractRelevantSnippet,
   compressRetrievalResults,
-} from "@/lib/dev-flow/context-compression";
+} from "@/server/dev-flow/context-compression";
 
 function checkModelWindows() {
   assert.equal(normalizeModelName("openai/gpt-4o-2024-05-13"), "gpt-4o");

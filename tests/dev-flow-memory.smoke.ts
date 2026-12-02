@@ -5,7 +5,7 @@ import {
   dedupeCitations,
   knowledgeCitations,
   projectDocCitations,
-} from "@/lib/dev-flow/agents/chat";
+} from "@/server/dev-flow/agents/chat";
 import {
   MEMORY_CONTEXT_LIMITS,
   MEMORY_LIST_LIMITS,
@@ -23,7 +23,7 @@ import {
   shouldSeal,
   uniquePreserveOrder,
   type MemorySnapshot,
-} from "@/lib/dev-flow/memory";
+} from "@/server/dev-flow/memory";
 
 {
   assert.equal(clipToTokenBudget("", 100), "");
@@ -287,9 +287,9 @@ import {
 console.log("dev-flow-memory smoke: all offline checks passed");
 
 if (process.env.DEV_FLOW_MEMORY_SMOKE_PG === "1") {
-  const { prisma } = await import("@/lib/db");
+  const { prisma } = await import("@/server/db");
   const { ensureConversation, appendMessage } =
-    await import("@/lib/dev-flow/conversations");
+    await import("@/server/dev-flow/conversations");
   const {
     approveMemoryCandidate,
     getRepoMemoryOverview,
@@ -299,7 +299,7 @@ if (process.env.DEV_FLOW_MEMORY_SMOKE_PG === "1") {
     proposeMemoryCandidate,
     rejectMemoryCandidate,
     sealConversation,
-  } = await import("@/lib/dev-flow/memory");
+  } = await import("@/server/dev-flow/memory");
 
   const suffix = Date.now().toString(36);
   const repo = await prisma.repository.create({

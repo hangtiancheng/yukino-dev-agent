@@ -3,20 +3,20 @@ import assert from "node:assert/strict";
 import {
   FeedbackListQuerySchema,
   FeedbackUpsertSchema,
-} from "@/lib/ai/feedback";
-import { parseRerankResults } from "@/lib/ai/rerank";
-import { evidenceCitations } from "@/lib/dev-flow/agents/chat";
+} from "@/server/ai/feedback";
+import { parseRerankResults } from "@/server/ai/rerank";
+import { evidenceCitations } from "@/server/dev-flow/agents/chat";
 import {
   MemorySearchQuerySchema,
   RecallEventListQuerySchema,
-} from "@/lib/dev-flow/memory";
+} from "@/server/dev-flow/memory";
 import {
   applyScoreThreshold,
   evaluateAnswerGate,
   KB_CONFIG_FALLBACK,
   strongQuerySignals,
-} from "@/lib/dev-flow/rag";
-import { sanitizeCiLog } from "@/lib/dev-flow/sanitize";
+} from "@/server/dev-flow/rag";
+import { sanitizeCiLog } from "@/server/dev-flow/sanitize";
 
 function checkSanitize() {
   const raw = [

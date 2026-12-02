@@ -4,9 +4,10 @@
 
 **An AI OnCall assistant — RAG chat, interactive A2UI surfaces, and a plan-execute-replan AI Ops pipeline for alert analysis, all with first-party Prometheus monitoring.**
 
-Built on Next.js 16 + AI SDK, with Milvus for hybrid vector search (dense + native BM25, RRF-fused) and an inlined A2UI shadcn catalog (`catalog/` + `components/ui/`) for LLM-generated UI.
+Built on TanStack Start, Nitro and the AI SDK, with Milvus for hybrid vector search (dense + native BM25, RRF-fused) and an inlined A2UI shadcn catalog (`src/features/oncall/catalog/` + `src/components/ui/`) for LLM-generated UI.
 
-![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white)
+[![TanStack Start](https://img.shields.io/badge/TanStack-Start-ef4444)](https://tanstack.com/start)
+[![Nitro](https://img.shields.io/badge/Nitro-Node-1b2938)](https://nitro.build)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Milvus](https://img.shields.io/badge/Milvus-vector_DB-00A1E0?logo=milvus&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Prometheus-monitoring-E6522C?logo=prometheus&logoColor=white)
@@ -18,10 +19,50 @@ Built on Next.js 16 + AI SDK, with Milvus for hybrid vector search (dense + nati
 
 ## setup
 
-### Runtime and CodeGraph
+### Development and deployment
 
-Use Node.js 22.13+ and install with `pnpm install` (keep optional dependencies
-so the matching `@colbymchenry/codegraph-<platform>-<arch>` bundle is installed).
+Use Node.js 22.22+ and pnpm 12. The local browser monitoring package resolves
+from `../yukino-sentry/sentry`. Keep optional dependencies enabled for CodeGraph's
+native platform package.
+
+```sh
+pnpm install
+pnpm db:generate
+pnpm dev
+```
+
+Vite serves the app at `http://127.0.0.1:3000`. Use `pnpm dev --host 0.0.0.0` to
+expose the development server on your network.
+
+```sh
+pnpm build
+HOST=0.0.0.0 PORT=3000 pnpm start
+```
+
+Deploy the entire `.output/` directory to a matching OS and architecture and run
+`node .output/server/index.mjs`. Set runtime environment variables in the
+deployment or put `.env` in the working directory. Supply persistent writable
+storage for `FILE_DIR` (seed it with `data/docs/` for the bundled runbooks) and
+`DEV_FLOW_REPO_CHECKOUT_DIR`. The artifact includes DevFlow's built-in skill playbooks
+and the native CodeGraph worker. Nitro initializes tracing, indexes `FILE_DIR`,
+and starts the optional DevFlow sync loop on startup.
+
+### Source layout
+
+| Path                                             | Responsibility                                                        |
+| ------------------------------------------------ | --------------------------------------------------------------------- |
+| `src/routes/`, `src/router.tsx`                  | TanStack Start document, route definitions and nested layouts         |
+| `src/features/oncall/`, `src/features/dev-flow/` | Product pages, components and feature-specific browser code           |
+| `src/components/`, `src/lib/`                    | Shared UI, contracts, formatting and localization                     |
+| `src/server/api/`, `src/server/http/`            | Nitro file-based endpoints, HTTP helpers and SSE                      |
+| `src/server/`                                    | Server-only services, persistence, AI pipelines and lifecycle plugins |
+
+TanStack Start regenerates `src/routeTree.gen.ts` when route files change.
+Against a running server, `pnpm test:runtime` verifies SSR, metadata, APIs and SSE.
+Set `APP_URL` to verify a server on a different port.
+
+### CodeGraph
+
 Code graphs use [CodeGraph](https://github.com/colbymchenry/codegraph) 1.6.2,
 with native AST extraction and resolved symbol identities. Each checkout owns
 `.codegraph/codegraph.db`; no graph rows are stored in PostgreSQL.
@@ -55,9 +96,8 @@ For databases with no connected checkouts to migrate, the focused SQL in
 obsolete tables (`pnpm exec prisma db execute --file <that-file>`). The SQL is
 not a full schema baseline. Run `pnpm db:generate` after updating the schema.
 Indexes require persistent writable checkout storage and `git` on PATH.
-`pnpm build` prepares and traces a self-contained worker runtime under
-`generated/codegraph-runtime`, so production workers do not depend on pnpm
-symlinks or a user-level CodeGraph cache.
+`pnpm build` ships the worker and its dependencies under
+`.output/server/codegraph-runtime`.
 
 Verify the actual engine offline with
 `pnpm exec tsx tests/dev-flow-code-graph.smoke.ts`.
@@ -70,7 +110,7 @@ Copy `.env.example` to `.env` and fill in the API keys. The chat defaults match
 `qwen3.7-text-embedding-flash` at the Aliyun endpoint in `.env.example`, with
 `EMBEDDING_PROVIDER=openai` and a separate `OPENAI_EMBEDDING_API_KEY`.
 Credentials belong only in the git-ignored `.env`; the application reads `.env`
-and `lib/config.ts`, without loading a personal YAML config at runtime.
+and `src/server/config.ts`, without loading a personal YAML config at runtime.
 
 ### Milvus (Vector DB)
 
@@ -106,7 +146,7 @@ The Homebrew config at `/opt/homebrew/etc/prometheus.yml` matches the repo copy 
 
 Prometheus runs without `--web.enable-lifecycle`, so `POST /-/reload` returns 403 — apply rule changes with `brew services restart prometheus`.
 
-Prometheus port: `9090`. Grafana port: `3000` (`3000` under Docker is the Next.js dev server). Credentials: admin / pass.
+Prometheus uses port `9090`. The app uses port `3000` by default. Configure a separate port for Grafana when both run on the same host.
 
 ## APIs
 
@@ -129,9 +169,9 @@ Prometheus port: `9090`. Grafana port: `3000` (`3000` under Docker is the Next.j
 
 ## Monitoring
 
-Pipeline: yukino-sentry browser SDK → `POST /api/log` → `lib/metrics.ts` (prom-client) → `GET /api/metrics` → Prometheus.
+Pipeline: yukino-sentry browser SDK → `POST /api/log` → `src/server/metrics.ts` (prom-client) → `GET /api/metrics` → Prometheus.
 
-`lib/metrics.ts` covers every SDK report type except ScreenRecord (errors and framework crashes, resource failures, HTTP, web vitals, navigation and resource timing, long tasks, browser memory, clicks, exposure, white screen, page views and dwell, custom events) plus Node/V8 runtime metrics that prom-client defaults omit — `heap_size_limit`, heap-used ratio, detached contexts, code and bytecode size, array buffers, event loop utilization, page faults and context switches.
+`src/server/metrics.ts` covers every SDK report type except ScreenRecord (errors and framework crashes, resource failures, HTTP, web vitals, navigation and resource timing, long tasks, browser memory, clicks, exposure, white screen, page views and dwell, custom events) plus Node/V8 runtime metrics that prom-client defaults omit — `heap_size_limit`, heap-used ratio, detached contexts, code and bytecode size, array buffers, event loop utilization, page faults and context switches.
 
 Browser-supplied label values are capped at 50 distinct values each, collapsing to `other`, so a bad deploy cannot explode the series count.
 
@@ -141,13 +181,13 @@ Alert rules are in `prometheus.rules.yml`. Alert names are a contract: the AI Op
 promtool check rules prometheus.rules.yml
 ```
 
-`lib/metrics.ts` caches its registry on `globalThis`, so editing it requires a dev-server restart rather than relying on HMR.
+`src/server/metrics.ts` caches its registry on `globalThis`, so editing it requires a dev-server restart rather than relying on HMR.
 
 ## Prompts
 
 ### Chat System Prompt
 
-source: `lib/ai/pipelines/chat.ts` L54-81
+source: `src/server/ai/pipelines/chat.ts` L54-81
 
 ```md
 # Role: Conversational Assistant
@@ -189,9 +229,9 @@ source: `lib/ai/pipelines/chat.ts` L54-81
 
 ### A2UI Prompt Section
 
-source: `lib/ai/a2ui/prompt.ts`
+source: `src/server/ai/a2ui/prompt.ts`
 
-Embedded into the chat system prompt and the uiify system prompt. Assembled by `generateSystemPrompt("direct-json", ...)` from `lib/a2ui/prompt` against the shadcn catalog (with `removeStrictValidation` applied): role + SDK workflow rules + app-specific rules + the full A2UI JSON schema contract (server-to-client, common types, catalog) + 3 few-shot examples (alert list, metrics report, silence form) generated by builder functions.
+Embedded into the chat system prompt and the uiify system prompt. Assembled by `generateSystemPrompt("direct-json", ...)` from `src/server/a2ui/prompt` against the shadcn catalog (with `removeStrictValidation` applied): role + SDK workflow rules + app-specific rules + the full A2UI JSON schema contract (server-to-client, common types, catalog) + 3 few-shot examples (alert list, metrics report, silence form) generated by builder functions.
 
 ```md
 ## Interactive UI (A2UI v0.9)
@@ -232,13 +272,13 @@ validate against the schema, root component first, parents before children>
 
 ### A2UI Action Update (System + User)
 
-source: `lib/ai/a2ui/prompt.ts` (`A2UI_ACTION_SYSTEM_PROMPT`, `buildA2uiActionPrompt`) + `lib/ai/a2ui/action.ts`
+source: `src/server/ai/a2ui/prompt.ts` (`A2UI_ACTION_SYSTEM_PROMPT`, `buildA2uiActionPrompt`) + `src/server/ai/a2ui/action.ts`
 
 Surface actions are NOT sent as user chat messages. `A2uiView` reports the raw action (`onRawAction`), the client POSTs `{ action, a2ui }` (the action payload plus the owning surface's full message list) to `POST /api/a2ui_action`, and the model replies with ONLY updateComponents/updateDataModel messages for the SAME surfaceId. The client appends them to that message's `a2ui` array, so the surface updates in place. The pipeline runs with tools (max 10 steps), reuses the corrective retry, and drops any message that is not an in-place update for the acting surface. The system prompt is assembled by `generateSystemPrompt` with `allowedMessages: ["UpdateComponentsMessage", "UpdateDataModelMessage"]`, so the embedded schema contract cannot even express createSurface/deleteSurface, plus one builder-generated few-shot example (silence form status update).
 
 ### AI Ops Alert Analysis Query
 
-source: `lib/ai/pipelines/plan-execute-replan/index.ts` L45-64
+source: `src/server/ai/pipelines/plan-execute-replan/index.ts` L45-64
 
 Default task query for the plan-execute-replan pipeline, fed into the planner and replanner.
 
@@ -266,7 +306,7 @@ Default task query for the plan-execute-replan pipeline, fed into the planner an
 
 ### Planner Prompt
 
-source: `lib/ai/pipelines/plan-execute-replan/index.ts` L139
+source: `src/server/ai/pipelines/plan-execute-replan/index.ts` L139
 
 Inline prompt for the planner step. Uses structured output (`Output.object` with `planSchema`) to get `{steps: string[]}`.
 
@@ -279,7 +319,7 @@ ${query}
 
 ### Replanner Prompt
 
-source: `lib/ai/pipelines/plan-execute-replan/index.ts` L162-166
+source: `src/server/ai/pipelines/plan-execute-replan/index.ts` L162-166
 
 Inline prompt for the replanning step. Uses structured output with `replanSchema` to get `{done, remaining, summary}`.
 
@@ -303,7 +343,7 @@ Based on the progress above, determine whether the task is complete. If it is, p
 
 ### UI-ify Report (System + User)
 
-source: `lib/ai/pipelines/plan-execute-replan/index.ts` L88-101
+source: `src/server/ai/pipelines/plan-execute-replan/index.ts` L88-101
 
 Post-processing pass that converts a finished alert report into an A2UI surface. No tools, think model.
 
@@ -334,7 +374,7 @@ ${result}
 
 ### A2UI Corrective Retry
 
-source: `lib/ai/a2ui/correct.ts` L28-31
+source: `src/server/ai/a2ui/correct.ts` L28-31
 
 Sent as a user message when the LLM's A2UI block fails validation. Replays conversation context and asks for a corrected block only. Reuses the caller's system prompt.
 
@@ -344,25 +384,25 @@ Your A2UI block was invalid: ${params.error}. Reply with ONLY the corrected JSON
 
 ### Step Executor (Implicit)
 
-source: `lib/ai/pipelines/plan-execute-replan/executor.ts` L41
+source: `src/server/ai/pipelines/plan-execute-replan/executor.ts` L41
 
 The executor passes each plan step string directly as the `prompt` to `generateText()` with tools (`stopWhen: isStepCount(10)`). No additional instruction wrapper — the step text produced by the planner IS the prompt.
 
 ### Prompt Architecture
 
 ```
-Chat Pipeline (lib/ai/pipelines/chat.ts)
+Chat Pipeline (src/server/ai/pipelines/chat.ts)
   +-- SYSTEM_PROMPT (L54-81)
   |     +-- embeds A2UI_PROMPT_SECTION (from a2ui/prompt.ts)
   |     +-- injects {date} and {documents} via buildSystemPrompt()
   +-- correctA2uiBlock corrective prompt (from a2ui/correct.ts)
 
-A2UI Action Pipeline (lib/ai/a2ui/action.ts + app/api/a2ui_action)
+A2UI Action Pipeline (src/server/ai/a2ui/action.ts + src/server/api/a2ui_action)
   +-- A2UI_ACTION_SYSTEM_PROMPT (from a2ui/prompt.ts)
   +-- buildA2uiActionPrompt: action payload + surface messages as user prompt
   +-- correctA2uiBlock corrective prompt (from a2ui/correct.ts)
 
-Plan-Execute-Replan Pipeline (lib/ai/pipelines/plan-execute-replan/)
+Plan-Execute-Replan Pipeline (src/server/ai/pipelines/plan-execute-replan/)
   +-- AI_OPS_QUERY task prompt (index.ts L45-64)
   +-- Planner: "Break down the following task..." (index.ts L139)
   +-- Executor: raw step text as prompt (executor.ts L41)
@@ -370,9 +410,9 @@ Plan-Execute-Replan Pipeline (lib/ai/pipelines/plan-execute-replan/)
   +-- uiifyReport: system + user (index.ts L88-101)
   +-- correctA2uiBlock corrective prompt (from a2ui/correct.ts)
 
-Shared A2UI Module (lib/ai/a2ui/)
+Shared A2UI Module (src/server/ai/a2ui/)
   +-- A2UI_PROMPT_SECTION — generateSystemPrompt("direct-json", ...) from
-  |   lib/a2ui/prompt: rules + full schema contract + 3 examples
+  |   src/server/a2ui/prompt: rules + full schema contract + 3 examples
   +-- A2UI_ACTION_SYSTEM_PROMPT — generateSystemPrompt with allowedMessages
   |   pruned to UpdateComponents/UpdateDataModel + 1 example
   +-- Corrective retry prompt (correct.ts L28-31)

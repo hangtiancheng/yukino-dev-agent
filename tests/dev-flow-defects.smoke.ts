@@ -14,8 +14,8 @@ import {
   createConversation,
   listMessages,
   messagesWherePage,
-} from "@/lib/dev-flow/conversations";
-import { writeAuditLog } from "@/lib/dev-flow/permissions";
+} from "@/server/dev-flow/conversations";
+import { writeAuditLog } from "@/server/dev-flow/permissions";
 import {
   AuditLogsQuerySchema,
   ConversationMessagesQuerySchema,
@@ -23,13 +23,13 @@ import {
   GitHubReviewCommentSchema,
   ProjectIndexSnoozeSchema,
   RepoConnectSchema,
-} from "@/lib/dev-flow/schemas";
-import { repoMilvusCleanupPrefixes } from "@/lib/dev-flow/sync";
+} from "@/server/dev-flow/schemas";
+import { repoMilvusCleanupPrefixes } from "@/server/dev-flow/sync";
 import {
   parseGitRemoteUrl,
   removeRepoCheckout,
   repoCheckoutPath,
-} from "@/lib/dev-flow/workspace";
+} from "@/server/dev-flow/workspace";
 
 let checks = 0;
 function ok(name: string): void {
@@ -205,7 +205,7 @@ function ok(name: string): void {
 }
 
 async function live(): Promise<void> {
-  const { prisma } = await import("@/lib/db");
+  const { prisma } = await import("@/server/db");
   const stamp = Date.now();
   const tmp = await mkdtemp(path.join(os.tmpdir(), "dev-flow-defects-smoke-"));
   const repo = await prisma.repository.create({

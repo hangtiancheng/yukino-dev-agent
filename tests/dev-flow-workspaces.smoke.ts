@@ -16,7 +16,7 @@ import {
   totalsFromRepoStats,
   type RepoAggregate,
   type RepoReportSummary,
-} from "@/lib/dev-flow/workspaces";
+} from "@/server/dev-flow/workspaces";
 
 function checkRepoIdValidation() {
   assert.deepEqual(dedupeRepoIds(["r2", "r1", "r2", "r3", "r1"]), [

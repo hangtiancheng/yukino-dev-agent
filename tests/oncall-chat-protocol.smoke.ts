@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 
 import type { TextStreamPart, ToolSet } from "ai";
 
-import { parseA2uiBlock } from "@/lib/ai/a2ui/extract";
+import { parseA2uiBlock } from "@/server/ai/a2ui/extract";
 import {
   A2UI_CLOSE_TAG,
   A2UI_OPEN_TAG,
   A2UI_PROMPT_SECTION,
-} from "@/lib/ai/a2ui/prompt";
+} from "@/server/ai/a2ui/prompt";
 import {
   AUDIT_TEXT_CHARS,
   processChatStreamParts,
@@ -16,11 +16,11 @@ import {
   type ChatStreamEvent,
   type ChatStreamPartsResult,
   type ChatToolEvent,
-} from "@/lib/ai/pipelines/chat";
+} from "@/server/ai/pipelines/chat";
 import {
   classifyKnowledgeType,
   parseFrontmatterKnowledgeType,
-} from "@/lib/ai/pipelines/knowledge-index";
+} from "@/server/ai/pipelines/knowledge-index";
 import {
   SUMMARY_MAX_CHARS,
   SUMMARY_TRIGGER_PAIRS,
@@ -29,8 +29,8 @@ import {
   capSummary,
   shouldTriggerSummary,
   summarySection,
-} from "@/lib/memory";
-import type { RetrievedDoc } from "@/lib/milvus/retriever";
+} from "@/server/memory";
+import type { RetrievedDoc } from "@/server/milvus/retriever";
 
 type Part = TextStreamPart<ToolSet>;
 

@@ -22,8 +22,8 @@ import {
   type CiFacts,
   type IssueFacts,
   type PrFacts,
-} from "@/lib/dev-flow/agents/analysis";
-import { deterministicWeeklyReport } from "@/lib/dev-flow/agents/report";
+} from "@/server/dev-flow/agents/analysis";
+import { deterministicWeeklyReport } from "@/server/dev-flow/agents/report";
 import {
   CIDebugSchema,
   IssueAnalysisSchema,
@@ -31,12 +31,12 @@ import {
   type CIDebug,
   type IssueAnalysis,
   type PRReview,
-} from "@/lib/dev-flow/schemas";
+} from "@/server/dev-flow/schemas";
 import {
   TeamMemberCreateSchema,
   TeamMemberUpdateSchema,
   toTeamMemberProfile,
-} from "@/lib/dev-flow/team";
+} from "@/server/dev-flow/team";
 
 let checks = 0;
 function check(label: string, fn: () => void) {

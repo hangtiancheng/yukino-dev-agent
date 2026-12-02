@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-import { llmConfigured } from "@/lib/dev-flow/agents/analysis";
+import { llmConfigured } from "@/server/dev-flow/agents/analysis";
 import {
   MAX_REPLANS,
   WorkflowObservationSchema,
@@ -20,7 +20,7 @@ import {
   type WorkflowObservation,
   type WorkflowSpec,
   type WorkflowTaskResult,
-} from "@/lib/dev-flow/agents/workflow";
+} from "@/server/dev-flow/agents/workflow";
 
 let checks = 0;
 function check(label: string, fn: () => void | Promise<void>) {

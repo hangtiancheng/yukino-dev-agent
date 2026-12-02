@@ -12,7 +12,7 @@ import {
   GitHubWorkflowJobsResponseSchema,
   GitHubWorkflowRunSchema,
   GitHubWorkflowRunsResponseSchema,
-} from "@/lib/dev-flow/schemas";
+} from "@/server/dev-flow/schemas";
 
 {
   const repo = GitHubRepoSchema.parse({

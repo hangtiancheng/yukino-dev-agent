@@ -3,8 +3,12 @@ import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { discoverProjectDocs } from "@/lib/dev-flow/project-index";
-import { listFiles, readCodeFile, searchCode } from "@/lib/dev-flow/workspace";
+import { discoverProjectDocs } from "@/server/dev-flow/project-index";
+import {
+  listFiles,
+  readCodeFile,
+  searchCode,
+} from "@/server/dev-flow/workspace";
 
 const root = await mkdtemp(path.join(os.tmpdir(), "workspace-boundary-"));
 const outside = await mkdtemp(path.join(os.tmpdir(), "workspace-secret-"));

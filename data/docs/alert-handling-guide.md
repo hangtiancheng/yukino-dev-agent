@@ -15,7 +15,7 @@ Resolution:
 Known targets and their scrape endpoints:
 
 - prometheus: http://localhost:9090/metrics (job=prometheus)
-- yukino-dev-agent (Next.js): http://127.0.0.1:3000/api/metrics (job=yukino-dev-agent)
+- yukino-dev-agent (Nitro): http://127.0.0.1:3000/api/metrics (job=yukino-dev-agent)
 
 # NodeHeapNearLimit
 
@@ -110,7 +110,7 @@ Alert Explanation: more than 10% of page faults are major over 10 minutes, with 
 
 Resolution:
 
-1. Read the ratio, not the count: `increase(yukino_node_page_faults{kind="major"}[10m]) / ignoring(kind) increase(yukino_node_page_faults{kind="minor"}[10m])`. On macOS, getrusage reports memory-compressor page-ins as major faults, so several thousand per 10 minutes is normal for a Next.js dev server and only the ratio distinguishes real swapping.
+1. Read the ratio, not the count: `increase(yukino_node_page_faults{kind="major"}[10m]) / ignoring(kind) increase(yukino_node_page_faults{kind="minor"}[10m])`. On macOS, getrusage reports memory-compressor page-ins as major faults, so several thousand per 10 minutes is normal for a Vite dev server and only the ratio distinguishes real swapping.
 2. Check the process footprint: `process_resident_memory_bytes` and `yukino_node_max_rss_bytes`.
 3. Check host memory pressure outside Prometheus (`vm_stat` on macOS, `free -m` on Linux).
 4. If the process itself is the cause, treat it as a memory problem and follow NodeHeapNearLimit.
@@ -126,7 +126,7 @@ Resolution:
 2. The two rejection paths in `app/api/log/route.ts` are a `JSON.parse` failure and a `reportBatchSchema.safeParse` failure. The schema requires an array of objects each carrying a string `type`.
 3. Confirm the SDK contract still holds: `@yukino.js/sentry` posts a JSON array of `IReportData` via `sendBeacon` (Content-Type text/plain) or `fetch` with `keepalive`.
 4. Check whether an unrelated client is posting to the dsn path, which would explain invalid batches alongside healthy accepted ones.
-5. Reproduce locally with `npx tsx scripts/metrics-smoke.ts`, which feeds one synthetic report per event type through the same schema.
+5. Reproduce locally with `pnpm exec tsx tests/metrics.smoke.ts`, which feeds one synthetic report per event type through the same schema.
 
 # SentryTelemetryStalled
 
@@ -172,7 +172,7 @@ Alert Explanation: `increase(yukino_sentry_white_screens_total[10m]) > 0`. The S
 Resolution:
 
 1. Understand the detector before trusting it: the SDK samples 18 points (9 on the horizontal centre line, 9 on the vertical centre line) with `document.elementFromPoint`, and declares a white screen when all 18 resolve to a configured root selector or to nothing. It samples every 1000ms up to 10 times after `load`.
-2. Confirm `rootCssSelectors` matches the app. The default is `["html", "body", "#app", "#root"]`; a Next.js app that renders into `#__next` under a wrapper can be misdetected.
+2. Confirm `rootCssSelectors` matches the app. The default is `["html", "body", "#app", "#root"]`; an app that renders into a custom wrapper can be misdetected.
 3. If the app renders a skeleton, `hasSkeleton` must be enabled, otherwise the skeleton counts as content and real white screens are missed.
 4. Check `yukino_sentry_errors_total` and `yukino_sentry_resource_errors_total` in the same window. A white screen is almost always downstream of a failed bundle load or a top-level render crash.
 5. Check `yukino_sentry_web_vitals{name="FCP"}` and `{name="FSP"}`; a genuine white screen has no first contentful paint.
@@ -296,11 +296,11 @@ One Prometheus instance scrapes both agents. Homebrew config: `/opt/homebrew/etc
 
 Two bridges, one metric contract:
 
-- Next.js: `lib/metrics.ts`, job `yukino-dev-agent`, `http://127.0.0.1:3000/api/metrics`.
+- Nitro: `src/server/metrics.ts`, job `yukino-dev-agent`, `http://127.0.0.1:3000/api/metrics`.
 
 Both deliberately expose the same `yukino_sentry_*` metric names, labels and buckets, so a single rule file covers both jobs. Runtime metrics differ by necessity: the Node service exposes `yukino_node_*` plus `nodejs_*`, the Go service `yukino_go_*` plus `go_*`. Alerts named `Node*` are scoped to the Node job where the underlying metric is shared.
 
-`prometheus.rules.yml` exists in three places that must stay in sync: the Next.js repo, the Go repo (each docker-compose mounts its local copy), and the Homebrew path that the running instance actually loads.
+`prometheus.rules.yml` exists in three places that must stay in sync: the Yukino Agent repo, the Go repo (each docker-compose mounts its local copy), and the Homebrew path that the running instance actually loads.
 
 Scrape interval and rule evaluation interval: 15s for all jobs.
 
@@ -308,7 +308,7 @@ Metrics pipeline: yukino-sentry browser SDK -> POST /api/log (batch JSON array o
 
 Verification:
 
-- Next.js: `npx tsx scripts/metrics-smoke.ts` feeds one synthetic report per event type through `recordReportBatch` and asserts every metric family is exposed.
+- Nitro: `pnpm exec tsx tests/metrics.smoke.ts` feeds one synthetic report per event type through `recordReportBatch` and asserts every metric family is exposed.
 - Go: `go test ./internal/app/` covers the same event matrix, the per-event values, and malformed payloads.
 - Rules: `promtool check rules prometheus.rules.yml`.
 

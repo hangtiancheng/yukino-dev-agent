@@ -3,11 +3,11 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { chunkDocument } from "@/lib/dev-flow/chunking";
+import { chunkDocument } from "@/server/dev-flow/chunking";
 import {
   buildSummary,
   discoverProjectDocs,
-} from "@/lib/dev-flow/project-index";
+} from "@/server/dev-flow/project-index";
 
 const checkout = await mkdtemp(path.join(os.tmpdir(), "project-discovery-"));
 const readme =

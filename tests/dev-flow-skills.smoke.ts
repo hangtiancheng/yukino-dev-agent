@@ -4,7 +4,7 @@ import {
   getSkillRegistry,
   resetSkillRegistry,
   SkillRegistry,
-} from "@/lib/dev-flow/skills";
+} from "@/server/dev-flow/skills";
 
 async function main() {
   resetSkillRegistry();

@@ -6,7 +6,7 @@ import {
   reportBatchSchema,
   sentryMetrics,
   type ReportItem,
-} from "@/lib/metrics";
+} from "@/server/metrics";
 
 const PROJECT = "metrics-smoke";
 

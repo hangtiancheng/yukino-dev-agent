@@ -1,0 +1,81 @@
+import { prisma } from "@/server/db";
+import {
+  WorkflowExecuteRequestSchema,
+  executeWorkflow,
+} from "@/server/dev-flow/agents/workflow";
+import { errorMessage, fail, failRaw } from "@/server/dev-flow/http";
+import { defineApiRoute } from "@/server/http/route";
+import { eventStream } from "@/server/http/sse";
+
+async function POST(request: Request) {
+  const parsed = WorkflowExecuteRequestSchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success) {
+    return fail(400, "invalidRequest", {
+      detail: parsed.error.issues.map((i) => i.message).join(", "),
+    });
+  }
+  const { runId } = parsed.data;
+
+  try {
+    const run = await prisma.agentWorkflowRun.findUnique({
+      where: { id: runId },
+      select: { id: true, status: true },
+    });
+    if (!run) {
+      return fail(404, "workflowRunNotFound");
+    }
+    if (run.status !== "running") {
+      return fail(409, "workflowRunNotRunnable");
+    }
+  } catch (e) {
+    return failRaw(500, errorMessage(e));
+  }
+
+  return eventStream(async ({ event: send }) => {
+    send("connected", JSON.stringify({ status: "connected", runId }));
+    try {
+      await executeWorkflow({
+        runId,
+        onEvent: (event) => {
+          switch (event.type) {
+            case "task_start":
+              send("task_start", JSON.stringify(event));
+              break;
+            case "task_result":
+              send("task_result", JSON.stringify(event));
+              break;
+            case "observation":
+              send(
+                "observation",
+                JSON.stringify({
+                  iteration: event.iteration,
+                  isReplan: event.isReplan,
+                  replannedClaims: event.replannedClaims,
+                  observation: event.observation,
+                }),
+              );
+              break;
+            case "memo":
+              send(
+                "memo",
+                JSON.stringify({
+                  answer: event.answer,
+                  generationMode: event.generationMode,
+                }),
+              );
+              break;
+            case "done":
+              send("done", JSON.stringify(event));
+              break;
+          }
+        },
+      });
+    } catch (e) {
+      send("error", JSON.stringify({ message: errorMessage(e) }));
+    }
+  });
+}
+
+export default defineApiRoute({ POST }, { cors: true });

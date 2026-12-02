@@ -9,19 +9,19 @@ import {
   parsePrometheusAlerts,
   runReadinessChecks,
   type AlertSourceConfig,
-} from "@/lib/ai/alerts";
-import { buildAiOpsQuery } from "@/lib/ai/pipelines/plan-execute-replan";
-import { findUnknownToolReferences } from "@/lib/ai/pipelines/plan-execute-replan/executor";
+} from "@/server/ai/alerts";
+import { buildAiOpsQuery } from "@/server/ai/pipelines/plan-execute-replan";
+import { findUnknownToolReferences } from "@/server/ai/pipelines/plan-execute-replan/executor";
 import {
   AIOPS_REPORT_REQUIRED_MARKERS,
   cleanMarkdownReport,
   fallbackReportContent,
-} from "@/lib/ai/pipelines/plan-execute-replan/graph";
+} from "@/server/ai/pipelines/plan-execute-replan/graph";
 import {
   isValidSkillName,
   validateChatPrompt,
   validateSkillMarkdown,
-} from "@/lib/ai/prompts-skills";
+} from "@/server/ai/prompts-skills";
 
 function jsonResponse(payload: unknown, status = 200): Response {
   return new Response(JSON.stringify(payload), {

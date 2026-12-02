@@ -1,6 +1,6 @@
-import { count, close } from "@/lib/milvus/client";
-import { indexChunks, deleteBySource } from "@/lib/milvus/indexer";
-import { retrieve, retrieveDense } from "@/lib/milvus/retriever";
+import { count, close } from "@/server/milvus/client";
+import { indexChunks, deleteBySource } from "@/server/milvus/indexer";
+import { retrieve, retrieveDense } from "@/server/milvus/retriever";
 
 async function main() {
   const n = await indexChunks([

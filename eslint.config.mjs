@@ -1,7 +1,5 @@
 import eslint from "@eslint/js";
 import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
@@ -10,18 +8,18 @@ import tseslint from "typescript-eslint";
 import importPlugin from "eslint-plugin-import";
 
 const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
   globalIgnores([
-    ".next/**",
+    ".cache/**",
+    ".output/**",
+    ".tanstack/**",
+    ".nitro/**",
+    "src/routeTree.gen.ts",
     "data/workspaces/**",
     "build/**",
-    "components/ui/**",
+    "src/components/ui/**",
     "eslint.config.mjs",
     "generated/**",
-    "next-env.d.ts",
     "out/**",
-    "postcss.config.mjs",
   ]),
   {
     files: ["**/*.{ts,tsx}"],
@@ -100,8 +98,8 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // API route directory names are public URL segments (ai_ops, [docId]…); renaming would break the API.
-    files: ["app/api/**/*.{ts,tsx}"],
+    // Route filenames follow their URLs and the frameworks’ routing conventions.
+    files: ["src/server/api/**/*.ts", "src/routes/**/*.tsx"],
     rules: {
       "unicorn/filename-case": "off",
     },

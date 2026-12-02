@@ -1,5 +1,5 @@
-import { prisma } from "@/lib/db";
-import { indexCodeGraph } from "@/lib/dev-flow/code-graph";
+import { prisma } from "@/server/db";
+import { indexCodeGraph } from "@/server/dev-flow/code-graph";
 
 /** Rebuild derived graphs before discarding the obsolete PostgreSQL tables. */
 async function main() {

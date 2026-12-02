@@ -5,15 +5,15 @@ import {
   chunkCodeText,
   chunkPrFiles,
   siblingIdsByParent,
-} from "@/lib/dev-flow/chunking";
-import { evaluateAnswerGate } from "@/lib/dev-flow/rag";
+} from "@/server/dev-flow/chunking";
+import { evaluateAnswerGate } from "@/server/dev-flow/rag";
 import {
   dedupeNearDuplicates,
   limitPerParent,
   heuristicRerank,
   tokenize,
-} from "@/lib/dev-flow/retrieval-post";
-import type { RetrievedDoc } from "@/lib/milvus/retriever";
+} from "@/server/dev-flow/retrieval-post";
+import type { RetrievedDoc } from "@/server/milvus/retriever";
 
 function doc(
   id: string,
@@ -405,7 +405,7 @@ function checkTokenize() {
 
 async function checkIndexPolicy() {
   const { parseIndexPolicyYaml, policyAllows, policyDigest, globToRegExp } =
-    await import("@/lib/dev-flow/project-index");
+    await import("@/server/dev-flow/project-index");
 
   const policy = parseIndexPolicyYaml(
     [

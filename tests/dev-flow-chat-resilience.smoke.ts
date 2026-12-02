@@ -13,7 +13,7 @@ import {
   isRetriableToolError,
   toolCallFingerprint,
   toolErrorObservation,
-} from "@/lib/dev-flow/agents/chat";
+} from "@/server/dev-flow/agents/chat";
 
 {
   const a = toolCallFingerprint("list_issues", { state: "open", limit: 20 });
@@ -265,9 +265,9 @@ import {
 }
 
 if (process.env.DEV_FLOW_CHAT_SMOKE_PG === "1") {
-  const { prisma } = await import("@/lib/db");
+  const { prisma } = await import("@/server/db");
   const { appendMessage, ensureConversation, listMessages } =
-    await import("@/lib/dev-flow/conversations");
+    await import("@/server/dev-flow/conversations");
 
   const stamp = Date.now();
   const repo = await prisma.repository.create({

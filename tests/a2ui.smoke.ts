@@ -4,13 +4,13 @@ import {
   createA2uiStreamFilter,
   extractA2ui,
   parseA2uiBlock,
-} from "@/lib/ai/a2ui/extract";
+} from "@/server/ai/a2ui/extract";
 import {
   A2UI_CATALOG_ID,
   A2UI_CLOSE_TAG,
   A2UI_OPEN_TAG,
   A2UI_PROMPT_SECTION,
-} from "@/lib/ai/a2ui/prompt";
+} from "@/server/ai/a2ui/prompt";
 
 function checkPromptExamples() {
   assert.ok(

@@ -1,5 +1,6 @@
 import { constants } from "node:fs";
 import {
+  chmod,
   cp,
   mkdir,
   mkdtemp,
@@ -12,8 +13,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Flatten only the worker's runtime dependencies. Next's pnpm tracing aliases
-// are private to the bundled server and cannot be resolved by a raw Node worker.
+// The subprocess needs its own runtime dependencies on disk.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const loadPackage = createRequire(path.join(root, "package.json"));
 const sdkManifest = loadPackage.resolve("@colbymchenry/codegraph/package.json");
@@ -76,6 +76,7 @@ try {
   }
   const installed = JSON.parse(await readFile(sdkManifest, "utf8"));
   await rm(target, { recursive: true, force: true });
+  await chmod(staging, 0o755);
   await rename(staging, target);
   console.log(
     `Prepared CodeGraph ${installed.version} runtime (${process.platform}-${process.arch}); bundled Node/CLI executables excluded.`,

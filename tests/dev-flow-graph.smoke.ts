@@ -22,7 +22,7 @@ import {
   type GraphDocumentInput,
   type GraphSnapshot,
   type GraphTeamMemberInput,
-} from "@/lib/dev-flow/knowledge-graph";
+} from "@/server/dev-flow/knowledge-graph";
 
 let checks = 0;
 function ok(name: string): void {
@@ -328,7 +328,7 @@ const find = (
 }
 
 async function live(): Promise<void> {
-  const { prisma } = await import("@/lib/db");
+  const { prisma } = await import("@/server/db");
   const stamp = Date.now();
   const repo = await prisma.repository.create({
     data: {

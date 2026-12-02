@@ -19,14 +19,14 @@ import {
   type IssueContentInput,
   type PrContentInput,
   type RunContentInput,
-} from "@/lib/dev-flow/content-index";
+} from "@/server/dev-flow/content-index";
 import {
   KB_CONFIG_FALLBACK,
   KnowledgeConfigUpdateSchema,
   answerTerms,
   buildExtractiveAnswer,
-} from "@/lib/dev-flow/rag";
-import type { RetrievedDoc } from "@/lib/milvus/retriever";
+} from "@/server/dev-flow/rag";
+import type { RetrievedDoc } from "@/server/milvus/retriever";
 
 function checkSourcePolicy() {
   assert.equal(retrievalMode("issue"), "rag");

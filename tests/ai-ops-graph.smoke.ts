@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 
-import { PlanExecuteEventSchema } from "@/lib/ai/pipelines/plan-execute-replan/events";
+import { PlanExecuteEventSchema } from "@/server/ai/pipelines/plan-execute-replan/events";
 import {
   MAX_ITERATIONS,
   RECURSION_LIMIT,
   opsGraph,
-} from "@/lib/ai/pipelines/plan-execute-replan/graph";
+} from "@/server/ai/pipelines/plan-execute-replan/graph";
 
 const validEvents: unknown[] = [
   { type: "plan_created", steps: ["a", "b"] },
@@ -66,10 +66,10 @@ for (const expected of [
 console.log(rep.drawMermaid());
 
 if (process.env.AI_OPS_SMOKE_LIVE === "1") {
-  const { initObservability } = await import("@/lib/observability");
+  const { initObservability } = await import("@/server/observability");
   initObservability();
   const { runPlanExecuteReplan } =
-    await import("@/lib/ai/pipelines/plan-execute-replan/index");
+    await import("@/server/ai/pipelines/plan-execute-replan/index");
   const query = process.env.AI_OPS_SMOKE_QUERY;
   const events = query ? runPlanExecuteReplan(query) : runPlanExecuteReplan();
   for await (const event of events) {

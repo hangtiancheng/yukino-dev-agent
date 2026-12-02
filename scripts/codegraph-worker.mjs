@@ -1,5 +1,5 @@
 // @ts-check
-// This is a separate Node process: native parsing/WASM/SQLite never block Next.js.
+// This is a separate Node process: native parsing/WASM/SQLite never block the server.
 import { createRequire } from "node:module";
 import { lstat, mkdir, open, readdir, realpath } from "node:fs/promises";
 import { writeFileSync } from "node:fs";

@@ -11,12 +11,12 @@ import {
 import os from "node:os";
 import path from "node:path";
 
-import { runCodeGraph } from "@/lib/dev-flow/codegraph-client";
 import {
   GraphImpactSchema,
   GraphIndexSchema,
   GraphSearchSchema,
 } from "@/lib/dev-flow/codegraph-types";
+import { runCodeGraph } from "@/server/dev-flow/codegraph-client";
 
 const root = await mkdtemp(path.join(os.tmpdir(), "devflow-codegraph-"));
 const outside = await mkdtemp(path.join(os.tmpdir(), "devflow-outside-"));

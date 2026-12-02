@@ -92,8 +92,9 @@ upload/
 volumes/
 **/volumes/
 
-.next/
-**/.next/
+.output/
+.nitro/
+.tanstack/
 
 .nuxt/
 **/.nuxt/

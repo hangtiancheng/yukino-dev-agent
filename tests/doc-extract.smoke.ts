@@ -7,7 +7,7 @@ import {
   decodeTextBytes,
   DocumentExtractionError,
   MAX_DOCX_ENTRIES,
-} from "@/lib/ai/doc-extract";
+} from "@/server/ai/doc-extract";
 
 function makeDocx(entries: Map<string, string>): Buffer {
   const record: Record<string, Uint8Array> = {};
