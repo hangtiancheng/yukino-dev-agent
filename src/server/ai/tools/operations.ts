@@ -66,9 +66,6 @@ export async function retrieveDocs(query: string) {
   return docs;
 }
 
-export async function execPostgresSql(
-  sql: string,
-  operateType: string,
-): Promise<unknown> {
-  return executeOncallSql(sql, operateType);
+export async function execPostgresSql(sql: string): Promise<unknown> {
+  return executeOncallSql(sql);
 }

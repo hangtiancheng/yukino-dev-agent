@@ -1,16 +1,14 @@
-import { unlink } from "node:fs/promises";
 import path from "node:path";
 
 import { requireOncallAdmin } from "@/server/ai/admin";
 import {
   buildKnowledgeIndex,
   previewChunks,
+  removeKnowledgeDocument,
 } from "@/server/ai/pipelines/knowledge-index";
 import { config } from "@/server/config";
 import { getTranslations } from "@/server/http/i18n";
 import { defineApiRoute } from "@/server/http/route";
-import { quote } from "@/server/milvus/client";
-import { deleteByExpr } from "@/server/milvus/client";
 
 function resolveDoc(name: string): string | null {
   const dir = path.resolve(config.fileDir);
@@ -25,7 +23,7 @@ function resolveDoc(name: string): string | null {
   return full;
 }
 
-async function fail(status: number, message: string) {
+function fail(status: number, message: string) {
   return Response.json({ message, data: null }, { status });
 }
 
@@ -88,12 +86,14 @@ async function DELETE(request: Request, routeParams: { name: string }) {
     return fail(400, t("invalidRequest"));
   }
   try {
-    await unlink(full);
-  } catch {
-    return fail(404, t("docNotFound"));
+    if (!(await removeKnowledgeDocument(full))) {
+      return fail(404, t("docNotFound"));
+    }
+    return Response.json({ message: "OK", data: { deleted: name } });
+  } catch (error) {
+    console.error("[/api/knowledge_docs] delete failed:", error);
+    return fail(500, t("docDeleteFailed"));
   }
-  await deleteByExpr(`source == ${quote(name)}`).catch(() => undefined);
-  return Response.json({ message: "OK", data: { deleted: name } });
 }
 
 export default defineApiRoute(

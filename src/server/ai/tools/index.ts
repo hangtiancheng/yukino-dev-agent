@@ -24,10 +24,9 @@ export const getCurrentTimeTool = tool({
 
 export const postgresQueryTool = tool({
   description:
-    "Execute SQL against the separately configured OnCall PostgreSQL database and return JSON results. Supports query/insert/update/delete. Cannot access the application database. Unavailable until the administrator configures a dedicated connection.",
+    "Run one read-only SQL statement against the dedicated OnCall PostgreSQL database and return its rows as JSON.",
   inputSchema: postgresQuerySchema,
-  execute: async (input) =>
-    JSON.stringify(await execPostgresSql(input.sql, input.operate_type)),
+  execute: async (input) => JSON.stringify(await execPostgresSql(input.sql)),
 });
 
 export const queryInternalDocsTool = tool({

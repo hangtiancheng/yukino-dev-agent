@@ -171,6 +171,7 @@
       },
       "draftStatus": {
         "pendingConfirmation": "Pending confirmation",
+        "executing": "Executing",
         "executed": "Executed",
         "rejected": "Rejected",
         "failed": "Failed"
@@ -957,7 +958,7 @@
       "unsupportedFileType": "unsupported file type {name} — expected .txt, .md or .markdown",
       "fileTooLarge": "file exceeds the 50 MB upload limit",
       "notATextFile": "file is not valid UTF-8 text",
-      "indexFailed": "file saved but knowledge indexing failed: {error}",
+      "indexFailed": "Knowledge indexing failed. {error}",
       "readinessConfigured": "configured",
       "readinessUnconfigured": "not configured",
       "readinessDisabled": "disabled (no API key)",
@@ -989,6 +990,7 @@
       "skillNotFound": "Skill not found",
       "invalidRequest": "Invalid request",
       "docNotFound": "Knowledge document not found",
+      "docDeleteFailed": "Could not delete the knowledge document.",
       "invalidFeedbackQuery": "Feedback query is invalid",
       "invalidFeedbackBody": "Feedback body is invalid",
       "feedbackUnavailable": "Feedback storage is unavailable",

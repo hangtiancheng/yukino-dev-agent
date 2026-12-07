@@ -4,7 +4,6 @@ import { embed, embedMany, type EmbeddingModel } from "ai";
 import { config } from "@/server/config";
 
 const EMBED_BATCH_SIZE = 10;
-const PLACEHOLDER_DIMENSION = 1024;
 
 function createEmbeddingProvider(): EmbeddingModel {
   const openai = createOpenAICompatible({
@@ -47,36 +46,28 @@ if (embeddingFallbackActive()) {
   warnFallback("no embedding API key configured");
 }
 
-// The Milvus collection schema always carries a dense vector field, so rows
-// still need a non-zero placeholder. It is never queried while embeddings are
-// unavailable (retrieval goes through BM25 only).
-function placeholderVector(): number[] {
-  const value = 1 / Math.sqrt(PLACEHOLDER_DIMENSION);
-  return new Array<number>(PLACEHOLDER_DIMENSION).fill(value);
-}
-
 function markRemoteFailure(error: unknown): void {
   remoteFailed = true;
   const message = error instanceof Error ? error.message : String(error);
   warnFallback(`embedding provider failed (${message})`);
 }
 
-export async function embedText(text: string): Promise<number[]> {
+export async function embedText(text: string): Promise<number[] | null> {
   if (embeddingFallbackActive()) {
-    return placeholderVector();
+    return null;
   }
   try {
     const { embedding } = await embed({ model: embeddingModel, value: text });
     return embedding;
   } catch (error) {
     markRemoteFailure(error);
-    return placeholderVector();
+    return null;
   }
 }
 
-export async function embedTexts(texts: string[]): Promise<number[][]> {
+export async function embedTexts(texts: string[]): Promise<number[][] | null> {
   if (embeddingFallbackActive()) {
-    return texts.map(() => placeholderVector());
+    return null;
   }
   const results: number[][] = [];
   try {
@@ -90,6 +81,6 @@ export async function embedTexts(texts: string[]): Promise<number[][]> {
     return results;
   } catch (error) {
     markRemoteFailure(error);
-    return texts.map(() => placeholderVector());
+    return null;
   }
 }

@@ -207,15 +207,12 @@ settings:
 importers:
   .:
     dependencies:
-      "@a2a-js/sdk":
-        specifier: ^1.3.0
-        version: 1.3.0(@grpc/grpc-js@1.14.6)(express@5.3.0(supports-color@7.2.0))(mysql2@3.15.3)(pg@8.23.1)
       "@a2ui/markdown-it":
         specifier: ^0.1.2
         version: 0.1.2(@a2ui/web_core@0.10.7)
       "@a2ui/react":
         specifier: ^0.10.2
-        version: 0.10.2(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(zod@3.25.76)
+        version: 0.10.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(zod@3.25.76)
       "@a2ui/web_core":
         specifier: ^0.10.7
         version: 0.10.7
@@ -228,12 +225,9 @@ importers:
       "@ai-sdk/openai-compatible":
         specifier: ^3.0.67
         version: 3.0.67(zod@3.25.76)
-      "@anthropic-ai/sdk":
-        specifier: ^0.104.2
-        version: 0.104.2(zod@3.25.76)
       "@base-ui/react":
         specifier: "=1.8.0"
-        version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       "@colbymchenry/codegraph":
         specifier: 1.6.2
         version: 1.6.2
@@ -242,13 +236,7 @@ importers:
         version: 1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0)
       "@langchain/langgraph":
         specifier: ^1.4.21
-        version: 1.4.21(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(zod@3.25.76)
-      "@langchain/langgraph-checkpoint-postgres":
-        specifier: ^1.0.6
-        version: 1.0.6(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(@langchain/langgraph-checkpoint@1.1.6(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0)))
-      "@langchain/openai":
-        specifier: ^1.6.2
-        version: 1.6.2(@aws-sdk/credential-provider-node@3.972.85)(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)
+        version: 1.4.21(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(zod@3.25.76)
       "@langchain/textsplitters":
         specifier: ^1.0.2
         version: 1.0.2(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))
@@ -272,22 +260,22 @@ importers:
         version: 7.10.0
       "@prisma/client":
         specifier: ^7.10.0
-        version: 7.10.0(prisma@7.10.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@6.0.3))(typescript@6.0.3)
+        version: 7.10.0(prisma@7.10.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3))(typescript@6.0.3)
       "@shadcn/react":
         specifier: ^0.3.1
-        version: 0.3.1(@types/react@19.3.0)(react@19.2.4)
+        version: 0.3.1(@types/react@19.3.0)(react@19.2.7)
       "@streamdown/code":
         specifier: ^1.1.1
-        version: 1.1.1(react@19.2.4)
+        version: 1.1.1(react@19.2.7)
       "@tanstack/react-router":
         specifier: 1.170.46
-        version: 1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        version: 1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       "@tanstack/react-start":
         specifier: 1.170.0
-        version: 1.170.0(@types/react@19.3.0)(esbuild@0.28.2)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 1.170.0(@types/react@19.3.0)(esbuild@0.28.2)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       "@yukino.js/sentry":
         specifier: file:../yukino-sentry/sentry
-        version: file:../yukino-sentry/sentry(react@19.2.4)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: file:../yukino-sentry/sentry(react@19.2.7)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       "@zilliz/milvus2-sdk-node":
         specifier: ^3.0.6
         version: 3.0.6
@@ -302,7 +290,7 @@ importers:
         version: 2.1.1
       cmdk:
         specifier: ^1.1.1
-        version: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        version: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       date-fns:
         specifier: ^4.4.0
         version: 4.4.0
@@ -311,22 +299,22 @@ importers:
         version: 17.4.2
       embla-carousel-react:
         specifier: ^8.6.0
-        version: 8.6.0(react@19.2.4)
+        version: 8.6.0(react@19.2.7)
       input-otp:
         specifier: ^1.5.0
-        version: 1.5.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        version: 1.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       js-yaml:
         specifier: ^5.4.3
         version: 5.4.3
       lucide-react:
         specifier: ^1.54.0
-        version: 1.54.0(@types/react@19.3.0)(react@19.2.4)
+        version: 1.54.0(@types/react@19.3.0)(react@19.2.7)
       mammoth:
         specifier: ^1.13.0
         version: 1.13.0
       motion:
         specifier: ^13.5.1
-        version: 13.5.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        version: 13.5.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       nitro:
         specifier: 3.0.261103-rc
         version: 3.0.261103-rc
@@ -337,26 +325,23 @@ importers:
         specifier: ^15.1.3
         version: 15.1.3
       react:
-        specifier: 19.2.4
-        version: 19.2.4
+        specifier: 19.2.7
+        version: 19.2.7
       react-day-picker:
         specifier: ^10.0.2
-        version: 10.0.2(@types/react@19.3.0)(react@19.2.4)
+        version: 10.0.2(@types/react@19.3.0)(react@19.2.7)
       react-dom:
-        specifier: 19.2.4
-        version: 19.2.4(react@19.2.4)
+        specifier: 19.2.7
+        version: 19.2.7(react@19.2.7)
       react-resizable-panels:
         specifier: ^4.14.3
-        version: 4.14.3(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        version: 4.14.3(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       recharts:
         specifier: 3.8.0
-        version: 3.8.0(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(redux@5.0.1)
-      sonner:
-        specifier: ^2.0.8
-        version: 2.0.8(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        version: 3.8.0(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react-is@16.13.1)(react@19.2.7)(redux@5.0.1)
       streamdown:
         specifier: ^2.7.0
-        version: 2.7.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(supports-color@7.2.0)
+        version: 2.7.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@7.2.0)
       tailwind-merge:
         specifier: ^3.7.0
         version: 3.7.0
@@ -368,7 +353,7 @@ importers:
         version: 1.8.1
       use-intl:
         specifier: 4.14.9
-        version: 4.14.9(@types/react@19.3.0)(react@19.2.4)
+        version: 4.14.9(@types/react@19.3.0)(react@19.2.7)
       zod:
         specifier: ^3.25.76
         version: 3.25.76
@@ -429,7 +414,7 @@ importers:
         version: 0.8.1(prettier@3.9.9)
       prisma:
         specifier: 7.10.0
-        version: 7.10.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@6.0.3)
+        version: 7.10.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3)
       shadcn:
         specifier: ^4.21.4
         version: 4.21.4(@cfworker/json-schema@4.1.1)(supports-color@7.2.0)
@@ -448,42 +433,8 @@ importers:
       vite:
         specifier: ^8.4.0
         version: 8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-      vitest:
-        specifier: ^5.0.3
-        version: 5.0.3(@opentelemetry/api@1.9.1)(@types/node@24.19.2)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
 
 packages:
-  "@a2a-js/sdk@1.3.0":
-    resolution:
-      {
-        integrity: sha512-OpK4nygUnLKlpTFZlM2IrYu7f3c/B7c4u4Z14+vgMq24lEINTVCxH/BqZx+GL92rNf7CoBL5oTP5UhNsl75yyg==,
-      }
-    engines: { node: ">=20" }
-    hasBin: true
-    peerDependencies:
-      "@bufbuild/protobuf": ^2.10.2
-      "@grpc/grpc-js": ^1.11.0
-      better-sqlite3: ^12.0.0 || ^13.0.0
-      express: ^4.21.2 || ^5.1.0
-      kysely: ^0.28.17 || ^0.29.0
-      mysql2: ^3.0.0
-      pg: ^8.0.0
-    peerDependenciesMeta:
-      "@bufbuild/protobuf":
-        optional: true
-      "@grpc/grpc-js":
-        optional: true
-      better-sqlite3:
-        optional: true
-      express:
-        optional: true
-      kysely:
-        optional: true
-      mysql2:
-        optional: true
-      pg:
-        optional: true
-
   "@a2ui/markdown-it@0.1.2":
     resolution:
       {
@@ -560,18 +511,6 @@ packages:
         integrity: sha512-BZ443uBEq6HuMA+Z4b7Hpm65GpZSo7pWqnYqpf/7tAO3C48JbtvAhOE2JnODFj+jodsZzfRHkAyQb64xuD2tZQ==,
       }
     engines: { node: ">=22" }
-
-  "@anthropic-ai/sdk@0.104.2":
-    resolution:
-      {
-        integrity: sha512-s1wEVDAtEwkS7Ajgep6PZKJLFqybRkmD3Byz+iVVsSpbDY0gjROXE9aOft6V3PMqynn3NTcycV5whga9tCzmKA==,
-      }
-    hasBin: true
-    peerDependencies:
-      zod: ^3.25.0 || ^4.0.0
-    peerDependenciesMeta:
-      zod:
-        optional: true
 
   "@aws-sdk/checksums@3.1001.2":
     resolution:
@@ -1577,16 +1516,6 @@ packages:
       }
     engines: { node: ">=20" }
 
-  "@langchain/langgraph-checkpoint-postgres@1.0.6":
-    resolution:
-      {
-        integrity: sha512-8g2VDANwa5AoaTsGmeyZ9fpPySGpnpD4yKiFI9EZ8poLmR9xZ3wBCKwPGp2NweOjRu9Ix6mO3Xo99Ae/BpaABw==,
-      }
-    engines: { node: ">=18" }
-    peerDependencies:
-      "@langchain/core": ^1.1.44
-      "@langchain/langgraph-checkpoint": ^1.1.4
-
   "@langchain/langgraph-checkpoint@1.1.6":
     resolution:
       {
@@ -1620,15 +1549,6 @@ packages:
     peerDependencies:
       "@langchain/core": ^1.1.48
       zod: ^3.25.32 || ^4.2.0
-
-  "@langchain/openai@1.6.2":
-    resolution:
-      {
-        integrity: sha512-KaXc3zjdM2/E24FdBlsk5NTT2Dyxh46vzCS2by78ehN6G5zdx+4OfVnPvyLl8r2tv2TqQCHpEhImVXgnAZaOvg==,
-      }
-    engines: { node: ">=22" }
-    peerDependencies:
-      "@langchain/core": ^1.2.14
 
   "@langchain/protocol@0.0.19":
     resolution:
@@ -2848,12 +2768,6 @@ packages:
         integrity: sha512-/KiKkpHNOBgkFJwu9sh48LkHSMYGyuTcSFK/qMBdnOAlrRJzRSXAOFB5qwzaVQuDl8wAvHVMkaASQDReTahxuw==,
       }
 
-  "@stablelib/base64@1.0.1":
-    resolution:
-      {
-        integrity: sha512-1bnPQqSxSuc3Ii6MhBysoWCg58j97aUjuCSZrGSmDxNqtytIi0k8utUenAwTZN4V5mXXYGsVUI9zeBqy+jBOSQ==,
-      }
-
   "@standard-schema/spec@1.1.0":
     resolution:
       {
@@ -3215,12 +3129,6 @@ packages:
         integrity: sha512-W3c4gRigFS0T/Ma4qIYF3GDAc5AQdHb1yL5znJT1Zv1YaD9Kitx656wBjvr19qbiosmZT8lWDM5BEMynUqX65A==,
       }
 
-  "@types/chai@5.2.3":
-    resolution:
-      {
-        integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==,
-      }
-
   "@types/css-font-loading-module@0.0.7":
     resolution:
       {
@@ -3345,12 +3253,6 @@ packages:
     resolution:
       {
         integrity: sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw==,
-      }
-
-  "@types/deep-eql@4.0.2":
-    resolution:
-      {
-        integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==,
       }
 
   "@types/estree-jsx@1.0.5":
@@ -3856,26 +3758,6 @@ packages:
       oxc-transform-react:
         optional: true
 
-  "@vitest/mocker@5.0.3":
-    resolution:
-      {
-        integrity: sha512-T8sWAIbkSyAjkwTcaEc3Iu0o9A27X1/kdXrizhZkGuSKScRQtRzclfAMpOTcGdXCsqxeWlpGy3XjqaW8CpLORg==,
-      }
-    peerDependencies:
-      msw: ^2.4.9
-      vite: ^6.0.0 || ^7.0.0 || ^8.0.0
-    peerDependenciesMeta:
-      msw:
-        optional: true
-      vite:
-        optional: true
-
-  "@vitest/spy@5.0.3":
-    resolution:
-      {
-        integrity: sha512-XhFysQTB8AZ+P4gMi+Lpo99vg2AZi0qKpaB9yXQl37+CaMEAPO3iH/wGVnSyL5MPERiLezpqTVtrR6UZH5GCXg==,
-      }
-
   "@workflow/serde@4.1.0":
     resolution:
       {
@@ -4093,13 +3975,6 @@ packages:
         integrity: sha512-BNoCY6SXXPQ7gF2opIP4GBE+Xw7U+pHMYKuzjgCN3GwiaIR09UUeKfheyIry77QtrCBlC0KK0q5/TER/tYh3PQ==,
       }
     engines: { node: ">= 0.4" }
-
-  assertion-error@2.0.1:
-    resolution:
-      {
-        integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==,
-      }
-    engines: { node: ">=12" }
 
   ast-types@0.16.3:
     resolution:
@@ -4338,13 +4213,6 @@ packages:
       {
         integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==,
       }
-
-  chai@6.3.0:
-    resolution:
-      {
-        integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==,
-      }
-    engines: { node: ">=18" }
 
   chalk@4.1.2:
     resolution:
@@ -5211,12 +5079,6 @@ packages:
       }
     engines: { node: ">= 0.4" }
 
-  es-module-lexer@2.3.2:
-    resolution:
-      {
-        integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==,
-      }
-
   es-module-lexer@3.0.3:
     resolution:
       {
@@ -5461,12 +5323,6 @@ packages:
         integrity: sha512-hFtqIDZTIUZ9BXLb8y4pYGyk6+wekIivNVTcmvk8NoOh+VeRn5y6cEHzbURrWbfp1fIqdVipilzj+lfaadNZmg==,
       }
 
-  estree-walker@3.0.3:
-    resolution:
-      {
-        integrity: sha512-7RUKfXgSMMkzt6ZuXmqapOurLGPPfgj6l9uRZ7lRGolvk0y2yocc35LdcxKC5PQZdn2DMqioAQ2NoWcrTKmm6g==,
-      }
-
   esutils@2.0.3:
     resolution:
       {
@@ -5534,13 +5390,6 @@ packages:
         integrity: sha512-9Be3ZoN4LmYR90tUoVu2te2BsbzHfhJyfEiAVfz7N5/zv+jduIfLrV2xdQXOHbaD6KgpGdO9PRPM1Y4Q9QkPkA==,
       }
     engines: { node: ^18.19.0 || >=20.5.0 }
-
-  expect-type@1.4.0:
-    resolution:
-      {
-        integrity: sha512-KfYbmpRm0VbLjEvVa9yGwCi9GI34xvi7A/HXYWQO65CSD2u3MczUJSuwXKFIxlGsgBQizV9q5J9NHj4VG0n+pA==,
-      }
-    engines: { node: ">=12.0.0" }
 
   express-rate-limit@8.7.1:
     resolution:
@@ -5612,12 +5461,6 @@ packages:
     resolution:
       {
         integrity: sha512-g6KuKWmFXc0fID8WWH0jit4g0AGBoJhCkJMb1RmbsSEUNvQ+ZC8D6CUZ+GtF8nMzSPXnhiePyyqqipzNNEnHjg==,
-      }
-
-  fast-sha256@1.3.0:
-    resolution:
-      {
-        integrity: sha512-n11RGP/lrWEFI/bWdygLxhI+pVeo1ZYIVwvvPkW7azl/rOy+F3HYRZ2K5zeE9mmkhQppyv9sQFx0JM9UabnpPQ==,
       }
 
   fast-uri@3.1.8:
@@ -6779,13 +6622,6 @@ packages:
         integrity: sha512-4bV5BfR2mqfQTJm+V5tPPdf+ZpuhiIvTuAB5g8kcrXOZpTT/QwwVRWBywX1ozr6lEuPdbHxwaJlm9G6mI2sfSQ==,
       }
 
-  json-schema-to-ts@3.1.1:
-    resolution:
-      {
-        integrity: sha512-+DWg8jCJG2TEnpy7kOm/7/AxaYoaRbjVB4LFZLySZlWn8exGs3A4OLJR966cVvU26N7X9TWxl+Jsw7dzAqKT6g==,
-      }
-    engines: { node: ">=16" }
-
   json-schema-traverse@0.4.1:
     resolution:
       {
@@ -7770,13 +7606,6 @@ packages:
       }
     engines: { node: ">= 0.4" }
 
-  obug@2.2.1:
-    resolution:
-      {
-        integrity: sha512-XrsrhT5sybtKI6wakr2SPOlGZWWYbUXZ7a0jT8/QOeAPau+1X/bSegNe5YR75oJmEZQbKningirmGOEJCIk61Q==,
-      }
-    engines: { node: ">=12.20.0" }
-
   ocache@0.3.2:
     resolution:
       {
@@ -8501,13 +8330,13 @@ packages:
       "@types/react":
         optional: true
 
-  react-dom@19.2.4:
+  react-dom@19.2.7:
     resolution:
       {
-        integrity: sha512-AXJdLo8kgMbimY95O2aKQqsz2iWi9jMgKJhRBAxECE4IFxfcazB2LmzloIoibJI3C12IlY20+KFaLv+71bUJeQ==,
+        integrity: sha512-t0BRVXvbiE/o20Hfw669rLbMCDWtYZLvmJigy2f0MxsXF+71pxhR3xOkspmsO8h3ZlNzyibAmtCa3l4lYKk6gQ==,
       }
     peerDependencies:
-      react: ^19.2.4
+      react: ^19.2.7
 
   react-is@16.13.1:
     resolution:
@@ -8578,10 +8407,10 @@ packages:
       "@types/react":
         optional: true
 
-  react@19.2.4:
+  react@19.2.7:
     resolution:
       {
-        integrity: sha512-9nfp2hYpCwOjAN+8TZFGhtWEwgvWHXqESH8qT89AT/lWklpLON22Lc8pEtnpsZz7VmawabSU0gCjnj8aC0euHQ==,
+        integrity: sha512-HNe9WslTbXmFK8o8cmwgAeJFSBvt1bPdHCVKtaaV+WlAN36mpT4hcRpwbf3fY56ar2oIXzsBpOAiIRHAdY0OlQ==,
       }
     engines: { node: ">=0.10.0" }
 
@@ -9123,19 +8952,6 @@ packages:
       }
     engines: { node: ">= 10.0.0", npm: ">= 3.0.0" }
 
-  sonner@2.0.8:
-    resolution:
-      {
-        integrity: sha512-UM/ByIoFra8yzV75n1o0Puu0bw5U/9UNnDacrJNspekBewIfsQ3D6ez1nvlWpt7aTsO6rujQtifBpycwIivqlg==,
-      }
-    peerDependencies:
-      "@types/react": ^18.0.0 || ^19.0.0
-      react: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-      react-dom: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      "@types/react":
-        optional: true
-
   source-map-js@1.2.2:
     resolution:
       {
@@ -9217,12 +9033,6 @@ packages:
         integrity: sha512-KGzahc7puUKkzyMt+IqAep+TVNbKP+k2Lmwhub39m1AsTSkaDutx56aDCo+HLDzf/D26BIHTJWNiTG1KAJiQCg==,
       }
 
-  standardwebhooks@1.1.1:
-    resolution:
-      {
-        integrity: sha512-bCbX9ZEyFkWPsRz7Bl3NuQUJohmwGSev/yhr7vhaGPlc4AfIrspIRa6cPTBuI1ItmrTDJ4d/S2hCsfe4+vQGnQ==,
-      }
-
   statuses@2.0.2:
     resolution:
       {
@@ -9234,12 +9044,6 @@ packages:
     resolution:
       {
         integrity: sha512-5GS12FdOZNliM5mAOxFRg7Ir0pWz8MdpYm6AY6VPkGpbA7ZzmbzNcBJQ0GPvvyWgcY7QAhCgf9Uy89I03faLkg==,
-      }
-
-  std-env@4.3.0:
-    resolution:
-      {
-        integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==,
       }
 
   stdin-discarder@0.2.2:
@@ -9480,13 +9284,6 @@ packages:
         integrity: sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==,
       }
 
-  tinybench@6.2.1:
-    resolution:
-      {
-        integrity: sha512-IAbQaPJIIdhVxi0mqy9lez1wEwje0UQf9F1vwtbelEG5Nbgn0nPOxCvU+mNeNS9gyJTAhrHp74CbUaSynQpZcQ==,
-      }
-    engines: { node: ">=20.0.0" }
-
   tinyexec@1.3.1:
     resolution:
       {
@@ -9532,12 +9329,6 @@ packages:
     resolution:
       {
         integrity: sha512-tmMpK00BjZiUyVyvrBK7knerNgmgvcV/KLVyuma/SC+TQN167GrMRciANTz09+k3zW8L8t60jWO1GpfkZdjTaw==,
-      }
-
-  ts-algebra@2.0.0:
-    resolution:
-      {
-        integrity: sha512-FPAhNPFMrkwz76P7cdjdmiShwMynZYN6SgOujD1urY4oNm80Ou9oMdmbR45LotcKOXoy7wSmHkRFE6Mxbrhefw==,
       }
 
   ts-api-utils@2.5.0:
@@ -10022,50 +9813,6 @@ packages:
       vite:
         optional: true
 
-  vitest@5.0.3:
-    resolution:
-      {
-        integrity: sha512-xMw97S3rjdtj5dkVat7jCsqWBpvchs3RlpQctUqwJD0KkERk40vz2fJ77lDwW/Vzh/pk18eItYAzkodhSes3jQ==,
-      }
-    engines: { node: ^22.12.0 || ^24.0.0 || >=26.0.0 }
-    hasBin: true
-    peerDependencies:
-      "@edge-runtime/vm": "*"
-      "@opentelemetry/api": ^1.9.0
-      "@types/node": ^22.0.0 || >=24.0.0
-      "@vitest/browser-playwright": 5.0.3
-      "@vitest/browser-preview": 5.0.3
-      "@vitest/browser-webdriverio": ^5.0.0-beta.5 || >=5.0.0
-      "@vitest/coverage-istanbul": 5.0.3
-      "@vitest/coverage-v8": 5.0.3
-      "@vitest/ui": 5.0.3
-      happy-dom: "*"
-      jsdom: "*"
-      vite: ^6.4.0 || ^7.0.0 || ^8.0.0
-    peerDependenciesMeta:
-      "@edge-runtime/vm":
-        optional: true
-      "@opentelemetry/api":
-        optional: true
-      "@types/node":
-        optional: true
-      "@vitest/browser-playwright":
-        optional: true
-      "@vitest/browser-preview":
-        optional: true
-      "@vitest/browser-webdriverio":
-        optional: true
-      "@vitest/coverage-istanbul":
-        optional: true
-      "@vitest/coverage-v8":
-        optional: true
-      "@vitest/ui":
-        optional: true
-      happy-dom:
-        optional: true
-      jsdom:
-        optional: true
-
   web-namespaces@2.0.1:
     resolution:
       {
@@ -10132,14 +9879,6 @@ packages:
         integrity: sha512-GlaYyEb07DPxYCKhKzplCWBJtvxZcZMrL+4UkrTSJHHPyZU4mYYTv3qaOe77H7EODLSSopAUFAc6W8U4yqvscg==,
       }
     engines: { node: ^16.13.0 || >=18.0.0 }
-    hasBin: true
-
-  why-is-node-running@3.2.1:
-    resolution:
-      {
-        integrity: sha512-Tb2FUhB4vUsGQlfSquQLYkApkuPAFQXGFzxWKHHumVz2dK+X1RUm/HnID4+TfIGYJ1kTcwOaCk/buYCEJr6YjQ==,
-      }
-    engines: { node: ">=20.11" }
     hasBin: true
 
   winston-transport@4.9.0:
@@ -10323,29 +10062,20 @@ packages:
       }
 
 snapshots:
-  "@a2a-js/sdk@1.3.0(@grpc/grpc-js@1.14.6)(express@5.3.0(supports-color@7.2.0))(mysql2@3.15.3)(pg@8.23.1)":
-    dependencies:
-      jose: 6.2.12
-    optionalDependencies:
-      "@grpc/grpc-js": 1.14.6
-      express: 5.3.0(supports-color@7.2.0)
-      mysql2: 3.15.3
-      pg: 8.23.1
-
   "@a2ui/markdown-it@0.1.2(@a2ui/web_core@0.10.7)":
     dependencies:
       "@a2ui/web_core": 0.10.7
       dompurify: 3.4.11
       markdown-it: 14.3.2
 
-  "@a2ui/react@0.10.2(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(zod@3.25.76)":
+  "@a2ui/react@0.10.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(zod@3.25.76)":
     dependencies:
       "@a2ui/markdown-it": 0.1.2(@a2ui/web_core@0.10.7)
       "@a2ui/web_core": 0.10.7
       clsx: 2.1.1
       markdown-it: 14.3.2
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
       zod: 3.25.76
 
   "@a2ui/web_core@0.10.7":
@@ -10392,13 +10122,6 @@ snapshots:
   "@ai-sdk/provider@4.0.26":
     dependencies:
       json-schema: 0.4.0
-
-  "@anthropic-ai/sdk@0.104.2(zod@3.25.76)":
-    dependencies:
-      json-schema-to-ts: 3.1.1
-      standardwebhooks: 1.1.1
-    optionalDependencies:
-      zod: 3.25.76
 
   "@aws-sdk/checksums@3.1001.2":
     dependencies:
@@ -10753,28 +10476,28 @@ snapshots:
       "@babel/helper-string-parser": 7.29.7
       "@babel/helper-validator-identifier": 7.29.7
 
-  "@base-ui/react@1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@base-ui/react@1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
       "@babel/runtime": 7.29.10
-      "@base-ui/utils": 0.4.0(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@floating-ui/react-dom": 2.1.9(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      "@base-ui/utils": 0.4.0(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@floating-ui/react-dom": 2.1.9(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       "@floating-ui/utils": 0.2.12
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
-      use-sync-external-store: 1.7.0(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
+      use-sync-external-store: 1.7.0(react@19.2.7)
     optionalDependencies:
       "@date-fns/tz": 1.5.0
       "@types/react": 19.3.0
       date-fns: 4.4.0
 
-  "@base-ui/utils@0.4.0(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@base-ui/utils@0.4.0(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
       "@babel/runtime": 7.29.10
       "@floating-ui/utils": 0.2.12
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
       reselect: 5.3.0
-      use-sync-external-store: 1.7.0(react@19.2.4)
+      use-sync-external-store: 1.7.0(react@19.2.7)
     optionalDependencies:
       "@types/react": 19.3.0
 
@@ -11010,11 +10733,11 @@ snapshots:
       "@floating-ui/core": 1.8.0
       "@floating-ui/utils": 0.2.12
 
-  "@floating-ui/react-dom@2.1.9(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@floating-ui/react-dom@2.1.9(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
       "@floating-ui/dom": 1.8.0
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
 
   "@floating-ui/utils@0.2.12": {}
 
@@ -11101,19 +10824,11 @@ snapshots:
       - openai
       - ws
 
-  "@langchain/langgraph-checkpoint-postgres@1.0.6(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(@langchain/langgraph-checkpoint@1.1.6(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0)))":
-    dependencies:
-      "@langchain/core": 1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0)
-      "@langchain/langgraph-checkpoint": 1.1.6(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))
-      pg: 8.23.1
-    transitivePeerDependencies:
-      - pg-native
-
   "@langchain/langgraph-checkpoint@1.1.6(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))":
     dependencies:
       "@langchain/core": 1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0)
 
-  "@langchain/langgraph-sdk@1.12.3(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@langchain/langgraph-sdk@1.12.3(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
       "@langchain/core": 1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0)
       "@langchain/protocol": 0.0.19
@@ -11121,33 +10836,20 @@ snapshots:
       p-queue: 9.3.3
       p-retry: 7.1.1
     optionalDependencies:
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
 
-  "@langchain/langgraph@1.4.21(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(zod@3.25.76)":
+  "@langchain/langgraph@1.4.21(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(zod@3.25.76)":
     dependencies:
       "@langchain/core": 1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0)
       "@langchain/langgraph-checkpoint": 1.1.6(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))
-      "@langchain/langgraph-sdk": 1.12.3(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      "@langchain/langgraph-sdk": 1.12.3(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       "@langchain/protocol": 0.0.19
       "@standard-schema/spec": 1.1.0
       zod: 3.25.76
     transitivePeerDependencies:
       - react
       - react-dom
-
-  "@langchain/openai@1.6.2(@aws-sdk/credential-provider-node@3.972.85)(@langchain/core@1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0))(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)":
-    dependencies:
-      "@langchain/core": 1.2.17(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.222.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.11.0(@opentelemetry/api@1.9.1))(openai@7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0)
-      js-tiktoken: 1.0.21
-      openai: 7.32.0(@aws-sdk/credential-provider-node@3.972.85)(@smithy/signature-v4@5.7.4)(undici@7.30.0)(ws@8.22.0)(zod@3.25.76)
-      zod: 3.25.76
-    transitivePeerDependencies:
-      - "@aws-sdk/credential-provider-node"
-      - "@smithy/hash-node"
-      - "@smithy/signature-v4"
-      - undici
-      - ws
 
   "@langchain/protocol@0.0.19": {}
 
@@ -11485,11 +11187,11 @@ snapshots:
 
   "@prisma/client-runtime-utils@7.10.0": {}
 
-  "@prisma/client@7.10.0(prisma@7.10.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@6.0.3))(typescript@6.0.3)":
+  "@prisma/client@7.10.0(prisma@7.10.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3))(typescript@6.0.3)":
     dependencies:
       "@prisma/client-runtime-utils": 7.10.0
     optionalDependencies:
-      prisma: 7.10.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@6.0.3)
+      prisma: 7.10.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3)
       typescript: 6.0.3
 
   "@prisma/config@7.10.0":
@@ -11562,22 +11264,22 @@ snapshots:
       env-paths: 3.0.0
       proper-lockfile: 4.1.2
 
-  "@prisma/studio-core@0.33.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@prisma/studio-core@0.33.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
-      "@radix-ui/react-toggle": 1.1.10(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      "@radix-ui/react-toggle": 1.1.10(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       "@types/react": 19.3.0
       "@visx/curve": 4.0.1-alpha.0
       "@visx/event": 4.0.1-alpha.0
-      "@visx/grid": 4.0.1-alpha.0(react@19.2.4)
-      "@visx/group": 4.0.1-alpha.0(react@19.2.4)
-      "@visx/responsive": 4.0.1-alpha.0(react@19.2.4)
+      "@visx/grid": 4.0.1-alpha.0(react@19.2.7)
+      "@visx/group": 4.0.1-alpha.0(react@19.2.7)
+      "@visx/responsive": 4.0.1-alpha.0(react@19.2.7)
       "@visx/scale": 4.0.1-alpha.0
-      "@visx/shape": 4.0.1-alpha.0(react@19.2.4)
+      "@visx/shape": 4.0.1-alpha.0(react@19.2.7)
       d3-array: 3.2.4
       d3-shape: 3.2.0
       elkjs: 0.11.1
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     transitivePeerDependencies:
       - "@types/react-dom"
 
@@ -11605,196 +11307,196 @@ snapshots:
 
   "@radix-ui/primitive@1.1.7": {}
 
-  "@radix-ui/react-compose-refs@1.1.2(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-compose-refs@1.1.2(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-compose-refs@1.1.5(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-compose-refs@1.1.5(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-context@1.2.2(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-context@1.2.2(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-dialog@1.2.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@radix-ui/react-dialog@1.2.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
       "@radix-ui/primitive": 1.1.7
-      "@radix-ui/react-compose-refs": 1.1.5(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-context": 1.2.2(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-dismissable-layer": 1.1.20(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@radix-ui/react-focus-guards": 1.1.6(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-focus-scope": 1.2.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@radix-ui/react-id": 1.1.4(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-portal": 1.1.18(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@radix-ui/react-presence": 1.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@radix-ui/react-primitive": 2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@radix-ui/react-slot": 1.4.0(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-use-controllable-state": 1.2.6(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.4)
+      "@radix-ui/react-compose-refs": 1.1.5(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-context": 1.2.2(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-dismissable-layer": 1.1.20(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@radix-ui/react-focus-guards": 1.1.6(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-focus-scope": 1.2.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@radix-ui/react-id": 1.1.4(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-portal": 1.1.18(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@radix-ui/react-presence": 1.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@radix-ui/react-primitive": 2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@radix-ui/react-slot": 1.4.0(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-use-controllable-state": 1.2.6(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.7)
       aria-hidden: 1.2.6
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
-      react-remove-scroll: 2.7.2(@types/react@19.3.0)(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
+      react-remove-scroll: 2.7.2(@types/react@19.3.0)(react@19.2.7)
     optionalDependencies:
       "@types/react": 19.3.0
       "@types/react-dom": 19.3.0(@types/react@19.3.0)
 
-  "@radix-ui/react-dismissable-layer@1.1.20(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@radix-ui/react-dismissable-layer@1.1.20(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
       "@radix-ui/primitive": 1.1.7
-      "@radix-ui/react-compose-refs": 1.1.5(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-primitive": 2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@radix-ui/react-use-callback-ref": 1.1.4(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-use-effect-event": 0.0.5(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      "@radix-ui/react-compose-refs": 1.1.5(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-primitive": 2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@radix-ui/react-use-callback-ref": 1.1.4(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-use-effect-event": 0.0.5(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     optionalDependencies:
       "@types/react": 19.3.0
       "@types/react-dom": 19.3.0(@types/react@19.3.0)
 
-  "@radix-ui/react-focus-guards@1.1.6(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-focus-guards@1.1.6(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-focus-scope@1.2.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@radix-ui/react-focus-scope@1.2.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
-      "@radix-ui/react-compose-refs": 1.1.5(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-primitive": 2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@radix-ui/react-use-callback-ref": 1.1.4(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
-    optionalDependencies:
-      "@types/react": 19.3.0
-      "@types/react-dom": 19.3.0(@types/react@19.3.0)
-
-  "@radix-ui/react-id@1.1.4(@types/react@19.3.0)(react@19.2.4)":
-    dependencies:
-      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
-    optionalDependencies:
-      "@types/react": 19.3.0
-
-  "@radix-ui/react-portal@1.1.18(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
-    dependencies:
-      "@radix-ui/react-primitive": 2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      "@radix-ui/react-compose-refs": 1.1.5(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-primitive": 2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@radix-ui/react-use-callback-ref": 1.1.4(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     optionalDependencies:
       "@types/react": 19.3.0
       "@types/react-dom": 19.3.0(@types/react@19.3.0)
 
-  "@radix-ui/react-presence@1.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@radix-ui/react-id@1.1.4(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
+    optionalDependencies:
+      "@types/react": 19.3.0
+
+  "@radix-ui/react-portal@1.1.18(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
+    dependencies:
+      "@radix-ui/react-primitive": 2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     optionalDependencies:
       "@types/react": 19.3.0
       "@types/react-dom": 19.3.0(@types/react@19.3.0)
 
-  "@radix-ui/react-primitive@2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@radix-ui/react-presence@1.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
-      "@radix-ui/react-slot": 1.4.0(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     optionalDependencies:
       "@types/react": 19.3.0
       "@types/react-dom": 19.3.0(@types/react@19.3.0)
 
-  "@radix-ui/react-primitive@2.1.3(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@radix-ui/react-primitive@2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
-      "@radix-ui/react-slot": 1.2.3(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      "@radix-ui/react-slot": 1.4.0(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     optionalDependencies:
       "@types/react": 19.3.0
       "@types/react-dom": 19.3.0(@types/react@19.3.0)
 
-  "@radix-ui/react-slot@1.2.3(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-primitive@2.1.3(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
-      "@radix-ui/react-compose-refs": 1.1.2(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
+      "@radix-ui/react-slot": 1.2.3(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
+    optionalDependencies:
+      "@types/react": 19.3.0
+      "@types/react-dom": 19.3.0(@types/react@19.3.0)
+
+  "@radix-ui/react-slot@1.2.3(@types/react@19.3.0)(react@19.2.7)":
+    dependencies:
+      "@radix-ui/react-compose-refs": 1.1.2(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-slot@1.4.0(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-slot@1.4.0(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      "@radix-ui/react-compose-refs": 1.1.5(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
+      "@radix-ui/react-compose-refs": 1.1.5(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-toggle@1.1.10(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@radix-ui/react-toggle@1.1.10(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
       "@radix-ui/primitive": 1.1.3
-      "@radix-ui/react-primitive": 2.1.3(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@radix-ui/react-use-controllable-state": 1.2.2(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      "@radix-ui/react-primitive": 2.1.3(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@radix-ui/react-use-controllable-state": 1.2.2(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     optionalDependencies:
       "@types/react": 19.3.0
       "@types/react-dom": 19.3.0(@types/react@19.3.0)
 
-  "@radix-ui/react-use-callback-ref@1.1.4(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-use-callback-ref@1.1.4(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-use-controllable-state@1.2.2(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-use-controllable-state@1.2.2(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      "@radix-ui/react-use-effect-event": 0.0.2(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-use-layout-effect": 1.1.1(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
+      "@radix-ui/react-use-effect-event": 0.0.2(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-use-layout-effect": 1.1.1(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-use-controllable-state@1.2.6(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-use-controllable-state@1.2.6(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
       "@radix-ui/primitive": 1.1.7
-      "@radix-ui/react-use-effect-event": 0.0.5(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
+      "@radix-ui/react-use-effect-event": 0.0.5(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-use-effect-event@0.0.2(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-use-effect-event@0.0.2(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      "@radix-ui/react-use-layout-effect": 1.1.1(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
+      "@radix-ui/react-use-layout-effect": 1.1.1(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-use-effect-event@0.0.5(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-use-effect-event@0.0.5(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.4)
-      react: 19.2.4
+      "@radix-ui/react-use-layout-effect": 1.1.4(@types/react@19.3.0)(react@19.2.7)
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-use-layout-effect@1.1.1(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-use-layout-effect@1.1.1(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@radix-ui/react-use-layout-effect@1.1.4(@types/react@19.3.0)(react@19.2.4)":
+  "@radix-ui/react-use-layout-effect@1.1.4(@types/react@19.3.0)(react@19.2.7)":
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  "@reduxjs/toolkit@2.13.0(react-redux@9.3.0(@types/react@19.3.0)(react@19.2.4)(redux@5.0.1))(react@19.2.4)":
+  "@reduxjs/toolkit@2.13.0(react-redux@9.3.0(@types/react@19.3.0)(react@19.2.7)(redux@5.0.1))(react@19.2.7)":
     dependencies:
       "@standard-schema/spec": 1.1.0
       "@standard-schema/utils": 0.3.0
@@ -11803,8 +11505,8 @@ snapshots:
       redux-thunk: 3.1.0(redux@5.0.1)
       reselect: 5.1.1
     optionalDependencies:
-      react: 19.2.4
-      react-redux: 9.3.0(@types/react@19.3.0)(react@19.2.4)(redux@5.0.1)
+      react: 19.2.7
+      react-redux: 9.3.0(@types/react@19.3.0)(react@19.2.7)(redux@5.0.1)
 
   "@rolldown/binding-android-arm-eabi@1.3.4":
     optional: true
@@ -11874,10 +11576,10 @@ snapshots:
 
   "@sec-ant/readable-stream@0.4.1": {}
 
-  "@shadcn/react@0.3.1(@types/react@19.3.0)(react@19.2.4)":
+  "@shadcn/react@0.3.1(@types/react@19.3.0)(react@19.2.7)":
     optionalDependencies:
       "@types/react": 19.3.0
-      react: 19.2.4
+      react: 19.2.7
 
   "@shadcn/registry@0.1.3(supports-color@7.2.0)":
     dependencies:
@@ -11999,15 +11701,13 @@ snapshots:
       color: 5.0.3
       text-hex: 1.0.0
 
-  "@stablelib/base64@1.0.1": {}
-
   "@standard-schema/spec@1.1.0": {}
 
   "@standard-schema/utils@0.3.0": {}
 
-  "@streamdown/code@1.1.1(react@19.2.4)":
+  "@streamdown/code@1.1.1(react@19.2.7)":
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
       shiki: 3.23.0
 
   "@tailwindcss/node@4.3.5":
@@ -12080,39 +11780,39 @@ snapshots:
 
   "@tanstack/history@1.162.5": {}
 
-  "@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
       "@tanstack/history": 1.162.5
-      "@tanstack/react-store": 0.11.4(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      "@tanstack/react-store": 0.11.4(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       "@tanstack/router-core": 1.171.39
       isbot: 5.2.5
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     transitivePeerDependencies:
       - "@types/react"
 
-  "@tanstack/react-start-client@1.168.45(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@tanstack/react-start-client@1.168.45(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
-      "@tanstack/react-router": 1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      "@tanstack/react-router": 1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       "@tanstack/router-core": 1.171.39
       "@tanstack/start-client-core": 1.170.39
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     transitivePeerDependencies:
       - "@types/react"
 
-  "@tanstack/react-start-rsc@0.1.69(@types/react@19.3.0)(esbuild@0.28.2)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))":
+  "@tanstack/react-start-rsc@0.1.69(@types/react@19.3.0)(esbuild@0.28.2)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))":
     dependencies:
-      "@tanstack/react-router": 1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      "@tanstack/react-router": 1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       "@tanstack/router-core": 1.171.39
       "@tanstack/router-utils": 1.163.0(supports-color@7.2.0)
       "@tanstack/start-client-core": 1.170.39
       "@tanstack/start-fn-stubs": 1.162.0
-      "@tanstack/start-plugin-core": 1.173.0(@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+      "@tanstack/start-plugin-core": 1.173.0(@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       "@tanstack/start-storage-context": 1.167.41
       pathe: 2.0.3
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     transitivePeerDependencies:
       - "@farmfe/core"
       - "@rsbuild/core"
@@ -12127,29 +11827,29 @@ snapshots:
       - vite-plugin-solid
       - webpack
 
-  "@tanstack/react-start-server@1.167.52(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@tanstack/react-start-server@1.167.52(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
-      "@tanstack/react-router": 1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      "@tanstack/react-router": 1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       "@tanstack/router-core": 1.171.39
       "@tanstack/start-server-core": 1.169.45
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     transitivePeerDependencies:
       - "@types/react"
 
-  "@tanstack/react-start@1.170.0(@types/react@19.3.0)(esbuild@0.28.2)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))":
+  "@tanstack/react-start@1.170.0(@types/react@19.3.0)(esbuild@0.28.2)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))":
     dependencies:
-      "@tanstack/react-router": 1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@tanstack/react-start-client": 1.168.45(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@tanstack/react-start-rsc": 0.1.69(@types/react@19.3.0)(esbuild@0.28.2)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-      "@tanstack/react-start-server": 1.167.52(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      "@tanstack/react-router": 1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@tanstack/react-start-client": 1.168.45(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@tanstack/react-start-rsc": 0.1.69(@types/react@19.3.0)(esbuild@0.28.2)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+      "@tanstack/react-start-server": 1.167.52(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       "@tanstack/router-utils": 1.163.0(supports-color@7.2.0)
       "@tanstack/start-client-core": 1.170.39
-      "@tanstack/start-plugin-core": 1.173.0(@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+      "@tanstack/start-plugin-core": 1.173.0(@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       "@tanstack/start-server-core": 1.169.45
       pathe: 2.0.3
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     optionalDependencies:
       vite: 8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
     transitivePeerDependencies:
@@ -12166,12 +11866,12 @@ snapshots:
       - vite-plugin-solid
       - webpack
 
-  "@tanstack/react-store@0.11.4(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)":
+  "@tanstack/react-store@0.11.4(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)":
     dependencies:
       "@tanstack/store": 0.11.3
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
-      use-sync-external-store: 1.7.0(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
+      use-sync-external-store: 1.7.0(react@19.2.7)
     optionalDependencies:
       "@types/react": 19.3.0
 
@@ -12195,7 +11895,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  "@tanstack/router-plugin@1.170.0(@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))":
+  "@tanstack/router-plugin@1.170.0(@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))":
     dependencies:
       "@babel/core": 7.29.7(supports-color@7.2.0)
       "@babel/template": 7.29.7
@@ -12207,7 +11907,7 @@ snapshots:
       unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       zod: 4.6.5
     optionalDependencies:
-      "@tanstack/react-router": 1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      "@tanstack/react-router": 1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       vite: 8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
     transitivePeerDependencies:
       - "@farmfe/core"
@@ -12241,7 +11941,7 @@ snapshots:
 
   "@tanstack/start-fn-stubs@1.162.0": {}
 
-  "@tanstack/start-plugin-core@1.173.0(@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))":
+  "@tanstack/start-plugin-core@1.173.0(@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))":
     dependencies:
       "@babel/code-frame": 7.29.7
       "@babel/core": 7.29.7(supports-color@7.2.0)
@@ -12249,7 +11949,7 @@ snapshots:
       "@jridgewell/remapping": 2.3.5
       "@tanstack/router-core": 1.171.39
       "@tanstack/router-generator": 1.169.0(supports-color@7.2.0)
-      "@tanstack/router-plugin": 1.170.0(@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+      "@tanstack/router-plugin": 1.170.0(@tanstack/react-router@1.170.46(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       "@tanstack/router-utils": 1.163.0(supports-color@7.2.0)
       "@tanstack/start-server-core": 1.169.45
       exsolve: 1.1.3
@@ -12308,11 +12008,6 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  "@types/chai@5.2.3":
-    dependencies:
-      "@types/deep-eql": 4.0.2
-      assertion-error: 2.0.1
-
   "@types/css-font-loading-module@0.0.7": {}
 
   "@types/d3-array@3.0.3": {}
@@ -12370,8 +12065,6 @@ snapshots:
   "@types/debug@4.1.13":
     dependencies:
       "@types/ms": 2.1.0
-
-  "@types/deep-eql@4.0.2": {}
 
   "@types/estree-jsx@1.0.5":
     dependencies:
@@ -12614,47 +12307,47 @@ snapshots:
       "@types/react": 19.3.0
       "@visx/point": 4.0.1-alpha.0
 
-  "@visx/grid@4.0.1-alpha.0(react@19.2.4)":
+  "@visx/grid@4.0.1-alpha.0(react@19.2.7)":
     dependencies:
       "@types/react": 19.3.0
       "@visx/curve": 4.0.1-alpha.0
-      "@visx/group": 4.0.1-alpha.0(react@19.2.4)
+      "@visx/group": 4.0.1-alpha.0(react@19.2.7)
       "@visx/point": 4.0.1-alpha.0
       "@visx/scale": 4.0.1-alpha.0
-      "@visx/shape": 4.0.1-alpha.0(react@19.2.4)
+      "@visx/shape": 4.0.1-alpha.0(react@19.2.7)
       classnames: 2.5.1
-      react: 19.2.4
+      react: 19.2.7
 
-  "@visx/group@4.0.1-alpha.0(react@19.2.4)":
+  "@visx/group@4.0.1-alpha.0(react@19.2.7)":
     dependencies:
       "@types/react": 19.3.0
       classnames: 2.5.1
-      react: 19.2.4
+      react: 19.2.7
 
   "@visx/point@4.0.1-alpha.0": {}
 
-  "@visx/responsive@4.0.1-alpha.0(react@19.2.4)":
+  "@visx/responsive@4.0.1-alpha.0(react@19.2.7)":
     dependencies:
       "@types/lodash": 4.17.26
       "@types/react": 19.3.0
       lodash: 4.18.1
-      react: 19.2.4
+      react: 19.2.7
 
   "@visx/scale@4.0.1-alpha.0":
     dependencies:
       "@visx/vendor": 4.0.0-alpha.0
 
-  "@visx/shape@4.0.1-alpha.0(react@19.2.4)":
+  "@visx/shape@4.0.1-alpha.0(react@19.2.7)":
     dependencies:
       "@types/lodash": 4.17.26
       "@types/react": 19.3.0
       "@visx/curve": 4.0.1-alpha.0
-      "@visx/group": 4.0.1-alpha.0(react@19.2.4)
+      "@visx/group": 4.0.1-alpha.0(react@19.2.7)
       "@visx/scale": 4.0.1-alpha.0
       "@visx/vendor": 4.0.0-alpha.0
       classnames: 2.5.1
       lodash: 4.18.1
-      react: 19.2.4
+      react: 19.2.7
 
   "@visx/vendor@4.0.0-alpha.0":
     dependencies:
@@ -12687,17 +12380,6 @@ snapshots:
       "@rolldown/pluginutils": 1.0.1
       vite: 8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
-  "@vitest/mocker@5.0.3(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))":
-    dependencies:
-      "@jridgewell/trace-mapping": 0.3.31
-      "@vitest/spy": 5.0.3
-      estree-walker: 3.0.3
-      magic-string: 1.4.3
-    optionalDependencies:
-      vite: 8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-
-  "@vitest/spy@5.0.3": {}
-
   "@workflow/serde@4.1.0": {}
 
   "@xmldom/xmldom@0.8.15": {}
@@ -12707,7 +12389,7 @@ snapshots:
   "@xterm/xterm@5.5.0":
     optional: true
 
-  "@yukino.js/sentry@file:../yukino-sentry/sentry(react@19.2.4)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))":
+  "@yukino.js/sentry@file:../yukino-sentry/sentry(react@19.2.7)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))":
     dependencies:
       "@fingerprintjs/fingerprintjs": 5.3.0
       "@rrweb/record": 2.1.0
@@ -12717,7 +12399,7 @@ snapshots:
       web-vitals: 5.3.0
       zod: 4.6.5
     optionalDependencies:
-      react: 19.2.4
+      react: 19.2.7
       vite: 8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
   "@zenfs/core@2.3.8":
@@ -12862,8 +12544,6 @@ snapshots:
       get-intrinsic: 1.3.0
       is-array-buffer: 3.0.5
 
-  assertion-error@2.0.1: {}
-
   ast-types@0.16.3:
     dependencies:
       tslib: 2.8.1
@@ -12999,8 +12679,6 @@ snapshots:
 
   ccount@2.0.1: {}
 
-  chai@6.3.0: {}
-
   chalk@4.1.2:
     dependencies:
       ansi-styles: 4.3.0
@@ -13046,14 +12724,14 @@ snapshots:
 
   clsx@2.1.1: {}
 
-  cmdk@1.1.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
+  cmdk@1.1.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
     dependencies:
-      "@radix-ui/react-compose-refs": 1.1.5(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-dialog": 1.2.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      "@radix-ui/react-id": 1.1.4(@types/react@19.3.0)(react@19.2.4)
-      "@radix-ui/react-primitive": 2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      "@radix-ui/react-compose-refs": 1.1.5(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-dialog": 1.2.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      "@radix-ui/react-id": 1.1.4(@types/react@19.3.0)(react@19.2.7)
+      "@radix-ui/react-primitive": 2.1.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
     transitivePeerDependencies:
       - "@types/react"
       - "@types/react-dom"
@@ -13343,11 +13021,11 @@ snapshots:
 
   elkjs@0.11.1: {}
 
-  embla-carousel-react@8.6.0(react@19.2.4):
+  embla-carousel-react@8.6.0(react@19.2.7):
     dependencies:
       embla-carousel: 8.6.0
       embla-carousel-reactive-utils: 8.6.0(embla-carousel@8.6.0)
-      react: 19.2.4
+      react: 19.2.7
 
   embla-carousel-reactive-utils@8.6.0(embla-carousel@8.6.0):
     dependencies:
@@ -13457,8 +13135,6 @@ snapshots:
   es-define-property@1.0.1: {}
 
   es-errors@1.3.0: {}
-
-  es-module-lexer@2.3.2: {}
 
   es-module-lexer@3.0.3: {}
 
@@ -13700,10 +13376,6 @@ snapshots:
 
   estree-util-is-identifier-name@3.0.0: {}
 
-  estree-walker@3.0.3:
-    dependencies:
-      "@types/estree": 1.0.9
-
   esutils@2.0.3: {}
 
   etag@1.8.1: {}
@@ -13748,8 +13420,6 @@ snapshots:
       signal-exit: 4.1.0
       strip-final-newline: 4.0.0
       yoctocolors: 2.2.0
-
-  expect-type@1.4.0: {}
 
   express-rate-limit@8.7.1(express@5.3.0(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
@@ -13819,8 +13489,6 @@ snapshots:
   fast-querystring@1.1.2:
     dependencies:
       fast-decode-uri-component: 1.0.1
-
-  fast-sha256@1.3.0: {}
 
   fast-uri@3.1.8: {}
 
@@ -13898,14 +13566,14 @@ snapshots:
 
   forwarded@0.2.0: {}
 
-  framer-motion@13.5.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
+  framer-motion@13.5.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
     dependencies:
       motion-dom: 13.5.1
       motion-utils: 13.5.0
       tslib: 2.8.1
     optionalDependencies:
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
 
   fresh@2.0.0: {}
 
@@ -14213,10 +13881,10 @@ snapshots:
 
   inline-style-parser@0.2.7: {}
 
-  input-otp@1.5.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
+  input-otp@1.5.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
     dependencies:
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
 
   int53@1.0.0: {}
 
@@ -14456,11 +14124,6 @@ snapshots:
 
   json-buffer@3.0.1: {}
 
-  json-schema-to-ts@3.1.1:
-    dependencies:
-      "@babel/runtime": 7.29.10
-      ts-algebra: 2.0.0
-
   json-schema-traverse@0.4.1: {}
 
   json-schema-traverse@1.0.0: {}
@@ -14633,9 +14296,9 @@ snapshots:
 
   lru.min@1.1.5: {}
 
-  lucide-react@1.54.0(@types/react@19.3.0)(react@19.2.4):
+  lucide-react@1.54.0(@types/react@19.3.0)(react@19.2.7):
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
@@ -15085,13 +14748,13 @@ snapshots:
 
   motion-utils@13.5.0: {}
 
-  motion@13.5.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
+  motion@13.5.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
     dependencies:
-      framer-motion: 13.5.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      framer-motion: 13.5.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       tslib: 2.8.1
     optionalDependencies:
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
 
   ms@2.1.3: {}
 
@@ -15200,8 +14863,6 @@ snapshots:
       define-properties: 1.2.1
       es-object-atoms: 1.1.2
 
-  obug@2.2.1: {}
-
   ocache@0.3.2: {}
 
   ohash@2.0.12: {}
@@ -15256,6 +14917,7 @@ snapshots:
       undici: 7.30.0
       ws: 8.22.0
       zod: 3.25.76
+    optional: true
 
   option@0.2.4: {}
 
@@ -15479,12 +15141,12 @@ snapshots:
     dependencies:
       parse-ms: 4.0.0
 
-  prisma@7.10.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@6.0.3):
+  prisma@7.10.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3):
     dependencies:
       "@prisma/config": 7.10.0
       "@prisma/dev": 0.24.17(typescript@6.0.3)
       "@prisma/engines": 7.10.0
-      "@prisma/studio-core": 0.33.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      "@prisma/studio-core": 0.33.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       mysql2: 3.15.3
       postgres: 3.4.7
     optionalDependencies:
@@ -15566,63 +15228,63 @@ snapshots:
       defu: 6.1.7
       destr: 2.0.5
 
-  react-day-picker@10.0.2(@types/react@19.3.0)(react@19.2.4):
+  react-day-picker@10.0.2(@types/react@19.3.0)(react@19.2.7):
     dependencies:
       "@date-fns/tz": 1.5.0
       date-fns: 4.4.0
-      react: 19.2.4
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  react-dom@19.2.4(react@19.2.4):
+  react-dom@19.2.7(react@19.2.7):
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
       scheduler: 0.27.0
 
   react-is@16.13.1: {}
 
-  react-redux@9.3.0(@types/react@19.3.0)(react@19.2.4)(redux@5.0.1):
+  react-redux@9.3.0(@types/react@19.3.0)(react@19.2.7)(redux@5.0.1):
     dependencies:
       "@types/use-sync-external-store": 0.0.6
-      react: 19.2.4
-      use-sync-external-store: 1.7.0(react@19.2.4)
+      react: 19.2.7
+      use-sync-external-store: 1.7.0(react@19.2.7)
     optionalDependencies:
       "@types/react": 19.3.0
       redux: 5.0.1
 
-  react-remove-scroll-bar@2.3.8(@types/react@19.3.0)(react@19.2.4):
+  react-remove-scroll-bar@2.3.8(@types/react@19.3.0)(react@19.2.7):
     dependencies:
-      react: 19.2.4
-      react-style-singleton: 2.2.3(@types/react@19.3.0)(react@19.2.4)
+      react: 19.2.7
+      react-style-singleton: 2.2.3(@types/react@19.3.0)(react@19.2.7)
       tslib: 2.8.1
     optionalDependencies:
       "@types/react": 19.3.0
 
-  react-remove-scroll@2.7.2(@types/react@19.3.0)(react@19.2.4):
+  react-remove-scroll@2.7.2(@types/react@19.3.0)(react@19.2.7):
     dependencies:
-      react: 19.2.4
-      react-remove-scroll-bar: 2.3.8(@types/react@19.3.0)(react@19.2.4)
-      react-style-singleton: 2.2.3(@types/react@19.3.0)(react@19.2.4)
+      react: 19.2.7
+      react-remove-scroll-bar: 2.3.8(@types/react@19.3.0)(react@19.2.7)
+      react-style-singleton: 2.2.3(@types/react@19.3.0)(react@19.2.7)
       tslib: 2.8.1
-      use-callback-ref: 1.3.3(@types/react@19.3.0)(react@19.2.4)
-      use-sidecar: 1.1.3(@types/react@19.3.0)(react@19.2.4)
+      use-callback-ref: 1.3.3(@types/react@19.3.0)(react@19.2.7)
+      use-sidecar: 1.1.3(@types/react@19.3.0)(react@19.2.7)
     optionalDependencies:
       "@types/react": 19.3.0
 
-  react-resizable-panels@4.14.3(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
+  react-resizable-panels@4.14.3(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
     dependencies:
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
 
-  react-style-singleton@2.2.3(@types/react@19.3.0)(react@19.2.4):
+  react-style-singleton@2.2.3(@types/react@19.3.0)(react@19.2.7):
     dependencies:
       get-nonce: 1.0.1
-      react: 19.2.4
+      react: 19.2.7
       tslib: 2.8.1
     optionalDependencies:
       "@types/react": 19.3.0
 
-  react@19.2.4: {}
+  react@19.2.7: {}
 
   readable-stream@2.3.8:
     dependencies:
@@ -15658,21 +15320,21 @@ snapshots:
       tiny-invariant: 1.3.3
       tslib: 2.8.1
 
-  recharts@3.8.0(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(redux@5.0.1):
+  recharts@3.8.0(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react-is@16.13.1)(react@19.2.7)(redux@5.0.1):
     dependencies:
-      "@reduxjs/toolkit": 2.13.0(react-redux@9.3.0(@types/react@19.3.0)(react@19.2.4)(redux@5.0.1))(react@19.2.4)
+      "@reduxjs/toolkit": 2.13.0(react-redux@9.3.0(@types/react@19.3.0)(react@19.2.7)(redux@5.0.1))(react@19.2.7)
       clsx: 2.1.1
       decimal.js-light: 2.5.1
       es-toolkit: 1.52.0
       eventemitter3: 5.0.4
       immer: 10.2.0
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
       react-is: 16.13.1
-      react-redux: 9.3.0(@types/react@19.3.0)(react@19.2.4)(redux@5.0.1)
+      react-redux: 9.3.0(@types/react@19.3.0)(react@19.2.7)(redux@5.0.1)
       reselect: 5.1.1
       tiny-invariant: 1.3.3
-      use-sync-external-store: 1.7.0(react@19.2.4)
+      use-sync-external-store: 1.7.0(react@19.2.7)
       victory-vendor: 37.3.6
     transitivePeerDependencies:
       - "@types/react"
@@ -16070,13 +15732,6 @@ snapshots:
       ip-address: 10.7.3
       smart-buffer: 4.2.0
 
-  sonner@2.0.8(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
-    dependencies:
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
-    optionalDependencies:
-      "@types/react": 19.3.0
-
   source-map-js@1.2.2: {}
 
   source-map-js@1.3.0: {}
@@ -16102,16 +15757,9 @@ snapshots:
 
   stack-trace@0.0.10: {}
 
-  standardwebhooks@1.1.1:
-    dependencies:
-      "@stablelib/base64": 1.0.1
-      fast-sha256: 1.3.0
-
   statuses@2.0.2: {}
 
   std-env@3.10.0: {}
-
-  std-env@4.3.0: {}
 
   stdin-discarder@0.2.2: {}
 
@@ -16120,14 +15768,14 @@ snapshots:
       es-errors: 1.3.0
       internal-slot: 1.1.0
 
-  streamdown@2.7.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(supports-color@7.2.0):
+  streamdown@2.7.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@7.2.0):
     dependencies:
       clsx: 2.1.1
       hast-util-to-jsx-runtime: 2.3.6(supports-color@7.2.0)
       html-url-attributes: 3.0.1
       marked: 18.1.0
-      react: 19.2.4
-      react-dom: 19.2.4(react@19.2.4)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
       rehype-harden: 1.1.8
       rehype-raw: 7.0.0
       rehype-sanitize: 6.0.0
@@ -16270,8 +15918,6 @@ snapshots:
 
   tiny-invariant@1.3.3: {}
 
-  tinybench@6.2.1: {}
-
   tinyexec@1.3.1: {}
 
   tinyglobby@0.2.17:
@@ -16290,8 +15936,6 @@ snapshots:
   triple-beam@1.4.1: {}
 
   trough@2.2.0: {}
-
-  ts-algebra@2.0.0: {}
 
   ts-api-utils@2.5.0(typescript@6.0.3):
     dependencies:
@@ -16497,34 +16141,34 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  use-callback-ref@1.3.3(@types/react@19.3.0)(react@19.2.4):
+  use-callback-ref@1.3.3(@types/react@19.3.0)(react@19.2.7):
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
       tslib: 2.8.1
     optionalDependencies:
       "@types/react": 19.3.0
 
-  use-intl@4.14.9(@types/react@19.3.0)(react@19.2.4):
+  use-intl@4.14.9(@types/react@19.3.0)(react@19.2.7):
     dependencies:
       "@formatjs/fast-memoize": 3.1.7
       "@schummar/icu-type-parser": 1.21.5
       icu-minify: 4.14.9
       intl-messageformat: 11.2.15
-      react: 19.2.4
+      react: 19.2.7
     optionalDependencies:
       "@types/react": 19.3.0
 
-  use-sidecar@1.1.3(@types/react@19.3.0)(react@19.2.4):
+  use-sidecar@1.1.3(@types/react@19.3.0)(react@19.2.7):
     dependencies:
       detect-node-es: 1.1.0
-      react: 19.2.4
+      react: 19.2.7
       tslib: 2.8.1
     optionalDependencies:
       "@types/react": 19.3.0
 
-  use-sync-external-store@1.7.0(react@19.2.4):
+  use-sync-external-store@1.7.0(react@19.2.7):
     dependencies:
-      react: 19.2.4
+      react: 19.2.7
 
   util-deprecate@1.0.2: {}
 
@@ -16602,28 +16246,6 @@ snapshots:
     optionalDependencies:
       vite: 8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
-  vitest@5.0.3(@opentelemetry/api@1.9.1)(@types/node@24.19.2)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)):
-    dependencies:
-      "@types/chai": 5.2.3
-      "@vitest/mocker": 5.0.3(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-      chai: 6.3.0
-      es-module-lexer: 2.3.2
-      expect-type: 1.4.0
-      magic-string: 1.4.3
-      obug: 2.2.1
-      picomatch: 4.0.7
-      std-env: 4.3.0
-      tinybench: 6.2.1
-      tinyexec: 1.3.1
-      tinyglobby: 0.2.17
-      vite: 8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-      why-is-node-running: 3.2.1
-    optionalDependencies:
-      "@opentelemetry/api": 1.9.1
-      "@types/node": 24.19.2
-    transitivePeerDependencies:
-      - msw
-
   web-namespaces@2.0.1: {}
 
   web-vitals@5.3.0: {}
@@ -16680,8 +16302,6 @@ snapshots:
   which@4.0.0:
     dependencies:
       isexe: 3.1.5
-
-  why-is-node-running@3.2.1: {}
 
   winston-transport@4.9.0:
     dependencies:

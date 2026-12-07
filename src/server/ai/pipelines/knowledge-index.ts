@@ -1,5 +1,15 @@
-import { randomUUID } from "node:crypto";
-import { readdir, readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import {
+  lstat,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rename,
+  rm,
+  unlink,
+  writeFile,
+} from "node:fs/promises";
 import path from "node:path";
 
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
@@ -7,11 +17,8 @@ import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 import { isKnowledgeType, type KnowledgeType } from "@/lib/knowledge-types";
 import { loadFile } from "@/server/ai/loader";
 import { config } from "@/server/config";
-import {
-  indexChunks,
-  deleteBySource,
-  type IndexChunk,
-} from "@/server/milvus/indexer";
+import { count, deleteByExpr, quote } from "@/server/milvus/client";
+import { deleteBySource, indexChunks } from "@/server/milvus/indexer";
 
 interface MarkdownChunk {
   content: string;
@@ -95,16 +102,12 @@ async function splitMarkdown(content: string): Promise<MarkdownChunk[]> {
   return chunks;
 }
 
-export async function buildKnowledgeIndex(
-  filePath: string,
-  knowledgeTypeOverride?: KnowledgeType,
-): Promise<number> {
+async function readKnowledgeText(filePath: string): Promise<string> {
   const ext = path.extname(filePath).toLowerCase();
-  let content: string;
-  const source = path.basename(filePath);
   if (ext === ".pdf" || ext === ".docx") {
     const { extractBinaryDocumentText } =
       await import("@/server/ai/doc-extract");
+    const source = path.basename(filePath);
     const buffer = await readFile(filePath);
     const text = await extractBinaryDocumentText(source, buffer);
     if (text === null || text.trim() === "") {
@@ -112,27 +115,156 @@ export async function buildKnowledgeIndex(
         `${source}: no extractable text (scanned image PDF or empty document)`,
       );
     }
-    content = text;
-  } else {
-    const doc = await loadFile(filePath);
-    content = doc.content;
+    return text;
   }
-  await deleteBySource(source);
-  const parts = await splitMarkdown(content);
+  return (await loadFile(filePath)).content;
+}
+
+async function indexDocument(
+  filePath: string,
+  {
+    knowledgeTypeOverride,
+    allowSkip = false,
+    publish,
+  }: {
+    knowledgeTypeOverride?: KnowledgeType;
+    allowSkip?: boolean;
+    publish?: () => Promise<void>;
+  } = {},
+): Promise<{ chunks: number; skipped: boolean }> {
+  const source = path.basename(filePath);
+  const content = await readKnowledgeText(filePath);
+  const parts = (await splitMarkdown(content)).filter(
+    (part) => part.content.trim() !== "",
+  );
   const knowledgeType =
     knowledgeTypeOverride ?? classifyKnowledgeType(source, content);
-  const chunks: IndexChunk[] = parts
-    .filter((p) => p.content.trim() !== "")
-    .map((p) => ({
-      id: randomUUID(),
-      content: p.content,
-      metadata: {
-        _source: source,
-        title: p.title,
-        knowledgeType,
-      },
-    }));
-  return indexChunks(chunks);
+  const hash = createHash("sha256").update(`${source}\0${knowledgeType}\0`);
+  for (const part of parts) {
+    hash.update(JSON.stringify(part));
+  }
+  const prefix = `${hash.digest("hex")}:`;
+  const chunks = parts.map((part, index) => ({
+    id: `${prefix}${index}`,
+    content: part.content,
+    metadata: {
+      _source: source,
+      title: part.title,
+      knowledgeType,
+    },
+  }));
+  const sourceFilter = `source == ${quote(source)}`;
+  const revisionFilter = `id like ${quote(`${prefix}%`)}`;
+  const currentFilter = `${sourceFilter} and ${revisionFilter}`;
+  const existingChunks = allowSkip || publish ? await count(currentFilter) : 0;
+  const skipped = allowSkip && existingChunks === chunks.length;
+  const indexed = skipped ? 0 : await indexChunks(chunks);
+  if (publish) {
+    try {
+      await publish();
+    } catch (error) {
+      if (existingChunks === 0 && indexed > 0) {
+        await deleteByExpr(currentFilter).catch((cleanupError: unknown) => {
+          console.warn(
+            "[knowledge-index] unpublished revision cleanup failed:",
+            cleanupError,
+          );
+        });
+      }
+      throw error;
+    }
+  }
+  // Keep the previous version searchable until the replacement is published.
+  await deleteByExpr(`${sourceFilter} and not (${revisionFilter})`);
+  return { chunks: indexed, skipped };
+}
+
+const documentOperations = new Map<string, Promise<void>>();
+
+async function withKnowledgeDocumentLock<T>(
+  filePath: string,
+  run: () => Promise<T>,
+): Promise<T> {
+  const key = path.resolve(filePath);
+  const previous = documentOperations.get(key) ?? Promise.resolve();
+  const result = previous.then(run);
+  const settled = result.then(
+    () => undefined,
+    () => undefined,
+  );
+  documentOperations.set(key, settled);
+  try {
+    return await result;
+  } finally {
+    if (documentOperations.get(key) === settled) {
+      documentOperations.delete(key);
+    }
+  }
+}
+
+export async function buildKnowledgeIndex(
+  filePath: string,
+  knowledgeTypeOverride?: KnowledgeType,
+): Promise<number> {
+  return withKnowledgeDocumentLock(filePath, async () => {
+    const { chunks } = await indexDocument(filePath, { knowledgeTypeOverride });
+    return chunks;
+  });
+}
+
+function ignoreMissingFile(error: unknown): undefined {
+  if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+    return undefined;
+  }
+  throw error;
+}
+
+export async function indexKnowledgeUpload(
+  target: string,
+  buffer: Buffer,
+  knowledgeType?: KnowledgeType,
+): Promise<{ chunks: number; skipped: boolean }> {
+  return withKnowledgeDocumentLock(target, async () => {
+    const existing = await readFile(target).catch(ignoreMissingFile);
+    if (existing?.equals(buffer)) {
+      return indexDocument(target, {
+        knowledgeTypeOverride: knowledgeType,
+        allowSkip: true,
+      });
+    }
+
+    const dir = path.dirname(target);
+    await mkdir(dir, { recursive: true });
+    const staging = await mkdtemp(path.join(dir, ".upload-"));
+    try {
+      const staged = path.join(staging, path.basename(target));
+      await writeFile(staged, buffer);
+      return await indexDocument(staged, {
+        knowledgeTypeOverride: knowledgeType,
+        publish: () => rename(staged, target),
+      });
+    } finally {
+      await rm(staging, { recursive: true, force: true }).catch(
+        (error: unknown) => {
+          console.warn("[knowledge-index] upload cleanup failed:", error);
+        },
+      );
+    }
+  });
+}
+
+export async function removeKnowledgeDocument(
+  filePath: string,
+): Promise<boolean> {
+  return withKnowledgeDocumentLock(filePath, async () => {
+    const info = await lstat(filePath).catch(ignoreMissingFile);
+    if (!info?.isFile()) {
+      return false;
+    }
+    await deleteBySource(path.basename(filePath));
+    await unlink(filePath);
+    return true;
+  });
 }
 
 const SUPPORTED_EXTENSIONS = new Set([
@@ -150,24 +282,7 @@ export async function previewChunks(
   total: number;
   chunks: { content: string; title: string }[];
 }> {
-  const ext = path.extname(filePath).toLowerCase();
-  let content: string;
-  if (ext === ".pdf" || ext === ".docx") {
-    const { extractBinaryDocumentText } =
-      await import("@/server/ai/doc-extract");
-    const buffer = await readFile(filePath);
-    const text = await extractBinaryDocumentText(
-      path.basename(filePath),
-      buffer,
-    );
-    if (text === null || text.trim() === "") {
-      throw new Error("no extractable text");
-    }
-    content = text;
-  } else {
-    const doc = await loadFile(filePath);
-    content = doc.content;
-  }
+  const content = await readKnowledgeText(filePath);
   const parts = await splitMarkdown(content);
   return { total: parts.length, chunks: parts.slice(0, limit) };
 }

@@ -171,6 +171,7 @@
       },
       "draftStatus": {
         "pendingConfirmation": "待确认",
+        "executing": "执行中",
         "executed": "已执行",
         "rejected": "已拒绝",
         "failed": "失败"
@@ -957,7 +958,7 @@
       "unsupportedFileType": "不支持的文件类型「{name}」,请上传 .txt、.md 或 .markdown 文件",
       "fileTooLarge": "文件超过 50 MB 上传上限",
       "notATextFile": "文件不是有效的 UTF-8 文本",
-      "indexFailed": "文件已保存,但知识库索引失败: {error}",
+      "indexFailed": "知识库索引失败。{error}",
       "readinessConfigured": "已配置",
       "readinessUnconfigured": "未配置",
       "readinessDisabled": "已禁用 (无 API key)",
@@ -989,6 +990,7 @@
       "skillNotFound": "未找到该 Skill",
       "invalidRequest": "请求不合法",
       "docNotFound": "未找到知识文档",
+      "docDeleteFailed": "无法删除知识文档。",
       "invalidFeedbackQuery": "反馈查询参数无效",
       "invalidFeedbackBody": "反馈请求体无效",
       "feedbackUnavailable": "反馈存储不可用",

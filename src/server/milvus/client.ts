@@ -17,11 +17,12 @@ const COLLECTION = config.milvus.collection;
 const TIMEOUT_MS = 15_000;
 const OUTPUT_FIELDS = ["id", "content", "source", "metadata", "created_at"];
 const RRF_K = 60;
+const PLACEHOLDER_DIMENSION = 1024;
 export const MAX_CONTENT_LENGTH = 8192;
 
 export interface MilvusRow {
   id: string;
-  vector: number[];
+  vector: number[] | null;
   content: string;
   source: string;
   metadata: string;
@@ -117,7 +118,10 @@ async function storedDim(): Promise<number> {
   const dim = Number(
     vectorField?.type_params?.find?.((p) => p.key === "dim")?.value ?? 0,
   );
-  return Number.isFinite(dim) ? dim : 0;
+  if (!Number.isSafeInteger(dim) || dim <= 0) {
+    throw new Error("Milvus collection has no valid dense vector dimension");
+  }
+  return dim;
 }
 
 async function loadCollection(): Promise<void> {
@@ -132,22 +136,23 @@ async function loadCollection(): Promise<void> {
   ready = true;
 }
 
-export async function ensureCollection(dim: number): Promise<void> {
+async function ensureCollection(dimension?: number): Promise<number> {
   const client = connect();
   if (await hasCollection()) {
     const existing = await storedDim();
-    if (existing && existing !== dim) {
+    if (dimension !== undefined && existing !== dimension) {
       console.warn(
-        `[milvus] Collection dimension mismatch: stored=${existing}, actual=${dim}. ` +
+        `[milvus] Collection dimension mismatch: stored=${existing}, actual=${dimension}. ` +
           "Dropping and recreating collection.",
       );
       await drop();
     } else {
       await loadCollection();
-      readyDim = dim;
-      return;
+      readyDim = existing;
+      return existing;
     }
   }
+  const dim = dimension ?? PLACEHOLDER_DIMENSION;
   const created = await client.createCollection({
     collection_name: COLLECTION,
     consistency_level: "Strong",
@@ -214,6 +219,7 @@ export async function ensureCollection(dim: number): Promise<void> {
   checkStatus(loaded, "loadCollection");
   ready = true;
   readyDim = dim;
+  return dim;
 }
 
 async function ensureLoaded(): Promise<boolean> {
@@ -230,10 +236,14 @@ export async function upsert(rows: MilvusRow[]): Promise<number> {
   if (rows.length === 0) {
     return 0;
   }
-  await ensureCollection(rows[0].vector.length);
+  const dimension = await ensureCollection(rows[0].vector?.length);
+  // BM25-only writes must match the collection's existing dense field.
+  const placeholder = new Array<number>(dimension).fill(
+    1 / Math.sqrt(dimension),
+  );
   const res = await connect().upsert({
     collection_name: COLLECTION,
-    data: rows.map((row) => ({ ...row })),
+    data: rows.map((row) => ({ ...row, vector: row.vector ?? placeholder })),
     timeout: TIMEOUT_MS,
   });
   checkStatus(res, "upsert");
@@ -381,12 +391,12 @@ export async function count(filter?: string): Promise<number> {
   if (!(await ensureLoaded())) {
     return 0;
   }
-  const res = await connect().count({
-    collection_name: COLLECTION,
-    timeout: TIMEOUT_MS,
-  });
-  checkStatus(res, "count");
   if (!filter) {
+    const res = await connect().count({
+      collection_name: COLLECTION,
+      timeout: TIMEOUT_MS,
+    });
+    checkStatus(res, "count");
     return res.data;
   }
   const queried = await connect().query({

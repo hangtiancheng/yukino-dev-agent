@@ -1,6 +1,6 @@
 import { hybridSearch, search, bm25Search, type MilvusHit } from "./client";
 
-import { embedText, embeddingFallbackActive } from "@/server/ai/embedder";
+import { embedText } from "@/server/ai/embedder";
 import { rerankEnabled, tryRerank } from "@/server/ai/rerank";
 
 export interface RetrievalStageRanks {
@@ -123,11 +123,8 @@ export async function retrieve(
           MAX_CANDIDATE_LIMIT,
         )
       : topK;
-  if (embeddingFallbackActive()) {
-    return bm25Only(query, candidateLimit, topK, filter, excludeDevFlow);
-  }
   const vector = await embedText(query);
-  if (embeddingFallbackActive()) {
+  if (vector === null) {
     return bm25Only(query, candidateLimit, topK, filter, excludeDevFlow);
   }
   const [hits, denseHits, bm25Hits] = await Promise.all([
@@ -170,11 +167,11 @@ export async function retrieveRaw(
   filter?: string,
   method: RetrievalMethod = "hybrid",
 ): Promise<RetrievedDoc[]> {
-  if (method === "bm25" || embeddingFallbackActive()) {
+  if (method === "bm25") {
     return toDocs(await bm25Search(query, limit, filter));
   }
   const vector = await embedText(query);
-  if (embeddingFallbackActive()) {
+  if (vector === null) {
     return toDocs(await bm25Search(query, limit, filter));
   }
   if (method === "dense") {
@@ -195,11 +192,8 @@ export async function retrieveDense(
   topK = 1,
   filter?: string,
 ): Promise<RetrievedDoc[]> {
-  if (embeddingFallbackActive()) {
-    return [];
-  }
   const vector = await embedText(query);
-  if (embeddingFallbackActive()) {
+  if (vector === null) {
     return [];
   }
   const hits = await search(vector, topK, filter);

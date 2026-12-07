@@ -24,7 +24,7 @@ export async function indexChunks(chunks: IndexChunk[]): Promise<number> {
 
   const rows: MilvusRow[] = chunks.map((chunk, i) => ({
     id: chunk.id,
-    vector: vectors[i],
+    vector: vectors?.[i] ?? null,
     content: chunk.content.slice(0, MAX_CONTENT_LENGTH),
     source: asString(chunk.metadata._source),
     metadata: JSON.stringify(chunk.metadata).slice(0, 16384),

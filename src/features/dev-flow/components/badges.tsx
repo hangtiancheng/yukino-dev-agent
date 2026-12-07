@@ -221,9 +221,10 @@ export function RiskBadge({ level }: { level: string }) {
 
 const DRAFT_STATUS_KEYS: Record<
   string,
-  "pendingConfirmation" | "executed" | "rejected" | "failed"
+  "pendingConfirmation" | "executing" | "executed" | "rejected" | "failed"
 > = {
   pending_confirmation: "pendingConfirmation",
+  executing: "executing",
   executed: "executed",
   rejected: "rejected",
   failed: "failed",
@@ -232,6 +233,7 @@ const DRAFT_STATUS_KEYS: Record<
 const DRAFT_STATUS_CLASSES: Record<string, string> = {
   pending_confirmation:
     "border-transparent bg-amber-500/15 text-amber-700 dark:text-amber-300",
+  executing: "bg-secondary text-secondary-foreground",
   executed:
     "border-transparent bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
   rejected: "bg-secondary text-secondary-foreground",

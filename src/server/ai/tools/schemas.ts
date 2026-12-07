@@ -8,11 +8,9 @@ export const postgresQuerySchema = z.object({
   sql: z
     .string()
     .describe(
-      "PostgreSQL statement to execute against the dedicated OnCall database; the application database is not accessible",
+      "A single read-only PostgreSQL statement against the dedicated OnCall database",
     ),
-  operate_type: z
-    .enum(["query", "insert", "update", "delete"])
-    .describe("SQL operation type"),
+  operate_type: z.literal("query"),
 });
 
 export const queryInternalDocsSchema = z.object({

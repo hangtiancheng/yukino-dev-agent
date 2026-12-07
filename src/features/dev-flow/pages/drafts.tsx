@@ -36,6 +36,7 @@ import {
 } from "@/features/dev-flow/components/badges";
 import PageHeader from "@/features/dev-flow/components/page-header";
 import {
+  DevFlowApiError,
   dfDelete,
   dfGet,
   dfPatch,
@@ -113,18 +114,17 @@ export default function DevFlowDraftsPage() {
           return;
         }
         setDrafts(items);
-        setSelected((current) => {
-          if (current && items.some((d) => d.id === current.id)) {
-            return current;
-          }
-          return items[0] ?? null;
-        });
+        setSelected(
+          (current) =>
+            items.find((draft) => draft.id === current?.id) ?? items[0] ?? null,
+        );
       } catch (e) {
         if (cancelled) {
           return;
         }
         notify.error(e instanceof Error ? e.message : String(e));
         setDrafts([]);
+        setSelected(null);
       } finally {
         if (!cancelled) {
           setLoading(false);
@@ -192,6 +192,13 @@ export default function DevFlowDraftsPage() {
       setReloadKey((k) => k + 1);
     } catch (e) {
       notify.error(e instanceof Error ? e.message : String(e));
+      if (
+        e instanceof DevFlowApiError &&
+        (e.status === 404 || e.status === 409)
+      ) {
+        setExecuteTarget(null);
+        setReloadKey((k) => k + 1);
+      }
     } finally {
       setActing(false);
     }
@@ -204,6 +211,12 @@ export default function DevFlowDraftsPage() {
       setReloadKey((k) => k + 1);
     } catch (e) {
       notify.error(e instanceof Error ? e.message : String(e));
+      if (
+        e instanceof DevFlowApiError &&
+        (e.status === 404 || e.status === 409)
+      ) {
+        setReloadKey((k) => k + 1);
+      }
     }
   };
 
@@ -375,7 +388,7 @@ export default function DevFlowDraftsPage() {
                       {tc("delete")}
                     </Button>
                   </div>
-                ) : (
+                ) : selected.status !== "executing" ? (
                   <div className="flex items-center gap-2 pt-2">
                     {selected.status === "executed" ? (
                       <span className="text-muted-foreground inline-flex items-center gap-1.5 text-sm">
@@ -397,7 +410,7 @@ export default function DevFlowDraftsPage() {
                       {tc("delete")}
                     </Button>
                   </div>
-                )}
+                ) : null}
               </CardContent>
             </Card>
           )}

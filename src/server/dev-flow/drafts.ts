@@ -1,3 +1,5 @@
+import { Prisma } from "@generated/prisma/client";
+
 import { decryptToken } from "./crypto";
 import {
   addIssueLabels,
@@ -9,8 +11,35 @@ import {
 
 import { prisma } from "@/server/db";
 
-export type DraftStatus =
-  "pending_confirmation" | "executed" | "rejected" | "failed";
+export class DraftStateError extends Error {
+  constructor(
+    message: string,
+    readonly status: 404 | 409,
+  ) {
+    super(message);
+  }
+}
+
+async function withDraftState<T>(draftId: string, mutate: () => Promise<T>) {
+  try {
+    return await mutate();
+  } catch (error) {
+    if (
+      !(error instanceof Prisma.PrismaClientKnownRequestError) ||
+      error.code !== "P2025"
+    ) {
+      throw error;
+    }
+    const current = await prisma.actionDraft.findUnique({
+      where: { id: draftId },
+      select: { status: true },
+    });
+    if (!current) {
+      throw new DraftStateError(`Action draft ${draftId} not found`, 404);
+    }
+    throw new DraftStateError(`Draft is already ${current.status}`, 409);
+  }
+}
 
 async function repoContextFor(repoId: string): Promise<{
   owner: string;
@@ -32,17 +61,16 @@ async function repoContextFor(repoId: string): Promise<{
 }
 
 export async function executeDraft(draftId: string) {
-  const draft = await prisma.actionDraft.findUnique({ where: { id: draftId } });
-  if (!draft) {
-    throw new Error(`Action draft ${draftId} not found`);
-  }
-  if (draft.status !== "pending_confirmation") {
-    throw new Error(`Draft is already ${draft.status}`);
-  }
+  const draft = await withDraftState(draftId, () =>
+    prisma.actionDraft.update({
+      where: { id: draftId, status: "pending_confirmation" },
+      data: { status: "executing" },
+    }),
+  );
 
-  const { owner, name, ctx } = await repoContextFor(draft.repoId);
+  let executionResult: unknown;
   try {
-    let executionResult: unknown;
+    const { owner, name, ctx } = await repoContextFor(draft.repoId);
     switch (draft.draftType) {
       case "issue_comment": {
         if (!draft.targetNumber) {
@@ -106,15 +134,6 @@ export async function executeDraft(draftId: string) {
       default:
         throw new Error(`Unknown draft type: ${draft.draftType}`);
     }
-
-    return await prisma.actionDraft.update({
-      where: { id: draftId },
-      data: {
-        status: "executed",
-        executionResult: summarizeResult(executionResult),
-        errorMessage: null,
-      },
-    });
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
     return prisma.actionDraft.update({
@@ -122,6 +141,14 @@ export async function executeDraft(draftId: string) {
       data: { status: "failed", errorMessage: message },
     });
   }
+  return prisma.actionDraft.update({
+    where: { id: draftId },
+    data: {
+      status: "executed",
+      executionResult: summarizeResult(executionResult),
+      errorMessage: null,
+    },
+  });
 }
 
 function summarizeResult(result: unknown): object {
@@ -139,15 +166,18 @@ function summarizeResult(result: unknown): object {
 }
 
 export async function rejectDraft(draftId: string) {
-  const draft = await prisma.actionDraft.findUnique({ where: { id: draftId } });
-  if (!draft) {
-    throw new Error(`Action draft ${draftId} not found`);
-  }
-  if (draft.status !== "pending_confirmation") {
-    throw new Error(`Draft is already ${draft.status}`);
-  }
-  return prisma.actionDraft.update({
-    where: { id: draftId },
-    data: { status: "rejected" },
-  });
+  return withDraftState(draftId, () =>
+    prisma.actionDraft.update({
+      where: { id: draftId, status: "pending_confirmation" },
+      data: { status: "rejected" },
+    }),
+  );
+}
+
+export async function deleteDraft(draftId: string) {
+  return withDraftState(draftId, () =>
+    prisma.actionDraft.delete({
+      where: { id: draftId, status: { not: "executing" } },
+    }),
+  );
 }

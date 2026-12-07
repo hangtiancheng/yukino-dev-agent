@@ -1,5 +1,9 @@
-import { prisma } from "@/server/db";
-import { executeDraft, rejectDraft } from "@/server/dev-flow/drafts";
+import {
+  deleteDraft,
+  DraftStateError,
+  executeDraft,
+  rejectDraft,
+} from "@/server/dev-flow/drafts";
 import { errorMessage, fail, failRaw, ok } from "@/server/dev-flow/http";
 import {
   PermissionError,
@@ -67,18 +71,23 @@ async function PATCH(request: Request, routeParams: { id: string }) {
       errorMessage: draft.errorMessage,
     });
   } catch (e) {
-    const message = errorMessage(e);
-    return failRaw(message.includes("not found") ? 404 : 400, message);
+    return failRaw(
+      e instanceof DraftStateError ? e.status : 500,
+      errorMessage(e),
+    );
   }
 }
 
 async function DELETE(_request: Request, routeParams: { id: string }) {
   try {
     const { id } = routeParams;
-    await prisma.actionDraft.delete({ where: { id } });
+    await deleteDraft(id);
     return ok({ deleted: id });
   } catch (e) {
-    return failRaw(500, errorMessage(e));
+    return failRaw(
+      e instanceof DraftStateError ? e.status : 500,
+      errorMessage(e),
+    );
   }
 }
 

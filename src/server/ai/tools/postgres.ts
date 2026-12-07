@@ -10,7 +10,6 @@ const isolationSchema = z.object({
 
 export async function executeOncallSql(
   sql: string,
-  operateType: string,
   connectionString = config.oncallDatabaseUrl,
 ): Promise<unknown> {
   if (!connectionString) {
@@ -54,15 +53,10 @@ export async function executeOncallSql(
         "OnCall SQL requires an isolated database and a non-administrative role with no application-role membership.",
       );
     }
+    await client.query("BEGIN READ ONLY");
+    // The named statement uses PostgreSQL's single-statement extended protocol.
     const result = await client.query({ text: sql, name: "oncall-query" });
-    if (operateType === "query") {
-      return result.rows;
-    }
-    return {
-      success: true,
-      affected_rows: result.rowCount ?? 0,
-      message: `Executed ${operateType} sql`,
-    };
+    return result.rows;
   } finally {
     await client.end();
   }

@@ -1,9 +1,7 @@
-import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { isKnowledgeType, type KnowledgeType } from "@/lib/knowledge-types";
-import { buildKnowledgeIndex } from "@/server/ai/pipelines/knowledge-index";
+import { indexKnowledgeUpload } from "@/server/ai/pipelines/knowledge-index";
 import { config } from "@/server/config";
 import { getTranslations } from "@/server/http/i18n";
 import { defineApiRoute } from "@/server/http/route";
@@ -17,10 +15,6 @@ const SUPPORTED_EXTENSIONS = new Set([
   ".docx",
 ]);
 const BINARY_EXTENSIONS = new Set([".pdf", ".docx"]);
-
-function sha256(buffer: Buffer): string {
-  return createHash("sha256").update(buffer).digest("hex");
-}
 
 function safeFileName(rawName: string): string {
   const base = path.basename(rawName.replaceAll("\\", "/"));
@@ -70,36 +64,27 @@ async function POST(request: Request) {
     }
 
     const dir = path.resolve(config.fileDir);
-    await mkdir(dir, { recursive: true });
     const name = safeFileName(file.name);
     const target = path.join(dir, name);
 
-    let skipped = false;
     try {
-      skipped = sha256(await readFile(target)) === sha256(buffer);
-    } catch {
-      // missing or unreadable target: not a skip, proceed to write
+      const { chunks, skipped } = await indexKnowledgeUpload(
+        target,
+        buffer,
+        knowledgeType,
+      );
+      return Response.json({
+        message: "OK",
+        data: { name, chunks, skipped, knowledgeType },
+      });
+    } catch (e) {
+      return fail(
+        500,
+        t("indexFailed", {
+          error: e instanceof Error ? e.message : String(e),
+        }),
+      );
     }
-
-    let chunks = 0;
-    if (!skipped) {
-      await writeFile(target, buffer);
-      try {
-        chunks = await buildKnowledgeIndex(target, knowledgeType);
-      } catch (e) {
-        return fail(
-          500,
-          t("indexFailed", {
-            error: e instanceof Error ? e.message : String(e),
-          }),
-        );
-      }
-    }
-
-    return Response.json({
-      message: "OK",
-      data: { name, chunks, skipped, knowledgeType },
-    });
   } catch (e) {
     console.error("[/api/upload] error:", e);
     return fail(500, t("internalError"));
