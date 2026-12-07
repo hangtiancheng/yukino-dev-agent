@@ -44,7 +44,7 @@ export default function Sidebar({
       <SidebarHeader className="px-4 py-5">
         <div className="flex items-center gap-3">
           <span className="bg-primary text-primary-foreground flex size-9 shrink-0 items-center justify-center rounded-xl">
-            <Snowflake className="size-[18px]" strokeWidth={1.75} />
+            <Snowflake className="size-4.5" strokeWidth={1.75} />
           </span>
           <div className="flex min-w-0 flex-col leading-tight">
             <span className="text-foreground truncate text-sm font-semibold tracking-tight">

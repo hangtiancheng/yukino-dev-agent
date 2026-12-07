@@ -395,7 +395,7 @@ export default function DevFlowCodePage() {
                 </div>
               ) : null}
               {indexState?.status === "failed" && indexState.errorMessage ? (
-                <p className="text-destructive text-xs break-words">
+                <p className="text-destructive text-xs wrap-break-word">
                   {indexState.errorMessage.slice(0, 160)}
                 </p>
               ) : null}

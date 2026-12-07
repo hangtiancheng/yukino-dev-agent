@@ -314,7 +314,7 @@ export default function DevFlowCiPage() {
                         {selected.jobs.map((job, i) => (
                           <Collapsible key={job.id ?? i}>
                             <CollapsibleTrigger className="hover:bg-accent/50 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left">
-                              <ChevronRight className="text-muted-foreground size-4 transition-transform [[data-state=open]_&]:rotate-90" />
+                              <ChevronRight className="text-muted-foreground size-4 transition-transform in-data-[state=open]:rotate-90" />
                               <span className="text-foreground text-sm">
                                 {job.name ?? t("jobFallback", { index: i + 1 })}
                               </span>

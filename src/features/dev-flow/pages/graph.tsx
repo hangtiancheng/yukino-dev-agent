@@ -438,7 +438,7 @@ export default function DevFlowGraphPage() {
                   placeholder={t("searchNodes")}
                   className="h-9"
                 />
-                <div className="max-h-[440px] space-y-1 overflow-y-auto pr-1">
+                <div className="max-h-110 space-y-1 overflow-y-auto pr-1">
                   {filteredNodes.map((node) => {
                     const key = keyOf(node.type, node.id);
                     const active = key === centerKey;
@@ -506,14 +506,14 @@ export default function DevFlowGraphPage() {
               </CardHeader>
               <CardContent className="space-y-3">
                 {subLoading && !subgraph ? (
-                  <Skeleton className="h-[420px] w-full" />
+                  <Skeleton className="h-105 w-full" />
                 ) : null}
                 {subgraph && selected ? (
                   <>
                     <div className="bg-muted/40 overflow-x-auto rounded-md">
                       <svg
                         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-                        className="h-[420px] w-full min-w-[640px]"
+                        className="h-105 w-full min-w-160"
                         role="img"
                         aria-label={t("title")}
                       >
@@ -711,7 +711,7 @@ export default function DevFlowGraphPage() {
                   key={edge.id}
                   className="border-input flex flex-wrap items-center gap-x-2 gap-y-0.5 border-b py-1.5 text-xs last:border-b-0"
                 >
-                  <span className="text-foreground max-w-[220px] truncate font-medium">
+                  <span className="text-foreground max-w-55 truncate font-medium">
                     {labelByKey.get(keyOf(edge.fromType, edge.fromId)) ??
                       edge.fromId}
                   </span>
@@ -725,7 +725,7 @@ export default function DevFlowGraphPage() {
                   >
                     —{relationLabel(edge.relation)}→
                   </span>
-                  <span className="text-foreground max-w-[220px] truncate">
+                  <span className="text-foreground max-w-55 truncate">
                     {labelByKey.get(keyOf(edge.toType, edge.toId)) ?? edge.toId}
                   </span>
                   <span className="text-muted-foreground ml-auto shrink-0">
