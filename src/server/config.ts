@@ -45,7 +45,7 @@ export const config = {
     url:
       process.env.RERANK_URL ??
       "https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank",
-    model: process.env.RERANK_MODEL ?? "qwen3-vl-rerank",
+    model: process.env.RERANK_MODEL ?? "qwen3.7-text-rerank",
     timeoutMs: Number.parseInt(process.env.RERANK_TIMEOUT_MS ?? "10000", 10),
     maxRetries: Number.parseInt(process.env.RERANK_MAX_RETRIES ?? "2", 10),
   },
