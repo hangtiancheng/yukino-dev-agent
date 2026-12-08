@@ -12,6 +12,7 @@ import {
   pushRunEvent,
   toRunEvent,
 } from "@/server/ai/aiops-run";
+import { config } from "@/server/config";
 import {
   COMPACT_BOUNDARY_SUBTYPE,
   buildCompactionSummaryPayload,
@@ -20,43 +21,19 @@ import {
   compactionPreservationReport,
   compressMessages,
   defaultContextBudget,
-  effectiveContextWindowTokens,
   ensureCompactionSummaryPreservesKeyFacts,
   fallbackCompactionSummary,
   formatCompactionSummary,
   isCompactBoundaryMessage,
-  modelContextWindowTokens,
   mustPreserveCandidates,
-  normalizeModelName,
   thresholdsForWindow,
   extractRelevantSnippet,
   compressRetrievalResults,
 } from "@/server/dev-flow/context-compression";
 
-function checkModelWindows() {
-  assert.equal(normalizeModelName("openai/gpt-4o-2024-05-13"), "gpt-4o");
-  // undashed date suffixes are kept (the date-suffix regex needs -/_ separators);
-  // the prefix lookup in modelContextWindowTokens still resolves them
-  assert.equal(
-    normalizeModelName("claude-sonnet-4-20250514"),
-    "claude-sonnet-4-20250514",
-  );
-  assert.equal(normalizeModelName(null), "unknown");
-
-  assert.equal(modelContextWindowTokens("gpt-4o"), 128_000);
-  assert.equal(modelContextWindowTokens("claude-sonnet-4-20250514"), 200_000);
-  // unknown model → CONTEXT_MAX_INPUT_TOKENS + CONTEXT_RESERVED_RESPONSE_TOKENS
-  assert.equal(modelContextWindowTokens("totally-unknown-model"), 27_000);
-
-  // unknown model, compaction reserve: min(3000, 12000) → 27000-3000=24000
-  assert.equal(effectiveContextWindowTokens("totally-unknown", true), 24_000);
-  // gpt-4o compaction: 128000 - min(16384, 12000) = 116000
-  assert.equal(effectiveContextWindowTokens("gpt-4o", true), 116_000);
-  console.log("model windows: 6 assertions passed");
-}
-
 function checkPressure() {
-  const t = thresholdsForWindow(24_000);
+  const { maxInputTokens } = defaultContextBudget(27_000);
+  const t = thresholdsForWindow(maxInputTokens);
   assert.deepEqual(t, {
     warning: 13_200,
     auto: 19_200,
@@ -64,14 +41,25 @@ function checkPressure() {
     manual: 22_500,
   });
 
-  const model = "totally-unknown-model";
-  assert.equal(calculateContextPressure(1_000, model).stage, "normal");
-  assert.equal(calculateContextPressure(14_000, model).stage, "warning");
-  assert.equal(calculateContextPressure(19_500, model).stage, "auto_compact");
-  assert.equal(calculateContextPressure(21_500, model).stage, "aggressive");
-  assert.equal(calculateContextPressure(23_000, model).stage, "manual_path");
+  assert.equal(calculateContextPressure(1_000, maxInputTokens).stage, "normal");
+  assert.equal(
+    calculateContextPressure(14_000, maxInputTokens).stage,
+    "warning",
+  );
+  assert.equal(
+    calculateContextPressure(19_500, maxInputTokens).stage,
+    "auto_compact",
+  );
+  assert.equal(
+    calculateContextPressure(21_500, maxInputTokens).stage,
+    "aggressive",
+  );
+  assert.equal(
+    calculateContextPressure(23_000, maxInputTokens).stage,
+    "manual_path",
+  );
 
-  const pressure = calculateContextPressure(19_500, model);
+  const pressure = calculateContextPressure(19_500, maxInputTokens);
   assert.equal(pressure.effectiveWindowTokens, 24_000);
   assert.equal(pressure.remainingTokens, 4_500);
   assert.ok(pressure.utilization > 0.8 && pressure.utilization < 0.82);
@@ -79,14 +67,33 @@ function checkPressure() {
 }
 
 function checkBudget() {
-  const budget = defaultContextBudget("totally-unknown-model");
-  assert.equal(budget.maxInputTokens, 27_000);
+  const budget = defaultContextBudget(27_000);
+  assert.equal(budget.maxInputTokens, 24_000);
   assert.equal(budget.reservedResponseTokens, 3_000);
   assert.equal(budget.recentTokens, Math.floor(24_000 * 0.22));
   assert.equal(budget.memoryTokens, Math.floor(24_000 * 0.22));
   assert.equal(budget.systemTokens, Math.floor(24_000 * 0.12));
   assert.equal(budget.evidenceTokens, Math.floor(24_000 * 0.34));
-  console.log("context budget: 6 assertions passed");
+
+  const configured = defaultContextBudget();
+  assert.equal(
+    configured.maxInputTokens + configured.reservedResponseTokens,
+    config.devFlow.contextWindowTokens,
+  );
+  assert.equal(
+    calculateContextPressure(0).effectiveWindowTokens,
+    configured.maxInputTokens,
+  );
+
+  const { maxInputTokens, reservedResponseTokens, ...sections } =
+    defaultContextBudget(4_096);
+  assert.equal(maxInputTokens, 2_048);
+  assert.equal(reservedResponseTokens, 2_048);
+  assert.ok(
+    Object.values(sections).reduce((sum, tokens) => sum + tokens, 0) <=
+      maxInputTokens,
+  );
+  console.log("context budget: 11 assertions passed");
 }
 
 function checkCompressMessages() {
@@ -354,7 +361,6 @@ function checkRetrievalCompression() {
   console.log("retrieval compression: 14 assertions passed");
 }
 
-checkModelWindows();
 checkPressure();
 checkBudget();
 checkCompressMessages();

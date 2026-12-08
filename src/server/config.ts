@@ -1,5 +1,9 @@
 import "dotenv/config";
 
+const devFlowContextWindowTokens = Number(
+  process.env.DEV_FLOW_CONTEXT_WINDOW_TOKENS,
+);
+
 export const config = {
   oncallDatabaseUrl: process.env.ONCALL_DATABASE_URL ?? "",
   openai: {
@@ -79,6 +83,11 @@ export const config = {
   },
   devFlow: {
     secret: process.env.DEV_FLOW_SECRET ?? "dev-flow-local-dev-secret",
+    contextWindowTokens:
+      Number.isSafeInteger(devFlowContextWindowTokens) &&
+      devFlowContextWindowTokens >= 4_096
+        ? devFlowContextWindowTokens
+        : 27_000,
     autoSync: {
       enabled: process.env.DEV_FLOW_AUTO_SYNC_ENABLED === "true",
       intervalSeconds: Number.parseInt(

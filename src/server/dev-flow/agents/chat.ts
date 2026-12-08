@@ -19,7 +19,7 @@ import {
 } from "./workflow";
 
 import { asString } from "@/lib/text";
-import { quickModel, providerOptions, quickModelId } from "@/server/ai/models";
+import { quickModel, providerOptions } from "@/server/ai/models";
 import { prisma } from "@/server/db";
 import { impactForFiles, searchCodeGraph } from "@/server/dev-flow/code-graph";
 import {
@@ -1223,7 +1223,7 @@ async function* streamAssistantAttempt(params: {
   // ADDITIVE memory section in the system prompt, not a truncation point);
   // compressMessages then clips the window into the token budget.
   const prior = await listMessages(params.conversationId, params.historyLimit);
-  const budget = defaultContextBudget(quickModelId());
+  const budget = defaultContextBudget();
   const { kept, stats: compressionStats } = compressMessages(
     prior
       .filter((m) => m.id !== params.excludeMessageId)
@@ -1325,7 +1325,6 @@ export async function* devFlowChatStream(
       repoId,
       conversationId: conversation.id,
       currentMessage: input.message,
-      model: quickModelId(),
     });
   } catch (e) {
     console.warn(
@@ -1337,7 +1336,7 @@ export async function* devFlowChatStream(
   try {
     const boundary = await latestCompactBoundary(conversation.id);
     if (boundary !== null && boundary.content.trim() !== "") {
-      const budget = defaultContextBudget(quickModelId());
+      const budget = defaultContextBudget();
       system += `\n\n[Compaction Boundary]\n${clipToTokenBudget(boundary.content, budget.memoryTokens)}\n[/Compaction Boundary]`;
     }
   } catch {}

@@ -16,6 +16,7 @@ import { generateText } from "ai";
 import { z } from "zod/v4";
 
 import { providerOptions, quickModel } from "@/server/ai/models";
+import { config } from "@/server/config";
 import { prisma } from "@/server/db";
 import {
   clipToTokenBudget,
@@ -29,9 +30,7 @@ const asJson = (value: unknown): Prisma.InputJsonValue =>
 // ---------------------------------------------------------------------------
 // Tunables — context budget defaults.
 // ---------------------------------------------------------------------------
-export const CONTEXT_MAX_INPUT_TOKENS = 24_000;
-export const CONTEXT_RESERVED_RESPONSE_TOKENS = 3_000;
-export const CONTEXT_COMPACT_RESERVED_OUTPUT_TOKENS = 12_000;
+const CONTEXT_RESERVED_RESPONSE_TOKENS = 3_000;
 export const CONTEXT_WARNING_BUFFER_TOKENS = 20_000;
 export const CONTEXT_AUTO_COMPACT_BUFFER_TOKENS = 13_000;
 export const CONTEXT_AGGRESSIVE_BUFFER_TOKENS = 8_000;
@@ -47,123 +46,6 @@ export const CONTEXT_TOOL_RATIO = 0.1;
 
 export const COMPACT_BOUNDARY_SUBTYPE = "compact_boundary";
 export const COMPACTION_FAILURE_SUBTYPE = "compaction_failure";
-
-// ---------------------------------------------------------------------------
-// Model context windows.
-// ---------------------------------------------------------------------------
-export const MODEL_CONTEXT_WINDOWS: Record<string, number> = {
-  "deepseek-v4-pro": 1_000_000,
-  "gpt-4o": 128_000,
-  "gpt-4o-mini": 128_000,
-  "gpt-4.1": 1_000_000,
-  "gpt-4.1-mini": 1_000_000,
-  "gpt-4.1-nano": 1_000_000,
-  "gpt-5": 400_000,
-  "gpt-5-mini": 400_000,
-  "gpt-5-nano": 400_000,
-  o1: 200_000,
-  "o1-mini": 128_000,
-  o3: 200_000,
-  "o3-mini": 200_000,
-  "o4-mini": 200_000,
-  "claude-3-5-sonnet": 200_000,
-  "claude-3-7-sonnet": 200_000,
-  "claude-sonnet-4": 200_000,
-  "claude-opus-4": 200_000,
-};
-
-export const MODEL_OUTPUT_WINDOWS: Record<string, number> = {
-  "deepseek-v4-pro": 384_000,
-  "gpt-4o": 16_384,
-  "gpt-4o-mini": 16_384,
-  "gpt-4.1": 32_768,
-  "gpt-4.1-mini": 32_768,
-  "gpt-4.1-nano": 32_768,
-  "gpt-5": 128_000,
-  "gpt-5-mini": 128_000,
-  "gpt-5-nano": 128_000,
-  o1: 100_000,
-  "o1-mini": 65_536,
-  o3: 100_000,
-  "o3-mini": 100_000,
-  "o4-mini": 100_000,
-  "claude-3-5-sonnet": 8_192,
-  "claude-3-7-sonnet": 64_000,
-  "claude-sonnet-4": 64_000,
-  "claude-opus-4": 64_000,
-};
-
-export function normalizeModelName(model: string | null | undefined): string {
-  let value = String(model ?? "")
-    .trim()
-    .toLowerCase();
-  if (!value) {
-    return "unknown";
-  }
-  value = value.split("/").pop() ?? value;
-  return value.replace(
-    /-(20\d{2}[-_]\d{2}[-_]\d{2}|\d{4}[-_]\d{2}[-_]\d{2})$/,
-    "",
-  );
-}
-
-function modelLookup(
-  model: string | null | undefined,
-  table: Record<string, number>,
-): number | null {
-  const normalized = normalizeModelName(model);
-  if (normalized in table) {
-    return table[normalized];
-  }
-  for (const [key, value] of Object.entries(table)) {
-    if (normalized.startsWith(key)) {
-      return value;
-    }
-  }
-  return null;
-}
-
-export function modelContextWindowTokens(
-  model: string | null | undefined,
-): number {
-  const known = modelLookup(model, MODEL_CONTEXT_WINDOWS);
-  if (known !== null) {
-    return known;
-  }
-  return Math.max(
-    4096,
-    CONTEXT_MAX_INPUT_TOKENS + CONTEXT_RESERVED_RESPONSE_TOKENS,
-  );
-}
-
-export function modelOutputWindowTokens(
-  model: string | null | undefined,
-): number {
-  const known = modelLookup(model, MODEL_OUTPUT_WINDOWS);
-  if (known !== null) {
-    return known;
-  }
-  return Math.max(512, CONTEXT_RESERVED_RESPONSE_TOKENS);
-}
-
-export function effectiveContextWindowTokens(
-  model: string | null | undefined,
-  forCompaction = false,
-): number {
-  const modelWindow = modelContextWindowTokens(model);
-  const reserved = forCompaction
-    ? Math.min(
-        modelOutputWindowTokens(model),
-        Math.max(512, CONTEXT_COMPACT_RESERVED_OUTPUT_TOKENS),
-      )
-    : Math.max(
-        512,
-        Math.min(CONTEXT_RESERVED_RESPONSE_TOKENS, Math.floor(modelWindow / 2)),
-      );
-  const dynamicWindow = Math.max(4096, modelWindow - reserved);
-  // Dynamic model windows are enabled by default.
-  return Math.max(CONTEXT_MAX_INPUT_TOKENS, dynamicWindow);
-}
 
 // ---------------------------------------------------------------------------
 // Context pressure.
@@ -214,9 +96,8 @@ export function thresholdsForWindow(window: number): {
 
 export function calculateContextPressure(
   tokenUsage: number,
-  model?: string | null,
+  effectiveWindow = defaultContextBudget().maxInputTokens,
 ): ContextPressure {
-  const effectiveWindow = effectiveContextWindowTokens(model, true);
   const t = thresholdsForWindow(effectiveWindow);
   let stage: PressureStage;
   if (tokenUsage >= t.manual) {
@@ -258,30 +139,22 @@ export interface ContextBudget {
   toolObservationTokens: number;
 }
 
-export function defaultContextBudget(model?: string | null): ContextBudget {
-  const maxInput = Math.max(
-    CONTEXT_MAX_INPUT_TOKENS,
-    modelContextWindowTokens(model),
+export function defaultContextBudget(
+  windowTokens = config.devFlow.contextWindowTokens,
+): ContextBudget {
+  const reservedResponseTokens = Math.min(
+    CONTEXT_RESERVED_RESPONSE_TOKENS,
+    Math.floor(windowTokens / 2),
   );
-  const reserved = Math.max(
-    512,
-    Math.min(CONTEXT_RESERVED_RESPONSE_TOKENS, Math.floor(maxInput / 2)),
-  );
-  const available = maxInput - reserved;
+  const maxInputTokens = windowTokens - reservedResponseTokens;
   return {
-    maxInputTokens: maxInput,
-    reservedResponseTokens: reserved,
-    systemTokens: Math.max(512, Math.floor(available * CONTEXT_SYSTEM_RATIO)),
-    memoryTokens: Math.max(512, Math.floor(available * CONTEXT_MEMORY_RATIO)),
-    evidenceTokens: Math.max(
-      512,
-      Math.floor(available * CONTEXT_EVIDENCE_RATIO),
-    ),
-    recentTokens: Math.max(512, Math.floor(available * CONTEXT_RECENT_RATIO)),
-    toolObservationTokens: Math.max(
-      512,
-      Math.floor(available * CONTEXT_TOOL_RATIO),
-    ),
+    maxInputTokens,
+    reservedResponseTokens,
+    systemTokens: Math.floor(maxInputTokens * CONTEXT_SYSTEM_RATIO),
+    memoryTokens: Math.floor(maxInputTokens * CONTEXT_MEMORY_RATIO),
+    evidenceTokens: Math.floor(maxInputTokens * CONTEXT_EVIDENCE_RATIO),
+    recentTokens: Math.floor(maxInputTokens * CONTEXT_RECENT_RATIO),
+    toolObservationTokens: Math.floor(maxInputTokens * CONTEXT_TOOL_RATIO),
   };
 }
 
@@ -1011,7 +884,6 @@ export async function ensureContextHeadroom(params: {
   repoId: string;
   conversationId: string;
   currentMessage: string;
-  model?: string | null;
   enabled?: boolean;
 }): Promise<CompactionOutcome> {
   const { repoId, conversationId, currentMessage } = params;
@@ -1044,7 +916,7 @@ export async function ensureContextHeadroom(params: {
     (sum, row) => sum + estimateTokens(row.content),
     0,
   );
-  const pressure = calculateContextPressure(rawTokens, params.model);
+  const pressure = calculateContextPressure(rawTokens);
 
   if (!enabled) {
     return { attempted: false, reason: "auto_compact_disabled", pressure };
@@ -1070,7 +942,6 @@ export async function ensureContextHeadroom(params: {
       currentMessage,
       rows: contextRows,
       pressure,
-      model: params.model ?? null,
     });
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
@@ -1111,7 +982,6 @@ async function compactSegment(params: {
     toolCalls: unknown;
   }[];
   pressure: ContextPressure;
-  model: string | null;
 }): Promise<CompactionOutcome> {
   const { repoId, conversationId, currentMessage, pressure } = params;
   const messages: HistoryMessage[] = params.rows.map((row) => ({
@@ -1174,7 +1044,7 @@ async function compactSegment(params: {
       estimateTokens(currentMessage);
     const postPressure = calculateContextPressure(
       postCompactTokens,
-      params.model,
+      pressure.effectiveWindowTokens,
     );
     selected = {
       stage,
