@@ -260,7 +260,7 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
           </CardHeader>
           <CardContent className="space-y-3">
             {cloned ? (
-              <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 <Badge variant="secondary" className="gap-1">
                   <GitBranch className="size-3" />
                   {workspace?.branch ?? "—"}
@@ -270,7 +270,7 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
                 </Badge>
               </div>
             ) : (
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {tCode("notCloned")}
               </p>
             )}
@@ -295,14 +295,14 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
               {t("sync")}
             </Button>
             {indexErrors.length > 0 ? (
-              <ul className="text-destructive list-inside list-disc text-xs">
+              <ul className="list-inside list-disc text-xs text-destructive">
                 {indexErrors.map((error, index) => (
                   <li key={index}>{error}</li>
                 ))}
               </ul>
             ) : null}
             {graphStatus?.initialized ? (
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {t("graphStats", {
                   files: graphStatus.fileCount,
                   symbols: graphStatus.nodeCount,
@@ -317,7 +317,7 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
 
       <div className="space-y-4">
         {truncated ? (
-          <p className="text-muted-foreground text-xs">{t("truncatedNote")}</p>
+          <p className="text-xs text-muted-foreground">{t("truncatedNote")}</p>
         ) : null}
         <div className="flex flex-wrap gap-2">
           <Input
@@ -388,10 +388,10 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
             <Spinner className="size-5" />
           </div>
         ) : symbols.length > 0 ? (
-          <div className="border-border bg-card overflow-x-auto rounded-lg border">
+          <div className="overflow-x-auto rounded-lg border border-border bg-card">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-muted-foreground border-border border-b text-left text-xs">
+                <tr className="border-b border-border text-left text-xs text-muted-foreground">
                   <th className="px-3 py-2 font-medium">{t("colName")}</th>
                   <th className="px-3 py-2 font-medium">{t("colKind")}</th>
                   <th className="px-3 py-2 font-medium">{t("colLanguage")}</th>
@@ -399,7 +399,7 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
                   <th className="px-3 py-2 font-medium">{t("colLines")}</th>
                 </tr>
               </thead>
-              <tbody className="divide-border divide-y">
+              <tbody className="divide-y divide-border">
                 {symbols.map((symbol) => (
                   <tr key={symbol.id} className="hover:bg-accent/40">
                     <td className="px-3 py-1.5 font-mono text-xs">
@@ -410,13 +410,13 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
                         {symbol.kind}
                       </Badge>
                     </td>
-                    <td className="text-muted-foreground px-3 py-1.5 text-xs">
+                    <td className="px-3 py-1.5 text-xs text-muted-foreground">
                       {symbol.language}
                     </td>
                     <td className="max-w-72 truncate px-3 py-1.5 font-mono text-xs">
                       {symbol.filePath}
                     </td>
-                    <td className="text-muted-foreground px-3 py-1.5 text-xs tabular-nums">
+                    <td className="px-3 py-1.5 text-xs text-muted-foreground tabular-nums">
                       {linesLabel(symbol)}
                     </td>
                   </tr>
@@ -425,11 +425,11 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
             </table>
           </div>
         ) : committed ? (
-          <p className="text-muted-foreground py-6 text-center text-sm">
+          <p className="py-6 text-center text-sm text-muted-foreground">
             {t("noSymbols")}
           </p>
         ) : (
-          <Empty className="border-border rounded-xl border border-dashed py-16">
+          <Empty className="rounded-xl border border-dashed border-border py-16">
             <EmptyMedia variant="icon">
               <Network />
             </EmptyMedia>
@@ -439,13 +439,13 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
 
         {relations.length > 0 ? (
           <div className="mt-5 space-y-2">
-            <p className="text-muted-foreground text-xs font-medium">
+            <p className="text-xs font-medium text-muted-foreground">
               {t("relationsTitle", { count: relations.length })}
             </p>
-            <div className="border-border bg-card overflow-x-auto rounded-lg border">
+            <div className="overflow-x-auto rounded-lg border border-border bg-card">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-muted-foreground border-border border-b text-left text-xs">
+                  <tr className="border-b border-border text-left text-xs text-muted-foreground">
                     <th className="px-3 py-2 font-medium">{t("colSource")}</th>
                     <th className="px-3 py-2 font-medium">
                       {t("colRelation")}
@@ -456,7 +456,7 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-border divide-y">
+                <tbody className="divide-y divide-border">
                   {relations.map((relation) => (
                     <tr key={relation.id} className="hover:bg-accent/40">
                       <td className="px-3 py-1.5 font-mono text-xs">
@@ -469,11 +469,11 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
                       </td>
                       <td className="px-3 py-1.5 font-mono text-xs">
                         {relation.target.qualifiedName}
-                        <span className="text-muted-foreground block text-[10px]">
+                        <span className="block text-[10px] text-muted-foreground">
                           {relation.target.filePath}:{relation.target.startLine}
                         </span>
                       </td>
-                      <td className="text-muted-foreground max-w-72 truncate px-3 py-1.5 font-mono text-xs">
+                      <td className="max-w-72 truncate px-3 py-1.5 font-mono text-xs text-muted-foreground">
                         {relation.source.filePath}
                         {relation.line !== null ? `:${relation.line}` : ""}
                       </td>
@@ -487,16 +487,16 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
 
         {documents.length > 0 ? (
           <div className="mt-5 space-y-2">
-            <p className="text-muted-foreground text-xs font-medium">
+            <p className="text-xs font-medium text-muted-foreground">
               {t("documentsTitle", { count: documents.length })}
             </p>
             <div className="space-y-2">
               {documents.map((doc) => (
                 <div
                   key={doc.nodeId}
-                  className="border-border bg-card overflow-hidden rounded-lg border"
+                  className="overflow-hidden rounded-lg border border-border bg-card"
                 >
-                  <div className="border-border bg-muted/40 text-muted-foreground flex items-center gap-2 border-b px-3 py-1.5 font-mono text-xs">
+                  <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-3 py-1.5 font-mono text-xs text-muted-foreground">
                     <FileCode2 className="size-3.5 shrink-0" />
                     <span className="truncate">
                       {doc.filePath}:{doc.startLine}-{doc.endLine}
@@ -505,7 +505,7 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
                       {doc.symbol}
                     </Badge>
                   </div>
-                  <pre className="text-foreground/90 max-h-56 overflow-auto px-3 py-2 font-mono text-xs leading-relaxed whitespace-pre">
+                  <pre className="max-h-56 overflow-auto px-3 py-2 font-mono text-xs leading-relaxed whitespace-pre text-foreground/90">
                     {doc.content}
                   </pre>
                 </div>
@@ -552,22 +552,22 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
           </div>
 
           {impact?.truncated ? (
-            <p className="text-muted-foreground text-xs">
+            <p className="text-xs text-muted-foreground">
               {t("truncatedNote")}
             </p>
           ) : null}
           {impact?.status.stale ? (
-            <p className="text-muted-foreground text-xs">{t("stale")}</p>
+            <p className="text-xs text-muted-foreground">{t("stale")}</p>
           ) : null}
           {impact ? (
             impact.nodes.length === 0 && impact.dependents.length === 0 ? (
-              <p className="text-muted-foreground py-2 text-center text-sm">
+              <p className="py-2 text-center text-sm text-muted-foreground">
                 {t("impactNone")}
               </p>
             ) : (
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-xs text-muted-foreground">
                     {t("changedSymbols", { count: impact.nodes.length })}
                   </p>
                   <div className="flex flex-wrap gap-1">
@@ -578,7 +578,7 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
                         className="gap-1 font-mono text-[10px]"
                       >
                         {symbol.name}
-                        <span className="text-muted-foreground font-normal">
+                        <span className="font-normal text-muted-foreground">
                           {symbol.filePath}:{symbol.startLine ?? "?"}
                         </span>
                       </Badge>
@@ -586,15 +586,15 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-xs text-muted-foreground">
                     {t("dependents", { count: impact.dependents.length })}
                   </p>
                   {impact.dependents.length === 0 ? (
-                    <p className="text-muted-foreground py-1 text-xs">
+                    <p className="py-1 text-xs text-muted-foreground">
                       {t("impactNone")}
                     </p>
                   ) : (
-                    <div className="border-border bg-card divide-border divide-y overflow-hidden rounded-lg border">
+                    <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
                       {impact.dependents.map((dependent, index) => (
                         <div
                           key={`${dependent.kind}:${dependent.source.filePath}:${dependent.source.qualifiedName}:${dependent.target.qualifiedName}:${index}`}
@@ -612,7 +612,7 @@ function CodeGraphWorkspace({ repoId }: { repoId: string | null }) {
                             {dependent.target.qualifiedName}
                           </span>
                           {dependent.source.filePath ? (
-                            <span className="text-muted-foreground ml-auto truncate font-mono text-[10px]">
+                            <span className="ml-auto truncate font-mono text-[10px] text-muted-foreground">
                               {dependent.source.filePath}
                               {dependent.line ? `:${dependent.line}` : ""}
                             </span>

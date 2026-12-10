@@ -43,11 +43,11 @@ export default function Sidebar({
     <SidebarPrimitive collapsible="offcanvas">
       <SidebarHeader className="px-4 py-5">
         <div className="flex items-center gap-3">
-          <span className="bg-primary text-primary-foreground flex size-9 shrink-0 items-center justify-center rounded-xl">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <Snowflake className="size-4.5" strokeWidth={1.75} />
           </span>
           <div className="flex min-w-0 flex-col leading-tight">
-            <span className="text-foreground truncate text-sm font-semibold tracking-tight">
+            <span className="truncate text-sm font-semibold tracking-tight text-foreground">
               {t("appName")}
             </span>
           </div>
@@ -64,7 +64,7 @@ export default function Sidebar({
                     onNewChat();
                     setOpenMobile(false);
                   }}
-                  className="bg-card border-border text-foreground hover:bg-accent h-10 rounded-lg border font-medium"
+                  className="h-10 rounded-lg border border-border bg-card font-medium text-foreground hover:bg-accent"
                 >
                   <Plus />
                   <span>{t("newChat")}</span>
@@ -76,7 +76,7 @@ export default function Sidebar({
 
         <SidebarGroup className="min-h-0 flex-1 px-3 py-3">
           {histories.length > 0 ? (
-            <SidebarGroupLabel className="text-muted-foreground px-3 text-xs">
+            <SidebarGroupLabel className="px-3 text-xs text-muted-foreground">
               {t("recent")}
             </SidebarGroupLabel>
           ) : null}
@@ -103,7 +103,7 @@ export default function Sidebar({
                         setOpenMobile(false);
                       }}
                       tooltip={h.title}
-                      className="data-active:bg-primary/12 data-active:text-primary rounded-lg data-active:font-medium"
+                      className="rounded-lg data-active:bg-primary/12 data-active:font-medium data-active:text-primary"
                     >
                       <MessageSquare />
                       <span>{h.title}</span>
@@ -138,7 +138,7 @@ export default function Sidebar({
                       setOpenMobile(false);
                     }}
                     render={<Link to={link.href} />}
-                    className="data-active:bg-primary/12 data-active:text-primary rounded-lg data-active:font-medium"
+                    className="rounded-lg data-active:bg-primary/12 data-active:font-medium data-active:text-primary"
                   >
                     <link.icon />
                     <span>{tn(link.labelKey)}</span>

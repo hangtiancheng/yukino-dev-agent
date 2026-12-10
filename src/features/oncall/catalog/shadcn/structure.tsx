@@ -199,7 +199,7 @@ export const Collapsible = createComponentImplementation(
     >
       <CollapsibleTrigger className="flex w-full cursor-pointer items-center justify-between gap-2 text-sm font-medium">
         {props.label}
-        <ChevronDownIcon className="text-muted-foreground size-4" />
+        <ChevronDownIcon className="size-4 text-muted-foreground" />
       </CollapsibleTrigger>
       <CollapsibleContent className="pt-2">
         {props.child ? buildChild(props.child) : null}

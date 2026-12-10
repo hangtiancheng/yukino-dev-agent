@@ -65,7 +65,7 @@ function SectionTitle({
   children: React.ReactNode;
 }) {
   return (
-    <div className="text-muted-foreground flex items-center gap-1.5 text-xs font-medium">
+    <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
       <Icon className="size-3.5" />
       {children}
     </div>
@@ -76,7 +76,7 @@ function StringList({ items }: { items: string[] }) {
   const t = useTranslations("devFlow.analysis");
   if (items.length === 0) {
     return (
-      <p className="text-muted-foreground text-sm italic">
+      <p className="text-sm text-muted-foreground italic">
         {t("noneReported")}
       </p>
     );
@@ -86,9 +86,9 @@ function StringList({ items }: { items: string[] }) {
       {items.map((item, i) => (
         <li
           key={i}
-          className="text-foreground flex gap-2 text-sm leading-relaxed"
+          className="flex gap-2 text-sm leading-relaxed text-foreground"
         >
-          <span className="text-muted-foreground mt-0.5 shrink-0 text-xs">
+          <span className="mt-0.5 shrink-0 text-xs text-muted-foreground">
             {String(i + 1).padStart(2, "0")}
           </span>
           <span>{item}</span>
@@ -108,7 +108,7 @@ export function IssueAnalysisView({
     <div className="space-y-4">
       <Card>
         <CardContent className="space-y-3 pt-5">
-          <p className="text-foreground text-sm leading-relaxed">
+          <p className="text-sm leading-relaxed text-foreground">
             {analysis.summary}
           </p>
           <div className="flex flex-wrap items-center gap-2">
@@ -126,7 +126,7 @@ export function IssueAnalysisView({
           <Separator />
           <div className="space-y-1">
             <SectionTitle icon={AlertTriangle}>{t("why")}</SectionTitle>
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {analysis.conclusion_reason}
             </p>
           </div>
@@ -135,7 +135,7 @@ export function IssueAnalysisView({
               <SectionTitle icon={UserRound}>
                 {t("suggestedOwner")}
               </SectionTitle>
-              <p className="text-foreground text-sm">
+              <p className="text-sm text-foreground">
                 <span className="font-medium">
                   {analysis.suggested_owner === "unassigned"
                     ? t("unassignedOwner")
@@ -149,7 +149,7 @@ export function IssueAnalysisView({
                 ) : null}
               </p>
               {analysis.ownerValidation?.status === "replaced" ? (
-                <p className="text-muted-foreground text-xs">
+                <p className="text-xs text-muted-foreground">
                   {t("ownerValidationReplaced", {
                     original: analysis.ownerValidation.original || "—",
                     final:
@@ -173,13 +173,13 @@ export function IssueAnalysisView({
             {analysis.duplicate_candidates.map((dup) => (
               <div
                 key={dup.number}
-                className="bg-muted/50 rounded-md px-3 py-2 text-sm"
+                className="rounded-md bg-muted/50 px-3 py-2 text-sm"
               >
-                <span className="text-muted-foreground font-mono">
+                <span className="font-mono text-muted-foreground">
                   #{dup.number}
                 </span>{" "}
                 <span className="text-foreground">{dup.title}</span>
-                <p className="text-muted-foreground mt-0.5 text-xs">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   {dup.reason}
                 </p>
               </div>
@@ -192,7 +192,7 @@ export function IssueAnalysisView({
         <Card>
           <CardHeader className="py-3">
             <CardTitle className="flex items-center gap-1.5 text-sm">
-              <ListChecks className="text-muted-foreground size-4" />
+              <ListChecks className="size-4 text-muted-foreground" />
               {t("nextActions")}
             </CardTitle>
           </CardHeader>
@@ -203,30 +203,30 @@ export function IssueAnalysisView({
         <Card>
           <CardHeader className="py-3">
             <CardTitle className="flex items-center gap-1.5 text-sm">
-              <Quote className="text-muted-foreground size-4" />
+              <Quote className="size-4 text-muted-foreground" />
               {t("evidence")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             {analysis.evidence.length === 0 ? (
-              <p className="text-muted-foreground text-sm italic">
+              <p className="text-sm text-muted-foreground italic">
                 {t("noEvidence")}
               </p>
             ) : (
               analysis.evidence.map((item, i) => (
                 <div
                   key={i}
-                  className="border-border rounded-md border px-3 py-2"
+                  className="rounded-md border border-border px-3 py-2"
                 >
                   <div className="flex items-center gap-2">
                     <Badge variant="secondary" className="text-[10px]">
                       {item.source_type}
                     </Badge>
-                    <span className="text-foreground truncate text-xs font-medium">
+                    <span className="truncate text-xs font-medium text-foreground">
                       {item.title}
                     </span>
                   </div>
-                  <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     {item.snippet}
                   </p>
                 </div>
@@ -248,7 +248,7 @@ export function IssueAnalysisView({
                 <SectionTitle icon={Wrench}>
                   {t("clarificationComment")}
                 </SectionTitle>
-                <pre className="bg-muted/50 text-foreground mt-1 rounded-md p-3 text-xs whitespace-pre-wrap">
+                <pre className="mt-1 rounded-md bg-muted/50 p-3 text-xs whitespace-pre-wrap text-foreground">
                   {analysis.drafts.clarification_comment}
                 </pre>
               </div>
@@ -258,7 +258,7 @@ export function IssueAnalysisView({
                 <SectionTitle icon={ListChecks}>
                   {t("taskBreakdown")}
                 </SectionTitle>
-                <pre className="bg-muted/50 text-foreground mt-1 rounded-md p-3 text-xs whitespace-pre-wrap">
+                <pre className="mt-1 rounded-md bg-muted/50 p-3 text-xs whitespace-pre-wrap text-foreground">
                   {analysis.drafts.task_breakdown}
                 </pre>
               </div>
@@ -282,7 +282,7 @@ export function PRReviewView({ review }: { review: PRReviewReport }) {
     <div className="space-y-4">
       <Card>
         <CardContent className="space-y-3 pt-5">
-          <p className="text-foreground text-sm leading-relaxed">
+          <p className="text-sm leading-relaxed text-foreground">
             {review.summary}
           </p>
           <div className="flex flex-wrap items-center gap-2">
@@ -298,7 +298,7 @@ export function PRReviewView({ review }: { review: PRReviewReport }) {
             </Badge>
           </div>
           {review.recommendation_reason ? (
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {review.recommendation_reason}
             </p>
           ) : null}
@@ -309,27 +309,27 @@ export function PRReviewView({ review }: { review: PRReviewReport }) {
         <Card>
           <CardHeader className="py-3">
             <CardTitle className="flex items-center gap-1.5 text-sm">
-              <AlertTriangle className="text-muted-foreground size-4" />
+              <AlertTriangle className="size-4 text-muted-foreground" />
               {t("reviewFindings")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {findings.map((finding, i) => (
-              <div key={i} className="border-border rounded-lg border p-3">
+              <div key={i} className="rounded-lg border border-border p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <SeverityBadge severity={finding.severity} />
-                  <span className="text-foreground text-sm font-medium">
+                  <span className="text-sm font-medium text-foreground">
                     {finding.title}
                   </span>
                   {finding.blocking ? (
                     <Badge variant="destructive">{tb("blocking")}</Badge>
                   ) : null}
                 </div>
-                <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                   <span className="font-medium">{t("evidenceLabel")}</span>{" "}
                   {finding.evidence}
                 </p>
-                <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   <span className="font-medium">{t("requiredAction")}</span>{" "}
                   {finding.required_action}
                 </p>
@@ -359,7 +359,7 @@ export function PRReviewView({ review }: { review: PRReviewReport }) {
         <Card>
           <CardHeader className="py-3">
             <CardTitle className="flex items-center gap-1.5 text-sm">
-              <CheckCircle2 className="text-muted-foreground size-4" />
+              <CheckCircle2 className="size-4 text-muted-foreground" />
               {t("reviewChecklist")}
             </CardTitle>
           </CardHeader>
@@ -370,7 +370,7 @@ export function PRReviewView({ review }: { review: PRReviewReport }) {
         <Card>
           <CardHeader className="py-3">
             <CardTitle className="flex items-center gap-1.5 text-sm">
-              <Terminal className="text-muted-foreground size-4" />
+              <Terminal className="size-4 text-muted-foreground" />
               {t("testSuggestions")}
             </CardTitle>
           </CardHeader>
@@ -384,7 +384,7 @@ export function PRReviewView({ review }: { review: PRReviewReport }) {
         <Card>
           <CardHeader className="py-3">
             <CardTitle className="flex items-center gap-1.5 text-sm">
-              <FileCode2 className="text-muted-foreground size-4" />
+              <FileCode2 className="size-4 text-muted-foreground" />
               {t("filesNeedingAttention")}
             </CardTitle>
           </CardHeader>
@@ -407,7 +407,7 @@ export function CIDebugView({ debug }: { debug: CIDebugReport }) {
     <div className="space-y-4">
       <Card>
         <CardContent className="space-y-3 pt-5">
-          <p className="text-foreground text-sm leading-relaxed">
+          <p className="text-sm leading-relaxed text-foreground">
             {debug.failure_summary}
           </p>
           <div className="flex flex-wrap items-center gap-2">
@@ -425,7 +425,7 @@ export function CIDebugView({ debug }: { debug: CIDebugReport }) {
             <GenerationModeBadge mode={debug.generationMode} />
           </div>
           {debug.blocking_reason ? (
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               {debug.blocking_reason}
             </p>
           ) : null}
@@ -450,7 +450,7 @@ export function CIDebugView({ debug }: { debug: CIDebugReport }) {
           <CardTitle className="text-sm">{t("rootCause")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <p className="text-foreground text-sm leading-relaxed">
+          <p className="text-sm leading-relaxed text-foreground">
             {debug.root_cause}
           </p>
           {debug.possible_causes.length > 0 ? (
@@ -470,7 +470,7 @@ export function CIDebugView({ debug }: { debug: CIDebugReport }) {
         <Card>
           <CardHeader className="py-3">
             <CardTitle className="flex items-center gap-1.5 text-sm">
-              <Wrench className="text-muted-foreground size-4" />
+              <Wrench className="size-4 text-muted-foreground" />
               {t("fixSteps")}
             </CardTitle>
           </CardHeader>
@@ -492,7 +492,7 @@ export function CIDebugView({ debug }: { debug: CIDebugReport }) {
         <Card>
           <CardHeader className="py-3">
             <CardTitle className="flex items-center gap-1.5 text-sm">
-              <FileCode2 className="text-muted-foreground size-4" />
+              <FileCode2 className="size-4 text-muted-foreground" />
               {t("relatedFiles")}
             </CardTitle>
           </CardHeader>

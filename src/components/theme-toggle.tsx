@@ -47,11 +47,11 @@ export function ThemeToggle({ className }: { className?: string }) {
             aria-label={t("label")}
             title={t("label")}
             className={cn(
-              "border-input dark:bg-input/30 dark:hover:bg-input/50 rounded-[min(var(--radius-md),10px)] bg-transparent",
+              "rounded-[min(var(--radius-md),10px)] border-input bg-transparent dark:bg-input/30 dark:hover:bg-input/50",
               className,
             )}
           >
-            <Icon className="text-muted-foreground size-4" />
+            <Icon className="size-4 text-muted-foreground" />
           </Button>
         }
       />
@@ -68,7 +68,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             const ItemIcon = THEME_ICONS[value];
             return (
               <DropdownMenuRadioItem key={value} value={value}>
-                <ItemIcon className="text-muted-foreground size-4" />
+                <ItemIcon className="size-4 text-muted-foreground" />
                 {t(value)}
               </DropdownMenuRadioItem>
             );

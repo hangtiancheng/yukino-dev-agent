@@ -164,7 +164,7 @@ export default function FeedbackControl({
           className={cn(
             "size-6 rounded-md",
             current?.rating === "positive" &&
-              "text-primary bg-primary/10 hover:text-primary",
+              "bg-primary/10 text-primary hover:text-primary",
           )}
           title={t("helpful")}
           aria-pressed={current?.rating === "positive"}
@@ -179,7 +179,7 @@ export default function FeedbackControl({
           className={cn(
             "size-6 rounded-md",
             current?.rating === "negative" &&
-              "text-destructive bg-destructive/10 hover:text-destructive",
+              "bg-destructive/10 text-destructive hover:text-destructive",
           )}
           title={t("needsImprovement")}
           aria-pressed={current?.rating === "negative"}
@@ -204,7 +204,7 @@ export default function FeedbackControl({
           <Button
             size="icon"
             variant="ghost"
-            className="text-muted-foreground size-6 rounded-md"
+            className="size-6 rounded-md text-muted-foreground"
             title={t("remove")}
             disabled={pending}
             onClick={() => void remove()}
@@ -214,14 +214,14 @@ export default function FeedbackControl({
         )}
       </div>
       {expanded && (
-        <div className="bg-card border-border flex max-w-md flex-col gap-1.5 rounded-lg border p-2">
+        <div className="flex max-w-md flex-col gap-1.5 rounded-lg border border-border bg-card p-2">
           <input
             value={reason}
             onChange={(e) => {
               setReason(e.target.value.slice(0, 80));
             }}
             placeholder={t("reasonPlaceholder")}
-            className="border-border bg-background placeholder:text-muted-foreground rounded-md border px-2 py-1 text-xs outline-none"
+            className="rounded-md border border-border bg-background px-2 py-1 text-xs outline-none placeholder:text-muted-foreground"
           />
           <textarea
             value={comment}
@@ -230,7 +230,7 @@ export default function FeedbackControl({
             }}
             placeholder={t("commentPlaceholder")}
             rows={2}
-            className="border-border bg-background placeholder:text-muted-foreground resize-y rounded-md border px-2 py-1 text-xs outline-none"
+            className="resize-y rounded-md border border-border bg-background px-2 py-1 text-xs outline-none placeholder:text-muted-foreground"
           />
           <textarea
             value={correction}
@@ -239,7 +239,7 @@ export default function FeedbackControl({
             }}
             placeholder={t("correctionPlaceholder")}
             rows={2}
-            className="border-border bg-background placeholder:text-muted-foreground resize-y rounded-md border px-2 py-1 text-xs outline-none"
+            className="resize-y rounded-md border border-border bg-background px-2 py-1 text-xs outline-none placeholder:text-muted-foreground"
           />
           <div className="flex justify-end">
             <Button

@@ -79,9 +79,9 @@ export default function OnCallChat() {
         onDelete={deleteChatHistory}
       />
       <SidebarInset className="h-svh min-w-0 flex-1 overflow-hidden">
-        <header className="bg-card flex h-16 shrink-0 items-center gap-3 border-b px-4 sm:px-6">
+        <header className="flex h-16 shrink-0 items-center gap-3 border-b bg-card px-4 sm:px-6">
           <SidebarTrigger />
-          <span className="text-muted-foreground text-sm">OnCall</span>
+          <span className="text-sm text-muted-foreground">OnCall</span>
           <div className="ml-auto flex items-center gap-1.5">
             <AIOpsBtn
               onClick={() => {

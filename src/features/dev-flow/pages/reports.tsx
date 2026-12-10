@@ -139,7 +139,7 @@ export default function DevFlowReportsPage() {
           <Card>
             <CardHeader className="py-3">
               <CardTitle className="flex items-center gap-2 text-sm">
-                <FileText className="text-muted-foreground size-4" />
+                <FileText className="size-4 text-muted-foreground" />
                 {t("reportRange", { start: startDate, end: endDate })}
                 {report.knowledgeDocId ? (
                   <Badge variant="outline" className="ml-auto">

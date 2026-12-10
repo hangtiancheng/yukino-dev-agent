@@ -57,16 +57,16 @@ function StatCard({
   to?: LinkOptions["to"];
 }) {
   const body = (
-    <div className="group/stat bg-card hover:bg-accent/40 relative h-full px-5 py-5 transition-colors">
+    <div className="group/stat relative h-full bg-card px-5 py-5 transition-colors hover:bg-accent/40">
       <Icon
-        className="text-muted-foreground absolute top-5 right-4 size-4"
+        className="absolute top-5 right-4 size-4 text-muted-foreground"
         strokeWidth={1.75}
       />
       <div className="min-w-0">
-        <div className="text-foreground pr-5 text-3xl leading-none font-semibold tracking-tight tabular-nums">
+        <div className="pr-5 text-3xl leading-none font-semibold tracking-tight text-foreground tabular-nums">
           {value}
         </div>
-        <div className="text-muted-foreground mt-3 text-xs">
+        <div className="mt-3 text-xs text-muted-foreground">
           {label}
           {hint ? <span className="mt-1 block text-[11px]">{hint}</span> : null}
         </div>
@@ -76,7 +76,7 @@ function StatCard({
   return to ? (
     <Link
       to={to}
-      className="focus-visible:ring-ring outline-none focus-visible:ring-2 focus-visible:ring-inset"
+      className="outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
     >
       {body}
     </Link>
@@ -150,7 +150,7 @@ export default function DevFlowDashboard() {
     return (
       <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <PageHeader title={t("title")} />
-        <Empty className="border-border rounded-xl border border-dashed py-16">
+        <Empty className="rounded-xl border border-dashed border-border py-16">
           <EmptyMedia variant="icon">
             <FolderGit2 />
           </EmptyMedia>
@@ -195,7 +195,7 @@ export default function DevFlowDashboard() {
       ) : !stats ? (
         <Card>
           <CardContent className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               {tc("somethingWentWrong")}
             </p>
             <Button
@@ -211,7 +211,7 @@ export default function DevFlowDashboard() {
         </Card>
       ) : (
         <>
-          <div className="bg-border grid grid-cols-2 gap-px overflow-hidden rounded-xl border sm:grid-cols-3 xl:grid-cols-6">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-3 xl:grid-cols-6">
             <StatCard
               icon={CircleDot}
               label={t("openIssues")}
@@ -259,7 +259,7 @@ export default function DevFlowDashboard() {
               </CardHeader>
               <CardContent className="space-y-2">
                 {stats.recentIssues.length === 0 ? (
-                  <p className="text-muted-foreground text-sm">
+                  <p className="text-sm text-muted-foreground">
                     {t("noIssues")}
                   </p>
                 ) : (
@@ -269,13 +269,13 @@ export default function DevFlowDashboard() {
                       <Link
                         key={issue.id}
                         to="/dev-flow/issues"
-                        className="hover:bg-accent/50 block rounded-md px-2 py-1.5 transition-colors"
+                        className="block rounded-md px-2 py-1.5 transition-colors hover:bg-accent/50"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="text-muted-foreground shrink-0 font-mono text-xs">
+                          <span className="shrink-0 font-mono text-xs text-muted-foreground">
                             #{issue.number}
                           </span>
-                          <span className="text-foreground truncate text-sm">
+                          <span className="truncate text-sm text-foreground">
                             {issue.title}
                           </span>
                           <Badge
@@ -301,7 +301,7 @@ export default function DevFlowDashboard() {
               </CardHeader>
               <CardContent className="space-y-2">
                 {stats.recentPrs.length === 0 ? (
-                  <p className="text-muted-foreground text-sm">{t("noPrs")}</p>
+                  <p className="text-sm text-muted-foreground">{t("noPrs")}</p>
                 ) : (
                   stats.recentPrs.map((pr) => {
                     const stateKey = PR_STATE_KEYS[pr.state];
@@ -309,13 +309,13 @@ export default function DevFlowDashboard() {
                       <Link
                         key={pr.id}
                         to="/dev-flow/pulls"
-                        className="hover:bg-accent/50 block rounded-md px-2 py-1.5 transition-colors"
+                        className="block rounded-md px-2 py-1.5 transition-colors hover:bg-accent/50"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="text-muted-foreground shrink-0 font-mono text-xs">
+                          <span className="shrink-0 font-mono text-xs text-muted-foreground">
                             #{pr.number}
                           </span>
-                          <span className="text-foreground truncate text-sm">
+                          <span className="truncate text-sm text-foreground">
                             {pr.title}
                           </span>
                           <Badge
@@ -337,7 +337,7 @@ export default function DevFlowDashboard() {
               </CardHeader>
               <CardContent className="space-y-2">
                 {stats.recentFailedRuns.length === 0 ? (
-                  <p className="text-muted-foreground text-sm">
+                  <p className="text-sm text-muted-foreground">
                     {t("noFailedRuns")}
                   </p>
                 ) : (
@@ -345,10 +345,10 @@ export default function DevFlowDashboard() {
                     <Link
                       key={run.id}
                       to="/dev-flow/ci"
-                      className="hover:bg-accent/50 block rounded-md px-2 py-1.5 transition-colors"
+                      className="block rounded-md px-2 py-1.5 transition-colors hover:bg-accent/50"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-foreground truncate text-sm">
+                        <span className="truncate text-sm text-foreground">
                           {run.name}
                         </span>
                         {run.headBranch ? (

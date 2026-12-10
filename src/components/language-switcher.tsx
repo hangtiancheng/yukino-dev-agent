@@ -39,7 +39,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         title={t("switchLanguage")}
         className={cn("gap-1.5", className)}
       >
-        <Languages className="text-muted-foreground size-4" />
+        <Languages className="size-4 text-muted-foreground" />
         <SelectValue>
           {(value: Locale | null) => (
             <span className="sr-only sm:not-sr-only">

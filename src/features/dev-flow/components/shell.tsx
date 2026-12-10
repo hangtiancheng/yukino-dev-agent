@@ -138,10 +138,10 @@ function RepoPicker() {
       }}
     >
       <SelectTrigger
-        className="bg-background w-36 sm:w-60"
+        className="w-36 bg-background sm:w-60"
         aria-label={t("selectRepo")}
       >
-        <GitBranch className="text-muted-foreground size-3.5" />
+        <GitBranch className="size-3.5 text-muted-foreground" />
         <SelectValue placeholder={t("selectRepo")}>
           {(value: string | null) =>
             repos.find((r) => r.id === value)?.fullName ?? t("selectRepo")
@@ -184,7 +184,7 @@ function Navigation() {
                     setOpenMobile(false);
                   }}
                   render={<Link to={item.href} />}
-                  className="text-sidebar-foreground/80 data-active:bg-card data-active:text-primary h-9 px-3 data-active:font-semibold data-active:shadow-xs"
+                  className="h-9 px-3 text-sidebar-foreground/80 data-active:bg-card data-active:font-semibold data-active:text-primary data-active:shadow-xs"
                 >
                   <item.icon className="size-4" strokeWidth={1.75} />
                   <span>{t(`nav.${item.labelKey}`)}</span>
@@ -216,7 +216,7 @@ export default function DevFlowShell({
                 render={<Link to="/dev-flow" />}
                 className="h-11 gap-3 px-0 hover:bg-transparent"
               >
-                <div className="bg-primary text-primary-foreground flex aspect-square size-9 items-center justify-center rounded-xl">
+                <div className="flex aspect-square size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                   <Snowflake className="size-4" strokeWidth={1.75} />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
@@ -247,7 +247,7 @@ export default function DevFlowShell({
         </SidebarFooter>
       </Sidebar>
       <SidebarInset className="min-w-0 flex-1">
-        <header className="bg-card flex h-16 shrink-0 items-center gap-2 border-b px-4 sm:gap-3 sm:px-6">
+        <header className="flex h-16 shrink-0 items-center gap-2 border-b bg-card px-4 sm:gap-3 sm:px-6">
           <SidebarTrigger />
           <Separator orientation="vertical" className="h-5" />
           <RepoPicker />

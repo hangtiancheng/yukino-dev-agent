@@ -116,7 +116,7 @@ function RunTimelineEvent({ event }: { event: RunEvent }) {
         <span className="text-muted-foreground">
           {t("progressPlan", { count: steps.length })}
         </span>
-        <ol className="text-muted-foreground mt-0.5 list-decimal pl-4">
+        <ol className="mt-0.5 list-decimal pl-4 text-muted-foreground">
           {steps.map((step, i) => (
             <li key={i} className="truncate">
               {step}
@@ -128,7 +128,7 @@ function RunTimelineEvent({ event }: { event: RunEvent }) {
   }
   if (event.type === "step_start") {
     return (
-      <div className="text-muted-foreground truncate text-xs">
+      <div className="truncate text-xs text-muted-foreground">
         {t("progressStep", {
           index: (event.index ?? 0) + 1,
           step: event.step ?? "",
@@ -143,7 +143,7 @@ function RunTimelineEvent({ event }: { event: RunEvent }) {
           {t("progressStepDone", { index: (event.index ?? 0) + 1 })}
         </div>
         {event.output ? (
-          <pre className="bg-muted/50 text-foreground/80 mt-0.5 max-h-24 overflow-auto rounded px-2 py-1 text-[11px] whitespace-pre-wrap">
+          <pre className="mt-0.5 max-h-24 overflow-auto rounded bg-muted/50 px-2 py-1 text-[11px] whitespace-pre-wrap text-foreground/80">
             {event.output}
           </pre>
         ) : null}
@@ -152,7 +152,7 @@ function RunTimelineEvent({ event }: { event: RunEvent }) {
   }
   if (event.type === "replan") {
     return (
-      <div className="text-muted-foreground text-xs">
+      <div className="text-xs text-muted-foreground">
         {event.done
           ? t("progressReplanDone")
           : t("progressReplan", { count: (event.remaining ?? []).length })}
@@ -160,7 +160,7 @@ function RunTimelineEvent({ event }: { event: RunEvent }) {
     );
   }
   if (event.type === "error") {
-    return <div className="text-destructive text-xs">{event.error}</div>;
+    return <div className="text-xs text-destructive">{event.error}</div>;
   }
   return null;
 }
@@ -407,13 +407,13 @@ export default function ActiveAlertsPanel({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="bg-card border-border shadow-lift pointer-events-auto flex max-h-[70svh] w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border"
+          className="pointer-events-auto flex max-h-[70svh] w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-lift"
         >
           <div className="border-b px-3 py-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <BellRing className="text-primary size-4" />
-                <span className="text-foreground text-sm font-semibold">
+                <BellRing className="size-4 text-primary" />
+                <span className="text-sm font-semibold text-foreground">
                   {t("title")}
                 </span>
               </div>
@@ -476,17 +476,17 @@ export default function ActiveAlertsPanel({
                   </div>
                 )}
                 {alertsError && (
-                  <div className="text-muted-foreground rounded-md border px-2 py-1.5 text-xs">
+                  <div className="rounded-md border px-2 py-1.5 text-xs text-muted-foreground">
                     {t("alertsUnavailable")}
                   </div>
                 )}
                 {alertsLoading && (
-                  <div className="text-muted-foreground py-6 text-center text-xs">
+                  <div className="py-6 text-center text-xs text-muted-foreground">
                     {t("loading")}
                   </div>
                 )}
                 {!alertsLoading && !alertsError && alerts.length === 0 && (
-                  <div className="text-muted-foreground py-6 text-center text-xs">
+                  <div className="py-6 text-center text-xs text-muted-foreground">
                     {t("noAlerts")}
                   </div>
                 )}
@@ -497,10 +497,10 @@ export default function ActiveAlertsPanel({
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-foreground truncate text-sm font-medium">
+                        <div className="truncate text-sm font-medium text-foreground">
                           {alert.alert_name}
                         </div>
-                        <div className="text-muted-foreground mt-0.5 text-xs">
+                        <div className="mt-0.5 text-xs text-muted-foreground">
                           {alert.service} · {alert.duration}
                         </div>
                       </div>
@@ -515,7 +515,7 @@ export default function ActiveAlertsPanel({
                       </span>
                     </div>
                     {alert.description !== "" && (
-                      <div className="text-muted-foreground mt-1 line-clamp-2 text-xs">
+                      <div className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                         {alert.description}
                       </div>
                     )}
@@ -539,7 +539,7 @@ export default function ActiveAlertsPanel({
                           href={alert.context_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-primary text-xs underline-offset-2 hover:underline"
+                          className="text-xs text-primary underline-offset-2 hover:underline"
                         >
                           {t("context")}
                         </a>
@@ -547,7 +547,7 @@ export default function ActiveAlertsPanel({
                     </div>
                     {diagnosing === alert.alert_name &&
                       diagnoseProgress.length > 0 && (
-                        <div className="bg-muted/60 text-muted-foreground mt-1.5 flex flex-col gap-0.5 rounded-md px-2 py-1.5 text-[11px] leading-snug">
+                        <div className="mt-1.5 flex flex-col gap-0.5 rounded-md bg-muted/60 px-2 py-1.5 text-[11px] leading-snug text-muted-foreground">
                           {diagnoseProgress.map((line, i) => (
                             <div key={i} className="truncate">
                               {line}
@@ -561,12 +561,12 @@ export default function ActiveAlertsPanel({
             ) : tab === "runs" ? (
               <div className="flex flex-col gap-2">
                 {runsLoading && (
-                  <div className="text-muted-foreground py-6 text-center text-xs">
+                  <div className="py-6 text-center text-xs text-muted-foreground">
                     {t("loading")}
                   </div>
                 )}
                 {!runsLoading && runs.length === 0 && (
-                  <div className="text-muted-foreground py-6 text-center text-xs">
+                  <div className="py-6 text-center text-xs text-muted-foreground">
                     {t("runsEmpty")}
                   </div>
                 )}
@@ -578,10 +578,10 @@ export default function ActiveAlertsPanel({
                       onClick={() => void openRun(run.id)}
                     >
                       <div className="min-w-0">
-                        <div className="text-foreground truncate text-sm font-medium">
+                        <div className="truncate text-sm font-medium text-foreground">
                           {run.alertName ?? t("genericRun")}
                         </div>
-                        <div className="text-muted-foreground mt-0.5 flex items-center gap-1 text-xs">
+                        <div className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
                           <Clock className="size-3" />
                           {format.dateTime(new Date(run.startedAt), "short")}
                         </div>
@@ -599,12 +599,12 @@ export default function ActiveAlertsPanel({
                     {expandedRunId === run.id && (
                       <div className="mt-2 border-t pt-2">
                         {runDetailLoading && (
-                          <div className="text-muted-foreground py-3 text-center text-xs">
+                          <div className="py-3 text-center text-xs text-muted-foreground">
                             {t("loading")}
                           </div>
                         )}
                         {!runDetailLoading && runDetail === null && (
-                          <div className="text-muted-foreground py-3 text-center text-xs">
+                          <div className="py-3 text-center text-xs text-muted-foreground">
                             {t("runDetailUnavailable")}
                           </div>
                         )}
@@ -612,7 +612,7 @@ export default function ActiveAlertsPanel({
                           <>
                             {runDetail.events.length > 0 && (
                               <div className="mb-3">
-                                <div className="text-muted-foreground mb-1.5 text-xs font-medium">
+                                <div className="mb-1.5 text-xs font-medium text-muted-foreground">
                                   {t("runTimeline")}
                                 </div>
                                 <div className="flex flex-col gap-1.5">
@@ -625,10 +625,10 @@ export default function ActiveAlertsPanel({
                             {runDetail.report !== "" ? (
                               <Markdown
                                 content={runDetail.report}
-                                className="text-foreground max-w-none text-xs leading-relaxed wrap-break-word"
+                                className="max-w-none text-xs leading-relaxed wrap-break-word text-foreground"
                               />
                             ) : (
-                              <div className="text-muted-foreground py-2 text-xs">
+                              <div className="py-2 text-xs text-muted-foreground">
                                 {runDetail.error ?? t("noReport")}
                               </div>
                             )}
@@ -642,12 +642,12 @@ export default function ActiveAlertsPanel({
             ) : (
               <div className="flex flex-col gap-2">
                 {casesLoading && (
-                  <div className="text-muted-foreground py-6 text-center text-xs">
+                  <div className="py-6 text-center text-xs text-muted-foreground">
                     {t("loading")}
                   </div>
                 )}
                 {!casesLoading && cases.length === 0 && (
-                  <div className="text-muted-foreground py-6 text-center text-xs">
+                  <div className="py-6 text-center text-xs text-muted-foreground">
                     {t("casesEmpty")}
                   </div>
                 )}
@@ -663,22 +663,22 @@ export default function ActiveAlertsPanel({
                       }}
                     >
                       <div className="min-w-0">
-                        <div className="text-foreground truncate text-sm font-medium">
+                        <div className="truncate text-sm font-medium text-foreground">
                           {item.title}
                         </div>
-                        <div className="text-muted-foreground mt-0.5 flex items-center gap-1 text-xs">
+                        <div className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
                           <Clock className="size-3" />
                           {format.dateTime(new Date(item.createdAt), "short")}
                         </div>
                       </div>
                       {item.alertName !== "" && (
-                        <span className="bg-muted text-muted-foreground shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium">
+                        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
                           {item.alertName}
                         </span>
                       )}
                     </button>
                     {expandedCaseId === item.id && (
-                      <div className="text-muted-foreground mt-2 border-t pt-2 text-xs">
+                      <div className="mt-2 border-t pt-2 text-xs text-muted-foreground">
                         {item.summary}
                         <div className="mt-1 font-mono text-[10px] opacity-70">
                           {item.fileName}
@@ -695,7 +695,7 @@ export default function ActiveAlertsPanel({
       <Button
         size="icon"
         variant={open ? "default" : "secondary"}
-        className="shadow-lift pointer-events-auto relative size-11 rounded-full"
+        className="pointer-events-auto relative size-11 rounded-full shadow-lift"
         onClick={() => {
           setOpen((v) => !v);
         }}
@@ -704,7 +704,7 @@ export default function ActiveAlertsPanel({
       >
         <Siren className="size-5" />
         {!open && alerts.length > 0 && (
-          <span className="bg-destructive ring-card absolute -top-1 -right-1 flex min-h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-semibold text-white ring-2">
+          <span className="absolute -top-1 -right-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-semibold text-white ring-2 ring-card">
             {alerts.length}
           </span>
         )}

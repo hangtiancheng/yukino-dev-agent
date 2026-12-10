@@ -147,8 +147,8 @@ function StatCard({ label, value }: { label: string; value: number }) {
   return (
     <Card>
       <CardContent className="space-y-1 py-4">
-        <div className="text-muted-foreground text-xs">{label}</div>
-        <div className="text-foreground text-2xl font-semibold">{value}</div>
+        <div className="text-xs text-muted-foreground">{label}</div>
+        <div className="text-2xl font-semibold text-foreground">{value}</div>
       </CardContent>
     </Card>
   );
@@ -238,15 +238,15 @@ function CreateWorkspaceDialog({
           <div className="space-y-2">
             <FieldLabel>{t("dialog.repos")}</FieldLabel>
             {repos.length === 0 ? (
-              <p className="text-muted-foreground text-sm">
+              <p className="text-sm text-muted-foreground">
                 {t("dialog.noRepos")}
               </p>
             ) : (
-              <div className="border-input max-h-56 space-y-1 overflow-auto rounded-md border p-2">
+              <div className="max-h-56 space-y-1 overflow-auto rounded-md border border-input p-2">
                 {repos.map((repo) => (
                   <label
                     key={repo.id}
-                    className="hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm"
+                    className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm hover:bg-accent"
                   >
                     <Checkbox
                       checked={selectedRepoIds.includes(repo.id)}
@@ -259,7 +259,7 @@ function CreateWorkspaceDialog({
                 ))}
               </div>
             )}
-            <p className="text-muted-foreground text-xs">
+            <p className="text-xs text-muted-foreground">
               {t("dialog.repoCount", { count: selectedRepoIds.length })}
             </p>
           </div>
@@ -459,7 +459,7 @@ export default function DevFlowWorkspacesPage() {
                   key={item.id}
                   className={`relative rounded-lg border ${
                     item.id === selectedId
-                      ? "border-primary/50 ring-primary/20 ring-1"
+                      ? "border-primary/50 ring-1 ring-primary/20"
                       : ""
                   }`}
                 >
@@ -468,17 +468,17 @@ export default function DevFlowWorkspacesPage() {
                     onClick={() => {
                       selectWorkspace(item.id);
                     }}
-                    className="hover:bg-accent/50 w-full rounded-lg p-3 pr-9 text-left transition-colors"
+                    className="w-full rounded-lg p-3 pr-9 text-left transition-colors hover:bg-accent/50"
                   >
-                    <div className="text-foreground truncate text-sm font-medium">
+                    <div className="truncate text-sm font-medium text-foreground">
                       {item.name}
                     </div>
                     {item.description ? (
-                      <p className="text-muted-foreground mt-1 line-clamp-2 text-xs">
+                      <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                         {item.description}
                       </p>
                     ) : null}
-                    <div className="text-muted-foreground mt-1.5 flex items-center justify-between text-xs">
+                    <div className="mt-1.5 flex items-center justify-between text-xs text-muted-foreground">
                       <span>
                         {t("repoCount", { count: item.repoIds.length })}
                       </span>
@@ -490,7 +490,7 @@ export default function DevFlowWorkspacesPage() {
                   <Button
                     size="icon"
                     variant="ghost"
-                    className="text-muted-foreground hover:text-destructive absolute top-1.5 right-1.5 size-7"
+                    className="absolute top-1.5 right-1.5 size-7 text-muted-foreground hover:text-destructive"
                     onClick={() => {
                       setDeleteTarget(item);
                     }}
@@ -513,9 +513,9 @@ export default function DevFlowWorkspacesPage() {
                 <Card>
                   <CardHeader className="py-3">
                     <CardTitle className="flex items-center gap-2 text-sm">
-                      <Boxes className="text-muted-foreground size-4" />
+                      <Boxes className="size-4 text-muted-foreground" />
                       {detail.workspace.name}
-                      <span className="text-muted-foreground font-normal">
+                      <span className="font-normal text-muted-foreground">
                         {t("updatedOn", {
                           time: format.dateTime(
                             new Date(detail.workspace.updatedAt),
@@ -612,7 +612,7 @@ export default function DevFlowWorkspacesPage() {
                 <Card>
                   <CardHeader className="py-3">
                     <CardTitle className="flex items-center gap-2 text-sm">
-                      <FileText className="text-muted-foreground size-4" />
+                      <FileText className="size-4 text-muted-foreground" />
                       {t("reportTitle")}
                     </CardTitle>
                   </CardHeader>
@@ -692,7 +692,7 @@ export default function DevFlowWorkspacesPage() {
                             {t("riskTitle")}
                           </h3>
                           {report.riskItems.length === 0 ? (
-                            <p className="text-muted-foreground text-sm">
+                            <p className="text-sm text-muted-foreground">
                               {t("riskEmpty")}
                             </p>
                           ) : (
@@ -717,7 +717,7 @@ export default function DevFlowWorkspacesPage() {
                                   {item.reasons.map((reason) => (
                                     <p
                                       key={reason}
-                                      className="text-muted-foreground text-xs"
+                                      className="text-xs text-muted-foreground"
                                     >
                                       - {reason}
                                     </p>

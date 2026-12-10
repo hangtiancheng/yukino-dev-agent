@@ -21,7 +21,7 @@ export default function Markdown({
       shikiTheme={["github-light", "github-dark"]}
       className={
         className ??
-        "text-foreground max-w-none text-sm leading-relaxed wrap-break-word"
+        "max-w-none text-sm leading-relaxed wrap-break-word text-foreground"
       }
     >
       {content}

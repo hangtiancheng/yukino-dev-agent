@@ -43,8 +43,8 @@ export default function ChatContainer({
     >
       {centered ? (
         <div className="mx-auto w-full max-w-3xl px-4 pt-8 pb-7 sm:px-6">
-          <Snowflake className="text-primary mb-6 size-9" strokeWidth={1.4} />
-          <h1 className="text-foreground text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
+          <Snowflake className="mb-6 size-9 text-primary" strokeWidth={1.4} />
+          <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
             {t("greeting")}
           </h1>
         </div>
@@ -75,10 +75,10 @@ export default function ChatContainer({
                   onClick={() => {
                     onSend(t(key));
                   }}
-                  className="border-border text-muted-foreground hover:border-primary/40 hover:bg-card hover:text-foreground focus-visible:ring-ring flex cursor-pointer items-start gap-2.5 rounded-xl border px-3 py-3 text-left text-xs leading-relaxed transition-colors outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50"
+                  className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border px-3 py-3 text-left text-xs leading-relaxed text-muted-foreground transition-colors outline-none hover:border-primary/40 hover:bg-card hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
                 >
                   <Icon
-                    className="text-primary mt-0.5 size-4 shrink-0"
+                    className="mt-0.5 size-4 shrink-0 text-primary"
                     strokeWidth={1.75}
                   />
                   <span>{t(key)}</span>

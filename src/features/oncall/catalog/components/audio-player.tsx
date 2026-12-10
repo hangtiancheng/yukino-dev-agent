@@ -7,7 +7,7 @@ export const AudioPlayer = createComponentImplementation(
     return (
       <div className="flex flex-col gap-1">
         {props.description && (
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {props.description}
           </span>
         )}

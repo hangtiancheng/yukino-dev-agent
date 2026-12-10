@@ -102,10 +102,10 @@ function MetricCard({
   return (
     <Card>
       <CardContent className="pt-5">
-        <div className="text-foreground text-2xl leading-none font-semibold tabular-nums">
+        <div className="text-2xl leading-none font-semibold text-foreground tabular-nums">
           {value}
         </div>
-        <div className="text-muted-foreground mt-1 text-xs">
+        <div className="mt-1 text-xs text-muted-foreground">
           {label}
           {hint ? <span className="ml-1 opacity-70">· {hint}</span> : null}
         </div>
@@ -364,14 +364,14 @@ export default function DevFlowFeedbackPage() {
                             </Badge>
                           )}
                         </TableCell>
-                        <TableCell className="text-muted-foreground max-w-40 truncate text-xs">
+                        <TableCell className="max-w-40 truncate text-xs text-muted-foreground">
                           {row.reason
                             ? reasonKey
                               ? tChat(`reason.${reasonKey}`)
                               : row.reason
                             : "—"}
                         </TableCell>
-                        <TableCell className="text-muted-foreground max-w-56 truncate text-xs">
+                        <TableCell className="max-w-56 truncate text-xs text-muted-foreground">
                           {row.comment ?? "—"}
                         </TableCell>
                         <TableCell>
@@ -385,7 +385,7 @@ export default function DevFlowFeedbackPage() {
                               : row.reviewStatus.replace("_", " ")}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-muted-foreground text-xs">
+                        <TableCell className="text-xs text-muted-foreground">
                           {notificationKey
                             ? t(`notificationStatus.${notificationKey}`)
                             : row.notificationStatus.replace("_", " ")}
@@ -452,20 +452,20 @@ export default function DevFlowFeedbackPage() {
             <div className="max-h-[60vh] space-y-4 overflow-y-auto">
               {trace.messages.user ? (
                 <div>
-                  <div className="text-muted-foreground mb-1 text-xs font-medium">
+                  <div className="mb-1 text-xs font-medium text-muted-foreground">
                     {t("question")}
                   </div>
-                  <div className="bg-muted rounded-lg p-3 text-sm whitespace-pre-wrap">
+                  <div className="rounded-lg bg-muted p-3 text-sm whitespace-pre-wrap">
                     {trace.messages.user.content}
                   </div>
                 </div>
               ) : null}
               {trace.messages.assistant ? (
                 <div>
-                  <div className="text-muted-foreground mb-1 flex items-center gap-2 text-xs font-medium">
+                  <div className="mb-1 flex items-center gap-2 text-xs font-medium text-muted-foreground">
                     {t("answer")}
                     {(trace.messages.assistant.toolCalls ?? []).length > 0 ? (
-                      <span className="text-muted-foreground font-normal">
+                      <span className="font-normal text-muted-foreground">
                         ·{" "}
                         {t("toolCalls", {
                           count: trace.messages.assistant.toolCalls.length,
@@ -473,7 +473,7 @@ export default function DevFlowFeedbackPage() {
                       </span>
                     ) : null}
                   </div>
-                  <div className="border-border rounded-lg border p-3">
+                  <div className="rounded-lg border border-border p-3">
                     <Markdown content={trace.messages.assistant.content} />
                   </div>
                 </div>

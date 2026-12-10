@@ -790,7 +790,7 @@ export default function DevFlowChatPage() {
 
   return (
     <div className="flex h-full min-h-0 w-full">
-      <aside className="border-border bg-background hidden w-56 shrink-0 flex-col border-r md:flex">
+      <aside className="hidden w-56 shrink-0 flex-col border-r border-border bg-background md:flex">
         <div className="flex items-center justify-between gap-2 border-b p-3">
           <span className="text-sm font-medium">{t("conversations")}</span>
           <Button
@@ -809,7 +809,7 @@ export default function DevFlowChatPage() {
               <Spinner className="size-4" />
             </div>
           ) : conversations.length === 0 ? (
-            <p className="text-muted-foreground px-2 py-4 text-xs italic">
+            <p className="px-2 py-4 text-xs text-muted-foreground italic">
               {t("noConversations")}
             </p>
           ) : (
@@ -830,12 +830,12 @@ export default function DevFlowChatPage() {
                     className="min-w-0 flex-1 text-left"
                   >
                     <div className="flex items-center gap-1.5">
-                      <MessageSquare className="text-muted-foreground size-3.5 shrink-0" />
+                      <MessageSquare className="size-3.5 shrink-0 text-muted-foreground" />
                       <span className="truncate text-sm">
                         {conversation.title}
                       </span>
                     </div>
-                    <div className="text-muted-foreground mt-0.5 pl-5 text-[10px]">
+                    <div className="mt-0.5 pl-5 text-[10px] text-muted-foreground">
                       {t("messagesCount", { count: conversation.messageCount })}
                     </div>
                   </button>
@@ -843,7 +843,7 @@ export default function DevFlowChatPage() {
                     onClick={() =>
                       void handleDeleteConversation(conversation.id)
                     }
-                    className="text-muted-foreground hover:text-destructive opacity-100 transition-opacity focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100"
+                    className="text-muted-foreground opacity-100 transition-opacity hover:text-destructive focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100"
                     aria-label={t("deleteConversation")}
                   >
                     <Trash2 className="size-3.5" />
@@ -897,7 +897,7 @@ export default function DevFlowChatPage() {
                     {t("memoryThreadTitle")}
                   </span>
                   {memory?.thread ? (
-                    <span className="text-muted-foreground text-[10px]">
+                    <span className="text-[10px] text-muted-foreground">
                       {t("memorySessionsCount", {
                         count: memory.thread.sessionsIncorporated,
                       })}
@@ -905,22 +905,22 @@ export default function DevFlowChatPage() {
                   ) : null}
                 </div>
                 {memory?.thread?.summary ? (
-                  <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed whitespace-pre-wrap">
+                  <p className="mt-1.5 text-xs leading-relaxed whitespace-pre-wrap text-muted-foreground">
                     {memory.thread.summary}
                   </p>
                 ) : (
-                  <p className="text-muted-foreground mt-1.5 text-xs italic">
+                  <p className="mt-1.5 text-xs text-muted-foreground italic">
                     {t("memorySummaryEmpty")}
                   </p>
                 )}
                 {memory?.thread && memory.thread.decisions.length > 0 ? (
                   <div className="mt-2">
-                    <span className="text-muted-foreground text-xs font-medium">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {t("memoryDecisions")}
                     </span>
                     <ul className="mt-1 space-y-0.5">
                       {memory.thread.decisions.slice(0, 6).map((item) => (
-                        <li key={item} className="text-foreground/80 text-xs">
+                        <li key={item} className="text-xs text-foreground/80">
                           - {item}
                         </li>
                       ))}
@@ -929,12 +929,12 @@ export default function DevFlowChatPage() {
                 ) : null}
                 {memory?.thread && memory.thread.facts.length > 0 ? (
                   <div className="mt-2">
-                    <span className="text-muted-foreground text-xs font-medium">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {t("memoryFacts")}
                     </span>
                     <ul className="mt-1 space-y-0.5">
                       {memory.thread.facts.slice(0, 6).map((item) => (
-                        <li key={item} className="text-foreground/80 text-xs">
+                        <li key={item} className="text-xs text-foreground/80">
                           - {item}
                         </li>
                       ))}
@@ -942,12 +942,12 @@ export default function DevFlowChatPage() {
                   </div>
                 ) : null}
               </div>
-              <div className="border-border border-t pt-3">
+              <div className="border-t border-border pt-3">
                 <span className="text-sm font-medium">
                   {t("memoryCandidatesTitle")}
                 </span>
                 {candidates.length === 0 ? (
-                  <p className="text-muted-foreground mt-1.5 text-xs italic">
+                  <p className="mt-1.5 text-xs text-muted-foreground italic">
                     {t("memoryCandidatesEmpty")}
                   </p>
                 ) : (
@@ -955,13 +955,13 @@ export default function DevFlowChatPage() {
                     {candidates.map((candidate) => (
                       <li
                         key={candidate.id}
-                        className="border-border bg-background rounded-lg border p-2.5"
+                        className="rounded-lg border border-border bg-background p-2.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex min-w-0 items-center gap-1.5">
                             <Badge
                               variant="outline"
-                              className="text-muted-foreground shrink-0 text-[10px] font-normal"
+                              className="shrink-0 text-[10px] font-normal text-muted-foreground"
                             >
                               {candidateKindLabel(candidate.kind)}
                             </Badge>
@@ -987,7 +987,7 @@ export default function DevFlowChatPage() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-muted-foreground hover:text-destructive h-6 px-1.5 text-[10px]"
+                              className="h-6 px-1.5 text-[10px] text-muted-foreground hover:text-destructive"
                               onClick={() =>
                                 void handleCandidateAction(
                                   candidate.id,
@@ -1000,7 +1000,7 @@ export default function DevFlowChatPage() {
                             </Button>
                           </div>
                         </div>
-                        <p className="text-muted-foreground mt-1 line-clamp-2 text-xs">
+                        <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                           {candidate.content}
                         </p>
                       </li>
@@ -1008,7 +1008,7 @@ export default function DevFlowChatPage() {
                   </ul>
                 )}
               </div>
-              <div className="border-border border-t pt-3">
+              <div className="border-t border-border pt-3">
                 <span className="text-sm font-medium">
                   {t("memorySearchTitle")}
                 </span>
@@ -1024,7 +1024,7 @@ export default function DevFlowChatPage() {
                       }
                     }}
                     placeholder={t("memorySearchPlaceholder")}
-                    className="border-border bg-background placeholder:text-muted-foreground h-8 min-w-0 flex-1 rounded-md border px-2 text-xs outline-none"
+                    className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-xs outline-none placeholder:text-muted-foreground"
                   />
                   <Button
                     variant="outline"
@@ -1047,17 +1047,17 @@ export default function DevFlowChatPage() {
                     {memorySearchResults.map((result, i) => (
                       <li
                         key={`${result.sourceId}-${i}`}
-                        className="border-border bg-background rounded-md border px-2 py-1.5"
+                        className="rounded-md border border-border bg-background px-2 py-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="truncate text-xs font-medium">
                             {result.title}
                           </span>
-                          <span className="text-muted-foreground shrink-0 text-[10px] tabular-nums">
+                          <span className="shrink-0 text-[10px] text-muted-foreground tabular-nums">
                             {(result.score * 100).toFixed(1)}%
                           </span>
                         </div>
-                        <p className="text-muted-foreground mt-0.5 line-clamp-2 text-[11px]">
+                        <p className="mt-0.5 line-clamp-2 text-[11px] text-muted-foreground">
                           {result.snippet}
                         </p>
                       </li>
@@ -1065,12 +1065,12 @@ export default function DevFlowChatPage() {
                   </ul>
                 ) : null}
               </div>
-              <div className="border-border border-t pt-3">
+              <div className="border-t border-border pt-3">
                 <span className="text-sm font-medium">
                   {t("memoryRecallEventsTitle")}
                 </span>
                 {recallEvents.length === 0 ? (
-                  <p className="text-muted-foreground mt-1.5 text-xs italic">
+                  <p className="mt-1.5 text-xs text-muted-foreground italic">
                     {t("memoryRecallEventsEmpty")}
                   </p>
                 ) : (
@@ -1083,15 +1083,15 @@ export default function DevFlowChatPage() {
                         <span className="flex min-w-0 items-center gap-1.5">
                           <Badge
                             variant="outline"
-                            className="text-muted-foreground shrink-0 px-1 py-0 text-[10px] font-normal"
+                            className="shrink-0 px-1 py-0 text-[10px] font-normal text-muted-foreground"
                           >
                             {event.toolName}
                           </Badge>
-                          <span className="text-foreground/80 truncate">
+                          <span className="truncate text-foreground/80">
                             {event.query}
                           </span>
                         </span>
-                        <span className="text-muted-foreground shrink-0 tabular-nums">
+                        <span className="shrink-0 text-muted-foreground tabular-nums">
                           {event.resultCount} ·{" "}
                           {format.dateTime(new Date(event.createdAt), "short")}
                         </span>
@@ -1115,7 +1115,7 @@ export default function DevFlowChatPage() {
           ) : turns.length === 0 ? (
             <Card className="border-transparent bg-transparent shadow-none">
               <div className="flex flex-col items-center gap-3 py-12 text-center">
-                <div className="bg-primary/8 text-primary flex size-12 items-center justify-center rounded-xl ring-1">
+                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/8 text-primary ring-1">
                   <Bot className="size-6" />
                 </div>
                 <div className="flex max-w-xl flex-wrap justify-center gap-1.5">
@@ -1127,7 +1127,7 @@ export default function DevFlowChatPage() {
                         setSuggestionsReloadKey((k) => k + 1);
                       }}
                       disabled={!repoId}
-                      className="border-border bg-background text-muted-foreground hover:bg-accent/60 hover:text-foreground hover:border-primary/40 rounded-lg border px-3 py-1.5 text-xs transition-colors disabled:opacity-50"
+                      className="rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:bg-accent/60 hover:text-foreground disabled:opacity-50"
                     >
                       {sample}
                     </button>
@@ -1145,7 +1145,7 @@ export default function DevFlowChatPage() {
                 )}
               >
                 {turn.role === "assistant" ? (
-                  <div className="bg-primary/8 text-primary mt-1 flex size-7 shrink-0 items-center justify-center rounded-lg ring-1">
+                  <div className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/8 text-primary ring-1">
                     <Sparkles className="size-4" />
                   </div>
                 ) : null}
@@ -1153,10 +1153,10 @@ export default function DevFlowChatPage() {
                   className={cn(
                     "max-w-[85%] min-w-0 rounded-2xl px-4 py-3",
                     turn.role === "user"
-                      ? "bg-primary text-primary-foreground rounded-br-sm"
+                      ? "rounded-br-sm bg-primary text-primary-foreground"
                       : turn.error
-                        ? "border-destructive/40 bg-destructive/5 rounded-bl-sm border"
-                        : "bg-card border-border rounded-bl-sm border",
+                        ? "rounded-bl-sm border border-destructive/40 bg-destructive/5"
+                        : "rounded-bl-sm border border-border bg-card",
                   )}
                 >
                   {turn.role === "assistant" &&
@@ -1166,7 +1166,7 @@ export default function DevFlowChatPage() {
                         <Badge
                           key={j}
                           variant="outline"
-                          className="text-muted-foreground gap-1 font-mono text-[10px]"
+                          className="gap-1 font-mono text-[10px] text-muted-foreground"
                         >
                           {toolCall.state === "running" ? (
                             <Spinner className="size-2.5" />
@@ -1200,11 +1200,11 @@ export default function DevFlowChatPage() {
                         <Badge
                           key={`${citation.docName}-${j}`}
                           variant="outline"
-                          className="text-muted-foreground max-w-56 gap-1 text-[10px]"
+                          className="max-w-56 gap-1 text-[10px] text-muted-foreground"
                         >
                           <FileText className="size-2.5 shrink-0" />
                           <span className="truncate">{citation.docName}</span>
-                          <span className="text-muted-foreground/70 shrink-0">
+                          <span className="shrink-0 text-muted-foreground/70">
                             {citation.score.toFixed(2)}
                           </span>
                         </Badge>
@@ -1214,7 +1214,7 @@ export default function DevFlowChatPage() {
                   {turn.role === "assistant" ? feedbackControls(turn) : null}
                 </div>
                 {turn.role === "user" ? (
-                  <div className="bg-muted text-muted-foreground mt-1 flex size-7 shrink-0 items-center justify-center rounded-lg">
+                  <div className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                     <User className="size-4" />
                   </div>
                 ) : null}

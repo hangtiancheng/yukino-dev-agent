@@ -8,7 +8,7 @@ interface PageHeaderProps {
 export default function PageHeader({ title, actions }: PageHeaderProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-5">
-      <h1 className="text-foreground text-2xl font-semibold tracking-tight">
+      <h1 className="text-2xl font-semibold tracking-tight text-foreground">
         {title}
       </h1>
       {actions ? (

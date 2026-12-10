@@ -249,17 +249,17 @@ export default function KnowledgePage() {
   );
 
   return (
-    <div className="text-foreground min-h-svh">
-      <header className="bg-card sticky top-0 z-20 border-b">
+    <div className="min-h-svh text-foreground">
+      <header className="sticky top-0 z-20 border-b bg-card">
         <div className="mx-auto flex h-16 w-full max-w-5xl items-center gap-2 px-4">
           <Link
             to="/"
             className="flex shrink-0 items-center gap-2.5 rounded-lg pr-2 transition-opacity hover:opacity-80"
           >
-            <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-lg">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <Snowflake className="size-4" strokeWidth={1.75} />
             </span>
-            <span className="text-foreground hidden text-sm font-semibold tracking-tight sm:block">
+            <span className="hidden text-sm font-semibold tracking-tight text-foreground sm:block">
               {tApp("appName")}
             </span>
           </Link>
@@ -277,7 +277,7 @@ export default function KnowledgePage() {
                   className={cn(
                     "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm transition-colors",
                     active
-                      ? "bg-primary/10 text-primary font-medium"
+                      ? "bg-primary/10 font-medium text-primary"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >
@@ -297,8 +297,8 @@ export default function KnowledgePage() {
       <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:py-8">
         <div className="mb-6 flex items-center justify-between gap-4 border-b pb-5">
           <div>
-            <h1 className="text-foreground flex items-center gap-2 text-2xl font-semibold tracking-tight">
-              <BookOpen className="text-primary size-5" />
+            <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-foreground">
+              <BookOpen className="size-5 text-primary" />
               {t("title")}
             </h1>
           </div>
@@ -333,7 +333,7 @@ export default function KnowledgePage() {
           <CardContent className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
               <label
-                className="text-foreground mb-2 block text-sm font-medium"
+                className="mb-2 block text-sm font-medium text-foreground"
                 htmlFor="knowledge-admin-token"
               >
                 {t("adminToken")}
@@ -359,7 +359,7 @@ export default function KnowledgePage() {
                 <Spinner className="size-5" />
               </div>
             ) : docs.length === 0 ? (
-              <p className="text-muted-foreground py-8 text-center text-sm">
+              <p className="py-8 text-center text-sm text-muted-foreground">
                 {t("empty")}
               </p>
             ) : (
@@ -367,13 +367,13 @@ export default function KnowledgePage() {
                 {docs.map((doc) => (
                   <div
                     key={doc.name}
-                    className="hover:bg-muted/40 -mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors"
+                    className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-muted/40"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-sm font-medium">
                         {doc.name}
                       </div>
-                      <div className="text-muted-foreground mt-0.5 flex flex-wrap items-center gap-2 text-xs">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                         <Badge variant="outline" className="text-[10px]">
                           {isTypeKey(doc.knowledgeType)
                             ? t(
@@ -421,7 +421,7 @@ export default function KnowledgePage() {
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="text-destructive size-7"
+                        className="size-7 text-destructive"
                         title={t("delete")}
                         disabled={busy !== null}
                         onClick={() => {
@@ -458,22 +458,22 @@ export default function KnowledgePage() {
               <Spinner className="size-5" />
             </div>
           ) : preview == null ? (
-            <p className="text-muted-foreground py-6 text-center text-sm">
+            <p className="py-6 text-center text-sm text-muted-foreground">
               {t("empty")}
             </p>
           ) : (
             <div className="space-y-3">
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {t("totalChunks", { total: preview.total })}
               </p>
               {preview.chunks.map((chunk, i) => (
                 <div key={i} className="rounded-lg border p-3">
                   {chunk.title !== "" && (
-                    <div className="text-foreground mb-1 text-xs font-medium">
+                    <div className="mb-1 text-xs font-medium text-foreground">
                       {chunk.title}
                     </div>
                   )}
-                  <pre className="text-muted-foreground max-h-40 overflow-y-auto text-xs whitespace-pre-wrap">
+                  <pre className="max-h-40 overflow-y-auto text-xs whitespace-pre-wrap text-muted-foreground">
                     {chunk.content}
                   </pre>
                 </div>

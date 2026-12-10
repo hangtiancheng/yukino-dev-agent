@@ -28,7 +28,7 @@ export function SentryProvider({ children }: { children: ReactNode }) {
       fallback={
         <div className="flex min-h-screen flex-col items-center justify-center gap-2">
           <p className="text-lg font-medium">Something went wrong</p>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             The error has been reported. Please refresh the page.
           </p>
         </div>

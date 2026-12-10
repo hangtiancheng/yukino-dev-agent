@@ -51,7 +51,7 @@ export default function ChatInput({
   };
 
   return (
-    <InputGroup className="bg-card shadow-soft border-border focus-within:border-primary/50 rounded-2xl p-2 transition-colors">
+    <InputGroup className="rounded-2xl border-border bg-card p-2 shadow-soft transition-colors focus-within:border-primary/50">
       <InputGroupTextarea
         ref={textareaRef}
         value={text}

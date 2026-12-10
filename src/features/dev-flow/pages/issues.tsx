@@ -240,7 +240,7 @@ export default function DevFlowIssuesPage() {
         <Card className="flex min-h-0 flex-col py-0">
           <div className="space-y-3 p-3 pb-2">
             <div className="relative">
-              <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
+              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 className="pl-8"
                 placeholder={t("searchPlaceholder")}
@@ -272,7 +272,7 @@ export default function DevFlowIssuesPage() {
                   <Skeleton key={i} className="h-16 rounded-lg" />
                 ))
               ) : issues.length === 0 ? (
-                <div className="text-muted-foreground flex flex-col items-center gap-2 py-10 text-center text-sm">
+                <div className="flex flex-col items-center gap-2 py-10 text-center text-sm text-muted-foreground">
                   <Inbox className="size-6" />
                   {t("empty")}
                 </div>
@@ -286,19 +286,19 @@ export default function DevFlowIssuesPage() {
                     className={`w-full rounded-lg border px-3 py-2 text-left transition-colors ${
                       selected?.id === issue.id
                         ? "border-primary/50 bg-primary/5"
-                        : "hover:bg-accent/50 border-transparent"
+                        : "border-transparent hover:bg-accent/50"
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span className="text-muted-foreground shrink-0 font-mono text-xs">
+                      <span className="shrink-0 font-mono text-xs text-muted-foreground">
                         #{issue.number}
                       </span>
                       <IssueStateBadge state={issue.state} />
                       {issue.latestAnalysis ? (
-                        <Sparkles className="text-primary ml-auto size-3.5 shrink-0" />
+                        <Sparkles className="ml-auto size-3.5 shrink-0 text-primary" />
                       ) : null}
                     </div>
-                    <p className="text-foreground mt-1 line-clamp-2 text-sm leading-snug">
+                    <p className="mt-1 line-clamp-2 text-sm leading-snug text-foreground">
                       {issue.title}
                     </p>
                     {issue.labels.length > 0 ? (
@@ -325,8 +325,8 @@ export default function DevFlowIssuesPage() {
           {!selected ? (
             <Card className="border-dashed">
               <CardContent className="flex flex-col items-center gap-2 py-16 text-center">
-                <CircleDot className="text-muted-foreground size-8" />
-                <p className="text-muted-foreground text-sm">
+                <CircleDot className="size-8 text-muted-foreground" />
+                <p className="text-sm text-muted-foreground">
                   {t("selectPrompt")}
                 </p>
               </CardContent>
@@ -337,13 +337,13 @@ export default function DevFlowIssuesPage() {
                 <CardContent className="space-y-3 pt-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h2 className="text-foreground text-lg leading-snug font-semibold">
-                        <span className="text-muted-foreground font-mono">
+                      <h2 className="text-lg leading-snug font-semibold text-foreground">
+                        <span className="font-mono text-muted-foreground">
                           #{selected.number}
                         </span>{" "}
                         {selected.title}
                       </h2>
-                      <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-xs">
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                         <IssueStateBadge state={selected.state} />
                         {selected.author ? (
                           <span>
@@ -417,7 +417,7 @@ export default function DevFlowIssuesPage() {
                 <Card>
                   <CardHeader className="py-3">
                     <CardTitle className="flex items-center gap-1.5 text-sm">
-                      <Layers className="text-muted-foreground size-4" />
+                      <Layers className="size-4 text-muted-foreground" />
                       {t("similar.title")}
                       {similarHits ? (
                         <Badge variant="secondary" className="ml-1">
@@ -432,11 +432,11 @@ export default function DevFlowIssuesPage() {
                         <Spinner className="size-5" />
                       </div>
                     ) : similarError ? (
-                      <p className="text-destructive py-2 text-sm">
+                      <p className="py-2 text-sm text-destructive">
                         {similarError}
                       </p>
                     ) : similarHits?.length === 0 ? (
-                      <p className="text-muted-foreground py-4 text-center text-sm italic">
+                      <p className="py-4 text-center text-sm text-muted-foreground italic">
                         {t("similar.empty")}
                       </p>
                     ) : similarHits ? (
@@ -444,18 +444,18 @@ export default function DevFlowIssuesPage() {
                         {similarHits.map((hit) => (
                           <div
                             key={hit.itemId}
-                            className="border-border rounded-lg border px-3 py-2"
+                            className="rounded-lg border border-border px-3 py-2"
                           >
                             <div className="flex flex-wrap items-center gap-2">
                               <a
                                 href={hit.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-primary shrink-0 font-mono text-xs hover:underline"
+                                className="shrink-0 font-mono text-xs text-primary hover:underline"
                               >
                                 #{hit.number}
                               </a>
-                              <span className="text-foreground min-w-0 flex-1 truncate text-sm font-medium">
+                              <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
                                 {hit.title}
                               </span>
                               {hit.state ? (
@@ -468,7 +468,7 @@ export default function DevFlowIssuesPage() {
                                 {hit.score.toFixed(4)}
                               </Badge>
                             </div>
-                            <p className="text-muted-foreground mt-1 line-clamp-2 text-xs leading-relaxed">
+                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                               {hit.excerpt}
                             </p>
                           </div>

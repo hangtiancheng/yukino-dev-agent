@@ -101,7 +101,7 @@ function DetailSteps({ detail }: { detail: string[] }) {
           <Button
             variant="outline"
             size="sm"
-            className="text-muted-foreground rounded-full"
+            className="rounded-full text-muted-foreground"
           >
             <ChevronDown
               data-icon="inline-start"
@@ -134,14 +134,14 @@ function DetailSteps({ detail }: { detail: string[] }) {
               {detail.map((d, idx) => (
                 <div
                   key={idx}
-                  className="bg-card border-primary/40 flex items-start gap-2 rounded-lg border-l-2 py-2 pr-3 pl-3 text-xs"
+                  className="flex items-start gap-2 rounded-lg border-l-2 border-primary/40 bg-card py-2 pr-3 pl-3 text-xs"
                 >
                   <Badge variant="outline" className="mt-px shrink-0">
                     {t("step", { index: idx + 1 })}
                   </Badge>
                   <Markdown
                     content={d}
-                    className="text-muted-foreground max-w-none min-w-0 flex-1 text-xs leading-relaxed wrap-break-word"
+                    className="max-w-none min-w-0 flex-1 text-xs leading-relaxed wrap-break-word text-muted-foreground"
                   />
                 </div>
               ))}
@@ -224,13 +224,13 @@ function References({ references }: { references: ChatReference[] }) {
         >
           <FileText className="size-3 shrink-0" />
           {ref.knowledgeType && (
-            <span className="text-muted-foreground shrink-0 text-[10px] tracking-wide">
+            <span className="shrink-0 text-[10px] tracking-wide text-muted-foreground">
               {t(`knowledgeTypes.${KNOWLEDGE_TYPE_KEYS[ref.knowledgeType]}`)}
             </span>
           )}
           <span className="truncate">{ref.title}</span>
           {ref.stages?.rerankRank !== undefined && (
-            <span className="text-muted-foreground shrink-0 text-[10px] tabular-nums">
+            <span className="shrink-0 text-[10px] text-muted-foreground tabular-nums">
               {t("stageRerank")} #{ref.stages.rerankRank}
             </span>
           )}
@@ -284,14 +284,14 @@ function ReasoningDetails({
   const t = useTranslations("chat");
   return (
     <details className="mb-1.5">
-      <summary className="text-muted-foreground hover:text-foreground w-fit cursor-pointer list-none text-xs select-none">
+      <summary className="w-fit cursor-pointer list-none text-xs text-muted-foreground select-none hover:text-foreground">
         {t("reasoning")}
       </summary>
-      <div className="bg-muted/40 border-border border-l-primary/60 mt-1 max-h-60 overflow-y-auto rounded-md border-l-2 py-2 pr-3 pl-3">
+      <div className="mt-1 max-h-60 overflow-y-auto rounded-md border-l-2 border-border border-l-primary/60 bg-muted/40 py-2 pr-3 pl-3">
         <Markdown
           content={reasoning}
           streaming={streaming}
-          className="text-muted-foreground max-w-none min-w-0 text-xs leading-relaxed"
+          className="max-w-none min-w-0 text-xs leading-relaxed text-muted-foreground"
         />
       </div>
     </details>
@@ -316,7 +316,7 @@ const MessageItem = memo(function MessageItem({
     return (
       <Message align="end">
         <Bubble align="end" variant="default" className="max-w-[80%]">
-          <BubbleContent className="bg-primary rounded-2xl rounded-br-sm whitespace-pre-wrap">
+          <BubbleContent className="rounded-2xl rounded-br-sm bg-primary whitespace-pre-wrap">
             {message.content}
           </BubbleContent>
         </Bubble>
@@ -325,7 +325,7 @@ const MessageItem = memo(function MessageItem({
   }
   return (
     <Message>
-      <MessageAvatar className="bg-primary/10 text-primary size-8 self-start ring-1">
+      <MessageAvatar className="size-8 self-start bg-primary/10 text-primary ring-1">
         <Sparkles className="size-4" />
       </MessageAvatar>
       <MessageContent>
@@ -342,7 +342,7 @@ const MessageItem = memo(function MessageItem({
           />
         )}
         {message.pending ? (
-          <div className="text-muted-foreground flex items-center gap-2 py-1">
+          <div className="flex items-center gap-2 py-1 text-muted-foreground">
             <Spinner />
             <span className="text-sm">{t("thinking")}</span>
           </div>

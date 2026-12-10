@@ -571,9 +571,9 @@ export default function DevFlowWorkflowRunsPage() {
                 <CardTitle className="text-base">{t("claimsTitle")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <p className="text-muted-foreground text-sm">{displayGoal}</p>
+                <p className="text-sm text-muted-foreground">{displayGoal}</p>
                 {displaySpec.claims.length === 0 ? (
-                  <p className="text-muted-foreground text-xs italic">
+                  <p className="text-xs text-muted-foreground italic">
                     {t("noClaims")}
                   </p>
                 ) : (
@@ -581,7 +581,7 @@ export default function DevFlowWorkflowRunsPage() {
                     {displaySpec.claims.map((claim) => (
                       <div
                         key={claim.id}
-                        className="border-border bg-muted/30 rounded-lg border p-3"
+                        className="rounded-lg border border-border bg-muted/30 p-3"
                       >
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-mono text-xs font-medium">
@@ -597,7 +597,7 @@ export default function DevFlowWorkflowRunsPage() {
                             {t(`taskType.${TASK_TYPE_KEYS[claim.task_type]}`)}
                           </Badge>
                         </div>
-                        <ul className="text-muted-foreground mt-2 list-disc space-y-0.5 pl-5 text-xs">
+                        <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
                           {claim.acceptance_criteria.map((criterion) => (
                             <li key={criterion}>{criterion}</li>
                           ))}
@@ -661,7 +661,7 @@ export default function DevFlowWorkflowRunsPage() {
                             "-"
                           )}
                         </TableCell>
-                        <TableCell className="text-muted-foreground max-w-md text-xs">
+                        <TableCell className="max-w-md text-xs text-muted-foreground">
                           {row.state.error
                             ? row.state.error
                             : (row.state.summary ?? "-")}
@@ -693,18 +693,18 @@ export default function DevFlowWorkflowRunsPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                <p className="text-muted-foreground text-sm">
+                <p className="text-sm text-muted-foreground">
                   {liveObservation.summary}
                 </p>
                 {liveObservation.findings.length === 0 ? (
-                  <p className="text-muted-foreground text-xs italic">
+                  <p className="text-xs text-muted-foreground italic">
                     {t("noFindings")}
                   </p>
                 ) : (
                   liveObservation.findings.map((finding, index) => (
                     <div
                       key={`${finding.finding_type}-${index}`}
-                      className="border-border rounded-lg border p-3"
+                      className="rounded-lg border border-border p-3"
                     >
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge className={SEVERITY_STYLE[finding.severity]}>
@@ -716,7 +716,7 @@ export default function DevFlowWorkflowRunsPage() {
                         {finding.claim_ids.map((claimId) => (
                           <span
                             key={claimId}
-                            className="text-muted-foreground font-mono text-[10px]"
+                            className="font-mono text-[10px] text-muted-foreground"
                           >
                             {claimId}
                           </span>
@@ -724,7 +724,7 @@ export default function DevFlowWorkflowRunsPage() {
                       </div>
                       <p className="mt-1.5 text-sm">{finding.message}</p>
                       {finding.recommendation ? (
-                        <p className="text-muted-foreground mt-1 text-xs">
+                        <p className="mt-1 text-xs text-muted-foreground">
                           {t("recommendation")} {finding.recommendation}
                         </p>
                       ) : null}
@@ -759,7 +759,7 @@ export default function DevFlowWorkflowRunsPage() {
               <Spinner className="size-4" />
             </div>
           ) : runs.length === 0 ? (
-            <p className="text-muted-foreground text-xs italic">
+            <p className="text-xs text-muted-foreground italic">
               {t("emptyRuns")}
             </p>
           ) : (
@@ -769,7 +769,7 @@ export default function DevFlowWorkflowRunsPage() {
                   key={run.id}
                   onClick={() => void openRun(run.id)}
                   className={cn(
-                    "border-border bg-card hover:bg-accent/50 w-full rounded-lg border p-3 text-left transition-colors",
+                    "w-full rounded-lg border border-border bg-card p-3 text-left transition-colors hover:bg-accent/50",
                     detail?.id === run.id && "bg-accent",
                   )}
                 >
@@ -779,7 +779,7 @@ export default function DevFlowWorkflowRunsPage() {
                       {t(`runStatus.${RUN_STATUS_KEYS[run.status]}`)}
                     </Badge>
                   </div>
-                  <div className="text-muted-foreground mt-1 text-[11px]">
+                  <div className="mt-1 text-[11px] text-muted-foreground">
                     {formatTime(run.createdAt)} ·{" "}
                     {t("historyTasks", {
                       count: run.taskCount,

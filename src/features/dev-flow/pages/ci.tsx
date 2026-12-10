@@ -178,7 +178,7 @@ export default function DevFlowCiPage() {
                   <Skeleton key={i} className="h-14 rounded-lg" />
                 ))
               ) : runs.length === 0 ? (
-                <div className="text-muted-foreground flex flex-col items-center gap-2 py-10 text-center text-sm">
+                <div className="flex flex-col items-center gap-2 py-10 text-center text-sm text-muted-foreground">
                   <Inbox className="size-6" />
                   {t("empty")}
                 </div>
@@ -192,11 +192,11 @@ export default function DevFlowCiPage() {
                     className={`w-full rounded-lg border px-3 py-2 text-left transition-colors ${
                       selected?.id === run.id
                         ? "border-primary/50 bg-primary/5"
-                        : "hover:bg-accent/50 border-transparent"
+                        : "border-transparent hover:bg-accent/50"
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span className="text-foreground truncate text-sm font-medium">
+                      <span className="truncate text-sm font-medium text-foreground">
                         {run.name}
                       </span>
                       <CiConclusionBadge
@@ -204,10 +204,10 @@ export default function DevFlowCiPage() {
                         conclusion={run.conclusion}
                       />
                       {run.latestAnalysis ? (
-                        <Sparkles className="text-primary ml-auto size-3.5 shrink-0" />
+                        <Sparkles className="ml-auto size-3.5 shrink-0 text-primary" />
                       ) : null}
                     </div>
-                    <div className="text-muted-foreground mt-1 flex items-center gap-2 text-xs">
+                    <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
                       {run.headBranch ? (
                         <span className="font-mono">{run.headBranch}</span>
                       ) : null}
@@ -240,8 +240,8 @@ export default function DevFlowCiPage() {
           {!selected ? (
             <Card className="border-dashed">
               <CardContent className="flex flex-col items-center gap-2 py-16 text-center">
-                <Activity className="text-muted-foreground size-8" />
-                <p className="text-muted-foreground text-sm">
+                <Activity className="size-8 text-muted-foreground" />
+                <p className="text-sm text-muted-foreground">
                   {t("selectPrompt")}
                 </p>
               </CardContent>
@@ -252,10 +252,10 @@ export default function DevFlowCiPage() {
                 <CardContent className="space-y-3 pt-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h2 className="text-foreground text-lg font-semibold">
+                      <h2 className="text-lg font-semibold text-foreground">
                         {selected.name}
                       </h2>
-                      <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-xs">
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                         <CiConclusionBadge
                           status={selected.status}
                           conclusion={selected.conclusion}
@@ -278,7 +278,7 @@ export default function DevFlowCiPage() {
                             href={selected.htmlUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-primary inline-flex items-center gap-1 hover:underline"
+                            className="inline-flex items-center gap-1 text-primary hover:underline"
                           >
                             {t("viewOnGithub")}
                             <ExternalLink className="size-3" />
@@ -313,9 +313,9 @@ export default function DevFlowCiPage() {
                       <div className="space-y-1.5">
                         {selected.jobs.map((job, i) => (
                           <Collapsible key={job.id ?? i}>
-                            <CollapsibleTrigger className="hover:bg-accent/50 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left">
-                              <ChevronRight className="text-muted-foreground size-4 transition-transform in-data-[state=open]:rotate-90" />
-                              <span className="text-foreground text-sm">
+                            <CollapsibleTrigger className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left hover:bg-accent/50">
+                              <ChevronRight className="size-4 text-muted-foreground transition-transform in-data-[state=open]:rotate-90" />
+                              <span className="text-sm text-foreground">
                                 {job.name ?? t("jobFallback", { index: i + 1 })}
                               </span>
                               <CiConclusionBadge
@@ -357,7 +357,7 @@ export default function DevFlowCiPage() {
                                   </div>
                                 ))}
                                 {(job.steps ?? []).length === 0 ? (
-                                  <p className="text-muted-foreground py-1 text-xs italic">
+                                  <p className="py-1 text-xs text-muted-foreground italic">
                                     {t("noSteps")}
                                   </p>
                                 ) : null}

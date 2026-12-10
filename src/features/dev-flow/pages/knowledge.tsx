@@ -537,8 +537,8 @@ export default function DevFlowKnowledgePage() {
       {!repoId ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center gap-2 py-16 text-center">
-            <BookOpen className="text-muted-foreground size-8" />
-            <p className="text-muted-foreground text-sm">{t("connectFirst")}</p>
+            <BookOpen className="size-8 text-muted-foreground" />
+            <p className="text-sm text-muted-foreground">{t("connectFirst")}</p>
           </CardContent>
         </Card>
       ) : (
@@ -574,14 +574,14 @@ export default function DevFlowKnowledgePage() {
               }}
             >
               <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
-                <div className="bg-primary/10 text-primary flex size-12 items-center justify-center rounded-xl">
+                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <FileUp className="size-6" />
                 </div>
                 <div>
-                  <p className="text-foreground text-sm font-medium">
+                  <p className="text-sm font-medium text-foreground">
                     {t("dropTitle")}
                   </p>
-                  <p className="text-muted-foreground mt-1 text-xs">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     {t("dropHint")}
                   </p>
                 </div>
@@ -637,14 +637,14 @@ export default function DevFlowKnowledgePage() {
                       {docs.map((doc) => (
                         <div
                           key={doc.id}
-                          className="hover:bg-accent/40 flex items-center gap-3 rounded-lg px-3 py-2"
+                          className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-accent/40"
                         >
-                          <BookOpen className="text-muted-foreground size-4 shrink-0" />
+                          <BookOpen className="size-4 shrink-0 text-muted-foreground" />
                           <div className="min-w-0 flex-1">
-                            <p className="text-foreground truncate text-sm font-medium">
+                            <p className="truncate text-sm font-medium text-foreground">
                               {doc.name}
                             </p>
-                            <p className="text-muted-foreground text-xs">
+                            <p className="text-xs text-muted-foreground">
                               {t("docMeta", {
                                 source: isSourceTypeKey(doc.sourceType)
                                   ? tb(
@@ -660,7 +660,7 @@ export default function DevFlowKnowledgePage() {
                               })}
                             </p>
                             {doc.errorMessage ? (
-                              <p className="text-destructive mt-0.5 truncate text-xs">
+                              <p className="mt-0.5 truncate text-xs text-destructive">
                                 {doc.errorMessage}
                               </p>
                             ) : null}
@@ -669,7 +669,7 @@ export default function DevFlowKnowledgePage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="text-muted-foreground shrink-0"
+                            className="shrink-0 text-muted-foreground"
                             title={t("previewChunks")}
                             onClick={() => void openChunkPreview(doc)}
                           >
@@ -679,7 +679,7 @@ export default function DevFlowKnowledgePage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="text-muted-foreground shrink-0"
+                              className="shrink-0 text-muted-foreground"
                               title={t("retry")}
                               disabled={retryingId === doc.id}
                               onClick={() => void retryDoc(doc)}
@@ -696,7 +696,7 @@ export default function DevFlowKnowledgePage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="text-muted-foreground hover:text-destructive shrink-0"
+                            className="shrink-0 text-muted-foreground hover:text-destructive"
                             onClick={() => {
                               setDeleteTarget(doc);
                             }}
@@ -751,7 +751,7 @@ export default function DevFlowKnowledgePage() {
                   </Button>
                 </div>
                 {testDuration !== null && testResults ? (
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-xs text-muted-foreground">
                     {t("hitsSummary", {
                       count: testResults.length,
                       ms: testDuration,
@@ -764,7 +764,7 @@ export default function DevFlowKnowledgePage() {
             {testResults ? (
               testResults.length === 0 ? (
                 <Card className="border-dashed">
-                  <CardContent className="text-muted-foreground py-10 text-center text-sm">
+                  <CardContent className="py-10 text-center text-sm text-muted-foreground">
                     {t("noHits")}
                   </CardContent>
                 </Card>
@@ -786,11 +786,11 @@ export default function DevFlowKnowledgePage() {
                         {testResults.map((hit, i) => (
                           <TableRow key={`${hit.docId}-${hit.chunkIndex}-${i}`}>
                             <TableCell className="max-w-44">
-                              <span className="text-foreground block truncate text-sm font-medium">
+                              <span className="block truncate text-sm font-medium text-foreground">
                                 {hit.docName}
                               </span>
                             </TableCell>
-                            <TableCell className="text-muted-foreground max-w-40">
+                            <TableCell className="max-w-40 text-muted-foreground">
                               <span className="block truncate text-xs">
                                 {hit.sectionTitle ??
                                   t("chunk", { index: hit.chunkIndex })}
@@ -799,7 +799,7 @@ export default function DevFlowKnowledgePage() {
                             <TableCell className="text-right font-mono text-xs">
                               {hit.score.toFixed(4)}
                             </TableCell>
-                            <TableCell className="text-muted-foreground max-w-96">
+                            <TableCell className="max-w-96 text-muted-foreground">
                               <p className="line-clamp-2 text-xs whitespace-pre-wrap">
                                 {hit.excerpt}
                               </p>
@@ -816,13 +816,13 @@ export default function DevFlowKnowledgePage() {
             <Card>
               <CardHeader className="py-3">
                 <CardTitle className="flex items-center gap-1.5 text-sm">
-                  <History className="text-muted-foreground size-4" />
+                  <History className="size-4 text-muted-foreground" />
                   {t("test.history")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 {testHistory.length === 0 ? (
-                  <p className="text-muted-foreground py-4 text-center text-sm italic">
+                  <p className="py-4 text-center text-sm text-muted-foreground italic">
                     {t("test.historyEmpty")}
                   </p>
                 ) : (
@@ -835,18 +835,18 @@ export default function DevFlowKnowledgePage() {
                         onClick={() => {
                           setTestQuery(run.query);
                         }}
-                        className="hover:bg-accent/40 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left"
+                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-accent/40"
                       >
-                        <span className="text-foreground min-w-0 flex-1 truncate text-sm">
+                        <span className="min-w-0 flex-1 truncate text-sm text-foreground">
                           {run.query}
                         </span>
-                        <span className="text-muted-foreground shrink-0 text-xs">
+                        <span className="shrink-0 text-xs text-muted-foreground">
                           {t("test.runMeta", {
                             count: run.resultCount,
                             ms: run.durationMs,
                           })}
                         </span>
-                        <span className="text-muted-foreground shrink-0 text-xs">
+                        <span className="shrink-0 text-xs text-muted-foreground">
                           {format.dateTime(new Date(run.createdAt), "short")}
                         </span>
                       </button>
@@ -892,26 +892,26 @@ export default function DevFlowKnowledgePage() {
                   <Markdown content={answer} />
                   {citations.length > 0 ? (
                     <div className="space-y-2">
-                      <p className="text-muted-foreground text-xs font-medium">
+                      <p className="text-xs font-medium text-muted-foreground">
                         {t("sources")}
                       </p>
                       {citations.map((citation) => (
                         <div
                           key={citation.index}
-                          className="border-border rounded-md border px-3 py-2"
+                          className="rounded-md border border-border px-3 py-2"
                         >
                           <div className="flex items-center gap-2 text-xs">
                             <Badge variant="secondary">
                               [{citation.index}]
                             </Badge>
-                            <span className="text-foreground font-medium">
+                            <span className="font-medium text-foreground">
                               {citation.docName}
                             </span>
-                            <span className="text-muted-foreground ml-auto font-mono">
+                            <span className="ml-auto font-mono text-muted-foreground">
                               {citation.score.toFixed(4)}
                             </span>
                           </div>
-                          <p className="text-muted-foreground mt-1 line-clamp-2 text-xs">
+                          <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                             {citation.snippet}
                           </p>
                         </div>
@@ -927,7 +927,7 @@ export default function DevFlowKnowledgePage() {
             <Card>
               <CardHeader className="py-3">
                 <CardTitle className="flex items-center gap-1.5 text-sm">
-                  <SlidersHorizontal className="text-muted-foreground size-4" />
+                  <SlidersHorizontal className="size-4 text-muted-foreground" />
                   {t("config.title")}
                 </CardTitle>
               </CardHeader>
@@ -1024,9 +1024,9 @@ export default function DevFlowKnowledgePage() {
                         />
                       </div>
                     </div>
-                    <div className="border-border flex items-center justify-between gap-4 rounded-lg border p-3">
+                    <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
                       <div>
-                        <p className="text-foreground text-sm font-medium">
+                        <p className="text-sm font-medium text-foreground">
                           {t("config.rerank")}
                         </p>
                       </div>
@@ -1038,9 +1038,9 @@ export default function DevFlowKnowledgePage() {
                         }}
                       />
                     </div>
-                    <div className="border-border flex items-center justify-between gap-4 rounded-lg border p-3">
+                    <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
                       <div className="min-w-0">
-                        <p className="text-foreground text-sm font-medium">
+                        <p className="text-sm font-medium text-foreground">
                           {t("config.scoreThreshold")}
                         </p>
                       </div>
@@ -1077,7 +1077,7 @@ export default function DevFlowKnowledgePage() {
                       </div>
                     </div>
                     {overlapInvalid ? (
-                      <p className="text-destructive text-xs">
+                      <p className="text-xs text-destructive">
                         {t("config.overlapInvalid")}
                       </p>
                     ) : null}
@@ -1100,13 +1100,13 @@ export default function DevFlowKnowledgePage() {
             <Card>
               <CardHeader className="py-3">
                 <CardTitle className="flex items-center gap-1.5 text-sm">
-                  <Database className="text-muted-foreground size-4" />
+                  <Database className="size-4 text-muted-foreground" />
                   {t("contentIndex.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 {indexError ? (
-                  <p className="text-destructive text-xs">{indexError}</p>
+                  <p className="text-xs text-destructive">{indexError}</p>
                 ) : indexCounts ? (
                   <div className="flex flex-wrap gap-2">
                     {CONTENT_TYPE_ORDER.map((type) => (
@@ -1126,12 +1126,12 @@ export default function DevFlowKnowledgePage() {
                 {indexCounts &&
                 CONTENT_TYPE_ORDER.every((type) => indexCounts[type] === 0) &&
                 !indexError ? (
-                  <p className="text-muted-foreground text-xs italic">
+                  <p className="text-xs text-muted-foreground italic">
                     {t("contentIndex.empty")}
                   </p>
                 ) : null}
                 {indexResult ? (
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-xs text-muted-foreground">
                     {t("contentIndex.result", {
                       items: indexResult.itemCount,
                       chunks: indexResult.chunkCount,
@@ -1206,7 +1206,7 @@ export default function DevFlowKnowledgePage() {
               ))}
             </div>
           ) : previewChunks.length === 0 ? (
-            <p className="text-muted-foreground py-6 text-center text-sm italic">
+            <p className="py-6 text-center text-sm text-muted-foreground italic">
               {t("noChunks")}
             </p>
           ) : (
@@ -1214,18 +1214,18 @@ export default function DevFlowKnowledgePage() {
               {previewChunks.map((chunk) => (
                 <div
                   key={chunk.id}
-                  className="border-border rounded-md border px-3 py-2"
+                  className="rounded-md border border-border px-3 py-2"
                 >
                   <div className="mb-1 flex items-center gap-2 text-xs">
                     <Badge variant="secondary">#{chunk.position}</Badge>
-                    <span className="text-foreground truncate font-medium">
+                    <span className="truncate font-medium text-foreground">
                       {chunk.title}
                     </span>
-                    <span className="text-muted-foreground ml-auto shrink-0 font-mono">
+                    <span className="ml-auto shrink-0 font-mono text-muted-foreground">
                       {t("chunkChars", { chars: chunk.characterCount })}
                     </span>
                   </div>
-                  <pre className="text-muted-foreground max-h-40 overflow-y-auto text-xs whitespace-pre-wrap">
+                  <pre className="max-h-40 overflow-y-auto text-xs whitespace-pre-wrap text-muted-foreground">
                     {chunk.content}
                   </pre>
                 </div>

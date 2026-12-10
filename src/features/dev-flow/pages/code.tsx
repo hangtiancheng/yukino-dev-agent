@@ -296,7 +296,7 @@ export default function DevFlowCodePage() {
             </CardHeader>
             <CardContent className="space-y-3">
               {cloned ? (
-                <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <Badge variant="secondary" className="gap-1">
                     <GitBranch className="size-3" />
                     {workspace?.branch ?? "—"}
@@ -309,7 +309,7 @@ export default function DevFlowCodePage() {
                   </span>
                 </div>
               ) : (
-                <p className="text-muted-foreground text-xs">
+                <p className="text-xs text-muted-foreground">
                   {t("notCloned")}
                 </p>
               )}
@@ -337,7 +337,7 @@ export default function DevFlowCodePage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 <Badge
                   variant={
                     indexState?.status === "ready"
@@ -395,7 +395,7 @@ export default function DevFlowCodePage() {
                 </div>
               ) : null}
               {indexState?.status === "failed" && indexState.errorMessage ? (
-                <p className="text-destructive text-xs wrap-break-word">
+                <p className="text-xs wrap-break-word text-destructive">
                   {indexState.errorMessage.slice(0, 160)}
                 </p>
               ) : null}
@@ -461,7 +461,7 @@ export default function DevFlowCodePage() {
               </div>
 
               {searchError ? (
-                <p className="text-destructive text-sm">{searchError}</p>
+                <p className="text-sm text-destructive">{searchError}</p>
               ) : null}
 
               {searching ? (
@@ -474,7 +474,7 @@ export default function DevFlowCodePage() {
                     <button
                       key={`${hit.path}:${hit.line}:${i}`}
                       onClick={() => void openFile(hit.path, hit.line)}
-                      className="border-border bg-card hover:bg-accent/50 block w-full rounded-lg border p-3 text-left transition-colors"
+                      className="block w-full rounded-lg border border-border bg-card p-3 text-left transition-colors hover:bg-accent/50"
                     >
                       <div className="flex items-center gap-2">
                         <Badge
@@ -483,25 +483,25 @@ export default function DevFlowCodePage() {
                         >
                           {hit.path}:{hit.line}
                         </Badge>
-                        <span className="text-muted-foreground text-[10px] tabular-nums">
+                        <span className="text-[10px] text-muted-foreground tabular-nums">
                           {t("score", { score: hit.score.toFixed(2) })}
                         </span>
                       </div>
-                      <pre className="text-foreground mt-2 overflow-x-auto font-mono text-xs whitespace-pre">
+                      <pre className="mt-2 overflow-x-auto font-mono text-xs whitespace-pre text-foreground">
                         {hit.snippet}
                       </pre>
                     </button>
                   ))}
                 </div>
               ) : searchQuery && !searching ? (
-                <p className="text-muted-foreground py-6 text-center text-sm">
+                <p className="py-6 text-center text-sm text-muted-foreground">
                   {t("noMatches")}
                 </p>
               ) : null}
             </TabsContent>
 
             <TabsContent value="browse" className="space-y-3">
-              <div className="text-muted-foreground flex items-center gap-1 font-mono text-xs">
+              <div className="flex items-center gap-1 font-mono text-xs text-muted-foreground">
                 <button
                   onClick={() => {
                     setBrowsePath(".");
@@ -513,7 +513,7 @@ export default function DevFlowCodePage() {
                 {browsePath !== "." ? (
                   <>
                     <ChevronRight className="size-3" />
-                    <span className="text-foreground break-all">
+                    <span className="break-all text-foreground">
                       {browsePath}
                     </span>
                   </>
@@ -537,9 +537,9 @@ export default function DevFlowCodePage() {
                   <Spinner className="size-5" />
                 </div>
               ) : (
-                <div className="border-border bg-card divide-border divide-y overflow-hidden rounded-lg border">
+                <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
                   {entries.length === 0 ? (
-                    <p className="text-muted-foreground px-3 py-6 text-center text-sm">
+                    <p className="px-3 py-6 text-center text-sm text-muted-foreground">
                       {t("emptyDirectory")}
                     </p>
                   ) : (
@@ -553,18 +553,18 @@ export default function DevFlowCodePage() {
                             void openFile(entry.path);
                           }
                         }}
-                        className="hover:bg-accent/50 flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm transition-colors"
+                        className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm transition-colors hover:bg-accent/50"
                       >
                         {entry.type === "dir" ? (
-                          <Folder className="text-primary/70 size-4 shrink-0" />
+                          <Folder className="size-4 shrink-0 text-primary/70" />
                         ) : (
-                          <FileCode2 className="text-muted-foreground size-4 shrink-0" />
+                          <FileCode2 className="size-4 shrink-0 text-muted-foreground" />
                         )}
                         <span className="min-w-0 flex-1 truncate">
                           {entry.path.split("/").pop()}
                         </span>
                         {entry.type === "file" && entry.size !== null ? (
-                          <span className="text-muted-foreground shrink-0 text-[10px] tabular-nums">
+                          <span className="shrink-0 text-[10px] text-muted-foreground tabular-nums">
                             {entry.size > 1024
                               ? `${(entry.size / 1024).toFixed(1)} KB`
                               : `${entry.size} B`}
@@ -583,12 +583,12 @@ export default function DevFlowCodePage() {
               <CardHeader className="py-3">
                 <CardTitle className="flex items-center justify-between gap-2 text-sm">
                   <span className="flex min-w-0 items-center gap-2">
-                    <FileCode2 className="text-muted-foreground size-4 shrink-0" />
+                    <FileCode2 className="size-4 shrink-0 text-muted-foreground" />
                     <span className="truncate font-mono">
                       {file?.path ?? "…"}
                     </span>
                     {file ? (
-                      <span className="text-muted-foreground shrink-0 text-xs font-normal">
+                      <span className="shrink-0 text-xs font-normal text-muted-foreground">
                         {t("linesRange", {
                           start: file.startLine,
                           end: file.endLine,
@@ -614,7 +614,7 @@ export default function DevFlowCodePage() {
                     <Spinner className="size-5" />
                   </div>
                 ) : file ? (
-                  <pre className="bg-muted/40 max-h-[60vh] overflow-auto rounded-lg p-3 font-mono text-xs leading-relaxed whitespace-pre">
+                  <pre className="max-h-[60vh] overflow-auto rounded-lg bg-muted/40 p-3 font-mono text-xs leading-relaxed whitespace-pre">
                     {file.content}
                   </pre>
                 ) : null}

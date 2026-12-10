@@ -359,7 +359,7 @@ export default function DevFlowGraphPage() {
 
       {!repoId ? (
         <Card>
-          <CardContent className="text-muted-foreground pt-6 text-sm">
+          <CardContent className="pt-6 text-sm text-muted-foreground">
             {t("noRepo")}
           </CardContent>
         </Card>
@@ -369,7 +369,7 @@ export default function DevFlowGraphPage() {
 
       {repoId && summary?.edgeCount === 0 ? (
         <Card>
-          <CardContent className="text-muted-foreground pt-6 text-sm">
+          <CardContent className="pt-6 text-sm text-muted-foreground">
             {t("emptyGraph")}
           </CardContent>
         </Card>
@@ -380,23 +380,23 @@ export default function DevFlowGraphPage() {
           <Card>
             <CardContent className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-6">
               <div>
-                <div className="text-muted-foreground text-xs">
+                <div className="text-xs text-muted-foreground">
                   {t("statsNodes")}
                 </div>
-                <div className="text-foreground mt-0.5 text-xl font-semibold">
+                <div className="mt-0.5 text-xl font-semibold text-foreground">
                   {summary.nodeCount}
                 </div>
               </div>
               <div>
-                <div className="text-muted-foreground text-xs">
+                <div className="text-xs text-muted-foreground">
                   {t("statsEdges")}
                 </div>
-                <div className="text-foreground mt-0.5 text-xl font-semibold">
+                <div className="mt-0.5 text-xl font-semibold text-foreground">
                   {summary.edgeCount}
                 </div>
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-muted-foreground mb-1.5 text-xs">
+                <div className="mb-1.5 text-xs text-muted-foreground">
                   {t("relationDistribution")}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -404,7 +404,7 @@ export default function DevFlowGraphPage() {
                     ([relation, count]) => (
                       <span
                         key={relation}
-                        className="border-input bg-background inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-2 py-1 text-xs"
                       >
                         <span
                           className="h-2 w-2 shrink-0 rounded-full"
@@ -450,7 +450,7 @@ export default function DevFlowGraphPage() {
                         onClick={() => {
                           setSelected({ type: node.type, id: node.id });
                         }}
-                        className={`hover:bg-muted/60 flex w-full items-center gap-2 rounded-md border px-2 py-1.5 text-left text-xs transition ${
+                        className={`flex w-full items-center gap-2 rounded-md border px-2 py-1.5 text-left text-xs transition hover:bg-muted/60 ${
                           active
                             ? "border-foreground/30 bg-muted font-medium"
                             : "border-transparent"
@@ -460,17 +460,17 @@ export default function DevFlowGraphPage() {
                           className="h-2.5 w-2.5 shrink-0 rounded-full"
                           style={{ backgroundColor: style.stroke }}
                         />
-                        <span className="text-foreground min-w-0 flex-1 truncate">
+                        <span className="min-w-0 flex-1 truncate text-foreground">
                           {node.label}
                         </span>
-                        <span className="text-muted-foreground shrink-0">
+                        <span className="shrink-0 text-muted-foreground">
                           {nodeTypeLabel(node.type)}
                         </span>
                       </button>
                     );
                   })}
                   {filteredNodes.length === 0 ? (
-                    <p className="text-muted-foreground py-6 text-center text-xs">
+                    <p className="py-6 text-center text-xs text-muted-foreground">
                       {t("noNodes")}
                     </p>
                   ) : null}
@@ -486,7 +486,7 @@ export default function DevFlowGraphPage() {
                     : t("selectNodeHint")}
                 </CardTitle>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-muted-foreground text-xs">
+                  <span className="text-xs text-muted-foreground">
                     {t("depth")}
                   </span>
                   {DEPTHS.map((d) => (
@@ -510,7 +510,7 @@ export default function DevFlowGraphPage() {
                 ) : null}
                 {subgraph && selected ? (
                   <>
-                    <div className="bg-muted/40 overflow-x-auto rounded-md">
+                    <div className="overflow-x-auto rounded-md bg-muted/40">
                       <svg
                         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
                         className="h-105 w-full min-w-160"
@@ -623,7 +623,7 @@ export default function DevFlowGraphPage() {
                       {legendRelations.map((relation) => (
                         <span
                           key={relation}
-                          className="text-muted-foreground inline-flex items-center gap-1.5 text-xs"
+                          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
                         >
                           <span
                             className="h-0.5 w-5 rounded-full"
@@ -637,18 +637,18 @@ export default function DevFlowGraphPage() {
                         </span>
                       ))}
                       {subgraph.truncated ? (
-                        <span className="text-muted-foreground text-xs">
+                        <span className="text-xs text-muted-foreground">
                           {t("truncatedNotice")}
                         </span>
                       ) : null}
                     </div>
 
                     <div className="space-y-1.5">
-                      <h4 className="text-foreground text-xs font-medium">
+                      <h4 className="text-xs font-medium text-foreground">
                         {t("adjacency")}
                       </h4>
                       {adjacencyRows.length === 0 ? (
-                        <p className="text-muted-foreground text-xs">
+                        <p className="text-xs text-muted-foreground">
                           {t("noAdjacency")}
                         </p>
                       ) : null}
@@ -663,15 +663,15 @@ export default function DevFlowGraphPage() {
                           return (
                             <div
                               key={edge.id}
-                              className="bg-muted/50 flex items-center gap-2 rounded-md px-2 py-1 text-xs"
+                              className="flex items-center gap-2 rounded-md bg-muted/50 px-2 py-1 text-xs"
                             >
-                              <span className="text-foreground shrink-0 font-medium">
+                              <span className="shrink-0 font-medium text-foreground">
                                 {outgoing ? "→" : "←"}{" "}
                                 {relationLabel(edge.relation)}
                               </span>
                               <button
                                 type="button"
-                                className="text-foreground/80 hover:text-foreground min-w-0 flex-1 truncate text-left hover:underline"
+                                className="min-w-0 flex-1 truncate text-left text-foreground/80 hover:text-foreground hover:underline"
                                 onClick={() => {
                                   setSelected({
                                     type: otherType,
@@ -682,7 +682,7 @@ export default function DevFlowGraphPage() {
                                 {labelByKey.get(keyOf(otherType, otherId)) ??
                                   otherId}
                               </button>
-                              <span className="text-muted-foreground shrink-0">
+                              <span className="shrink-0 text-muted-foreground">
                                 {edge.confidence.toFixed(2)}
                               </span>
                             </div>
@@ -702,16 +702,16 @@ export default function DevFlowGraphPage() {
             </CardHeader>
             <CardContent className="space-y-1">
               {summary.recentEdges.length === 0 ? (
-                <p className="text-muted-foreground text-xs">
+                <p className="text-xs text-muted-foreground">
                   {t("noRecentEdges")}
                 </p>
               ) : null}
               {summary.recentEdges.map((edge) => (
                 <div
                   key={edge.id}
-                  className="border-input flex flex-wrap items-center gap-x-2 gap-y-0.5 border-b py-1.5 text-xs last:border-b-0"
+                  className="flex flex-wrap items-center gap-x-2 gap-y-0.5 border-b border-input py-1.5 text-xs last:border-b-0"
                 >
-                  <span className="text-foreground max-w-55 truncate font-medium">
+                  <span className="max-w-55 truncate font-medium text-foreground">
                     {labelByKey.get(keyOf(edge.fromType, edge.fromId)) ??
                       edge.fromId}
                   </span>
@@ -725,10 +725,10 @@ export default function DevFlowGraphPage() {
                   >
                     —{relationLabel(edge.relation)}→
                   </span>
-                  <span className="text-foreground max-w-55 truncate">
+                  <span className="max-w-55 truncate text-foreground">
                     {labelByKey.get(keyOf(edge.toType, edge.toId)) ?? edge.toId}
                   </span>
-                  <span className="text-muted-foreground ml-auto shrink-0">
+                  <span className="ml-auto shrink-0 text-muted-foreground">
                     {edge.confidence.toFixed(2)} ·{" "}
                     {format.dateTime(new Date(edge.createdAt), "short")}
                   </span>

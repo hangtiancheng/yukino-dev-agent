@@ -403,8 +403,8 @@ export default function DevFlowReposPage() {
       ) : repos.length === 0 ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center gap-3 py-14 text-center">
-            <FolderGit2 className="text-muted-foreground size-8" />
-            <p className="text-foreground font-medium">{t("noRepos")}</p>
+            <FolderGit2 className="size-8 text-muted-foreground" />
+            <p className="font-medium text-foreground">{t("noRepos")}</p>
             <Button
               onClick={() => {
                 setConnectOpen(true);
@@ -424,7 +424,7 @@ export default function DevFlowReposPage() {
                 key={repo.id}
                 className={
                   repo.id === repoId
-                    ? "border-primary/50 ring-primary/20 ring-1"
+                    ? "border-primary/50 ring-1 ring-primary/20"
                     : ""
                 }
               >
@@ -435,7 +435,7 @@ export default function DevFlowReposPage() {
                         {repo.fullName}
                       </CardTitle>
                       {repo.description ? (
-                        <p className="text-muted-foreground mt-1 line-clamp-2 text-xs">
+                        <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                           {repo.description}
                         </p>
                       ) : null}
@@ -473,12 +473,12 @@ export default function DevFlowReposPage() {
                       })}
                     </Badge>
                   </div>
-                  <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
+                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                     <CalendarClock className="size-3.5" />
                     {t("lastSync", { time: timeAgo(t, repo.lastSyncAt) })}
                     {repo.lastSyncError ? (
                       <span
-                        className="text-destructive ml-1 max-w-48 truncate"
+                        className="ml-1 max-w-48 truncate text-destructive"
                         title={repo.lastSyncError}
                       >
                         · {repo.lastSyncError}
@@ -510,7 +510,7 @@ export default function DevFlowReposPage() {
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="text-destructive hover:text-destructive ml-auto"
+                      className="ml-auto text-destructive hover:text-destructive"
                       onClick={() => {
                         setDeleteTarget(repo);
                       }}

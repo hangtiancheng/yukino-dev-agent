@@ -261,8 +261,8 @@ export default function DevFlowDraftsPage() {
           ) : drafts.length === 0 ? (
             <Card className="border-dashed">
               <CardContent className="flex flex-col items-center gap-2 py-12 text-center">
-                <Inbox className="text-muted-foreground size-7" />
-                <p className="text-muted-foreground text-sm">{t("empty")}</p>
+                <Inbox className="size-7 text-muted-foreground" />
+                <p className="text-sm text-muted-foreground">{t("empty")}</p>
               </CardContent>
             </Card>
           ) : (
@@ -283,18 +283,18 @@ export default function DevFlowDraftsPage() {
                     {draftTypeLabel(draft.draftType)}
                   </Badge>
                   {draft.targetNumber ? (
-                    <span className="text-muted-foreground font-mono text-xs">
+                    <span className="font-mono text-xs text-muted-foreground">
                       #{draft.targetNumber}
                     </span>
                   ) : null}
                   <DraftStatusBadge status={draft.status} />
                 </div>
-                <p className="text-foreground mt-1.5 line-clamp-1 text-sm font-medium">
+                <p className="mt-1.5 line-clamp-1 text-sm font-medium text-foreground">
                   {draft.title ||
                     draft.content?.slice(0, 80) ||
                     t("emptyDraft")}
                 </p>
-                <p className="text-muted-foreground mt-0.5 text-xs">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   {draft.repoFullName} ·{" "}
                   {format.dateTime(new Date(draft.createdAt), "medium")}
                 </p>
@@ -307,8 +307,8 @@ export default function DevFlowDraftsPage() {
           {!selected ? (
             <Card className="border-dashed">
               <CardContent className="flex flex-col items-center gap-2 py-16 text-center">
-                <ClipboardCheck className="text-muted-foreground size-8" />
-                <p className="text-muted-foreground text-sm">
+                <ClipboardCheck className="size-8 text-muted-foreground" />
+                <p className="text-sm text-muted-foreground">
                   {t("selectPrompt")}
                 </p>
               </CardContent>
@@ -338,7 +338,7 @@ export default function DevFlowDraftsPage() {
                 </div>
 
                 {selected.title ? (
-                  <h2 className="text-foreground text-lg font-semibold">
+                  <h2 className="text-lg font-semibold text-foreground">
                     {selected.title}
                   </h2>
                 ) : null}
@@ -350,12 +350,12 @@ export default function DevFlowDraftsPage() {
                 ) : null}
 
                 {selected.errorMessage ? (
-                  <p className="text-destructive bg-destructive/5 rounded-md px-3 py-2 text-sm">
+                  <p className="rounded-md bg-destructive/5 px-3 py-2 text-sm text-destructive">
                     {selected.errorMessage}
                   </p>
                 ) : null}
                 {selected.executionResult ? (
-                  <pre className="bg-muted/50 text-foreground overflow-x-auto rounded-md p-3 text-xs">
+                  <pre className="overflow-x-auto rounded-md bg-muted/50 p-3 text-xs text-foreground">
                     {JSON.stringify(selected.executionResult, null, 2)}
                   </pre>
                 ) : null}
@@ -381,7 +381,7 @@ export default function DevFlowDraftsPage() {
                     </Button>
                     <Button
                       variant="ghost"
-                      className="text-muted-foreground hover:text-destructive ml-auto"
+                      className="ml-auto text-muted-foreground hover:text-destructive"
                       onClick={() => void remove(selected)}
                     >
                       <Trash2 />
@@ -391,7 +391,7 @@ export default function DevFlowDraftsPage() {
                 ) : selected.status !== "executing" ? (
                   <div className="flex items-center gap-2 pt-2">
                     {selected.status === "executed" ? (
-                      <span className="text-muted-foreground inline-flex items-center gap-1.5 text-sm">
+                      <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
                         <CheckCircle2 className="size-4 text-emerald-500" />
                         {t("executedAt", {
                           date: format.dateTime(
@@ -403,7 +403,7 @@ export default function DevFlowDraftsPage() {
                     ) : null}
                     <Button
                       variant="ghost"
-                      className="text-muted-foreground hover:text-destructive ml-auto"
+                      className="ml-auto text-muted-foreground hover:text-destructive"
                       onClick={() => void remove(selected)}
                     >
                       <Trash2 />
@@ -423,18 +423,18 @@ export default function DevFlowDraftsPage() {
             onClick={() => {
               setAuditOpen((open) => !open);
             }}
-            className="hover:bg-accent/50 flex w-full items-center gap-2 rounded-md text-left"
+            className="flex w-full items-center gap-2 rounded-md text-left hover:bg-accent/50"
           >
             {auditOpen ? (
-              <ChevronDown className="text-muted-foreground size-4" />
+              <ChevronDown className="size-4 text-muted-foreground" />
             ) : (
-              <ChevronRight className="text-muted-foreground size-4" />
+              <ChevronRight className="size-4 text-muted-foreground" />
             )}
-            <ScrollText className="text-muted-foreground size-4" />
-            <span className="text-foreground text-sm font-medium">
+            <ScrollText className="size-4 text-muted-foreground" />
+            <span className="text-sm font-medium text-foreground">
               {t("audit.title")}
             </span>
-            <span className="text-muted-foreground ml-auto text-xs">
+            <span className="ml-auto text-xs text-muted-foreground">
               {auditLoading ? "\u2026" : audits.length}
             </span>
           </button>
@@ -448,7 +448,7 @@ export default function DevFlowDraftsPage() {
                   ))}
                 </div>
               ) : audits.length === 0 ? (
-                <p className="text-muted-foreground py-2 text-sm">
+                <p className="py-2 text-sm text-muted-foreground">
                   {t("audit.empty")}
                 </p>
               ) : (
@@ -458,9 +458,9 @@ export default function DevFlowDraftsPage() {
                     return (
                       <li
                         key={row.id}
-                        className="hover:bg-accent/40 flex flex-wrap items-center gap-2 rounded-md px-2 py-1.5 text-xs"
+                        className="flex flex-wrap items-center gap-2 rounded-md px-2 py-1.5 text-xs hover:bg-accent/40"
                       >
-                        <span className="text-foreground font-mono">
+                        <span className="font-mono text-foreground">
                           {row.action}
                         </span>
                         <Badge
@@ -475,11 +475,11 @@ export default function DevFlowDraftsPage() {
                           {statusKey ? t(`audit.${statusKey}`) : row.status}
                         </Badge>
                         {row.targetId ? (
-                          <span className="text-muted-foreground max-w-40 truncate font-mono">
+                          <span className="max-w-40 truncate font-mono text-muted-foreground">
                             {row.targetType ?? ""}#{row.targetId.slice(0, 8)}
                           </span>
                         ) : null}
-                        <span className="text-muted-foreground ml-auto">
+                        <span className="ml-auto text-muted-foreground">
                           {row.userName ?? row.repoId?.slice(0, 8) ?? "—"} ·{" "}
                           {format.dateTime(new Date(row.createdAt), "medium")}
                         </span>

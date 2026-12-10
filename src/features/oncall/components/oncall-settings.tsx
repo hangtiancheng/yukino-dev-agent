@@ -459,7 +459,7 @@ export function OncallSettings() {
         </DialogHeader>
         <div className="flex flex-col gap-1.5">
           <label
-            className="text-muted-foreground text-xs"
+            className="text-xs text-muted-foreground"
             htmlFor="admin-token"
           >
             {t("adminToken")}
@@ -548,7 +548,7 @@ export function OncallSettings() {
                 <Spinner className="size-4" />
               </div>
             ) : prompts.length === 0 ? (
-              <p className="text-muted-foreground py-3 text-center text-xs">
+              <p className="py-3 text-center text-xs text-muted-foreground">
                 {t("promptsEmpty")}
               </p>
             ) : (
@@ -558,10 +558,10 @@ export function OncallSettings() {
                   className="flex items-start justify-between gap-2 rounded-lg border px-2.5 py-2"
                 >
                   <div className="min-w-0">
-                    <div className="text-foreground truncate text-xs font-medium">
+                    <div className="truncate text-xs font-medium text-foreground">
                       {prompt.name}
                     </div>
-                    <div className="text-muted-foreground mt-0.5 line-clamp-2 text-[11px]">
+                    <div className="mt-0.5 line-clamp-2 text-[11px] text-muted-foreground">
                       {prompt.content}
                     </div>
                   </div>
@@ -589,7 +589,7 @@ export function OncallSettings() {
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="text-destructive size-6"
+                      className="size-6 text-destructive"
                       title={t("delete")}
                       onClick={() => void deletePrompt(prompt.id)}
                     >
@@ -623,7 +623,7 @@ export function OncallSettings() {
                 <Spinner className="size-4" />
               </div>
             ) : skills.length === 0 ? (
-              <p className="text-muted-foreground py-3 text-center text-xs">
+              <p className="py-3 text-center text-xs text-muted-foreground">
                 {t("skillsEmpty")}
               </p>
             ) : (
@@ -633,10 +633,10 @@ export function OncallSettings() {
                   className="flex items-start justify-between gap-2 rounded-lg border px-2.5 py-2"
                 >
                   <div className="min-w-0">
-                    <div className="text-foreground truncate text-xs font-medium">
+                    <div className="truncate text-xs font-medium text-foreground">
                       {skill.name}
                     </div>
-                    <div className="text-muted-foreground mt-0.5 line-clamp-2 text-[11px]">
+                    <div className="mt-0.5 line-clamp-2 text-[11px] text-muted-foreground">
                       {skill.description}
                     </div>
                   </div>
@@ -651,7 +651,7 @@ export function OncallSettings() {
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="text-destructive size-6"
+                      className="size-6 text-destructive"
                       title={t("delete")}
                       onClick={() => void deleteSkill(skill.id)}
                     >
@@ -680,7 +680,7 @@ export function OncallSettings() {
                     setMcpTransport(e.target.value === "http" ? "http" : "sse");
                   }}
                   className={cn(
-                    "border-border bg-background text-muted-foreground h-8 shrink-0 rounded-md border px-2 text-xs",
+                    "h-8 shrink-0 rounded-md border border-border bg-background px-2 text-xs text-muted-foreground",
                   )}
                 >
                   <option value="sse">SSE</option>
@@ -721,7 +721,7 @@ export function OncallSettings() {
                 <Spinner className="size-4" />
               </div>
             ) : connections.length === 0 ? (
-              <p className="text-muted-foreground py-3 text-center text-xs">
+              <p className="py-3 text-center text-xs text-muted-foreground">
                 {t("mcpEmpty")}
               </p>
             ) : (
@@ -731,7 +731,7 @@ export function OncallSettings() {
                   className="flex items-start justify-between gap-2 rounded-lg border px-2.5 py-2"
                 >
                   <div className="min-w-0">
-                    <div className="text-foreground flex items-center gap-1.5 truncate text-xs font-medium">
+                    <div className="flex items-center gap-1.5 truncate text-xs font-medium text-foreground">
                       {connection.name}
                       <Badge
                         variant="outline"
@@ -751,11 +751,11 @@ export function OncallSettings() {
                         {connection.lastCheckStatus}
                       </Badge>
                     </div>
-                    <div className="text-muted-foreground mt-0.5 truncate text-[11px]">
+                    <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
                       {connection.url}
                     </div>
                     {connection.lastToolNames.length > 0 && (
-                      <div className="text-muted-foreground mt-0.5 truncate text-[11px]">
+                      <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
                         {t("mcpTools")}: {connection.lastToolNames.join(", ")}
                       </div>
                     )}
@@ -784,7 +784,7 @@ export function OncallSettings() {
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="text-destructive size-6"
+                      className="size-6 text-destructive"
                       title={t("delete")}
                       onClick={() => void deleteMcp(connection.id)}
                     >

@@ -15,7 +15,7 @@ export const Slider = createComponentImplementation(SliderApi, ({ props }) => {
     <Field data-invalid={hasError || undefined}>
       <div className="flex items-center justify-between">
         {props.label && <FieldLabel>{props.label}</FieldLabel>}
-        <span className="text-muted-foreground text-xs">{value}</span>
+        <span className="text-xs text-muted-foreground">{value}</span>
       </div>
       <UISlider
         min={min}
