@@ -1,0 +1,646 @@
+import {
+  BellRing,
+  Clock,
+  RefreshCw,
+  Siren,
+  Stethoscope,
+  X,
+} from "lucide-react";
+import { motion } from "motion/react";
+import { useCallback, useEffect, useState } from "react";
+import { useFormatter, useTranslations } from "use-intl";
+import { z } from "zod/v4";
+
+import Markdown from "@/components/markdown";
+import { Button } from "@/components/ui/button";
+import { useOnCallChat } from "@/features/oncall/components/chat-provider";
+import { cn } from "@/lib/utils";
+
+const alertSchema = z.object({
+  alert_name: z.string(),
+  description: z.string(),
+  state: z.string(),
+  active_at: z.string(),
+  duration: z.string(),
+  service: z.string(),
+  severity: z.string(),
+  labels: z.record(z.string(), z.string()),
+  annotations: z.record(z.string(), z.string()),
+  context_url: z.string(),
+  fingerprint: z.string(),
+  source: z.string(),
+});
+type AlertItem = z.infer<typeof alertSchema>;
+
+const activeAlertsResponseSchema = z.object({
+  message: z.string(),
+  data: z
+    .object({
+      items: z.array(alertSchema).default([]),
+      sourceErrors: z
+        .array(z.object({ source: z.string(), error: z.string() }))
+        .default([]),
+    })
+    .nullish(),
+});
+
+const runSummarySchema = z.object({
+  id: z.string(),
+  query: z.string(),
+  status: z.string(),
+  alertName: z.string().nullable(),
+  reportExcerpt: z.string(),
+  startedAt: z.string(),
+  endedAt: z.string().nullable(),
+});
+type RunSummary = z.infer<typeof runSummarySchema>;
+
+const runsResponseSchema = z.object({
+  message: z.string(),
+  data: z.object({ items: z.array(runSummarySchema).default([]) }).nullish(),
+});
+
+const caseSchema = z.object({
+  id: z.string(),
+  hash: z.string(),
+  title: z.string(),
+  alertName: z.string(),
+  summary: z.string(),
+  fileName: z.string(),
+  createdAt: z.string(),
+});
+type CaseItem = z.infer<typeof caseSchema>;
+
+const casesResponseSchema = z.object({
+  message: z.string(),
+  data: z.object({ items: z.array(caseSchema).default([]) }).nullish(),
+});
+
+const runEventSchema = z.object({
+  type: z.string(),
+  index: z.number().optional(),
+  step: z.string().optional(),
+  output: z.string().optional(),
+  steps: z.array(z.string()).optional(),
+  done: z.boolean().optional(),
+  remaining: z.array(z.string()).optional(),
+  error: z.string().optional(),
+});
+type RunEvent = z.infer<typeof runEventSchema>;
+
+const runDetailDataSchema = z.object({
+  id: z.string(),
+  status: z.string(),
+  alertName: z.string().nullable(),
+  report: z.string(),
+  error: z.string().nullish(),
+  events: z.array(runEventSchema).default([]),
+});
+const runDetailResponseSchema = z.object({
+  message: z.string(),
+  data: runDetailDataSchema.nullish(),
+});
+
+function RunTimelineEvent({ event }: { event: RunEvent }) {
+  const t = useTranslations("oncallOps");
+  if (event.type === "plan_created") {
+    const steps = event.steps ?? [];
+    return (
+      <div className="text-xs">
+        <span className="text-muted-foreground">
+          {t("progressPlan", { count: steps.length })}
+        </span>
+        <ol className="mt-0.5 list-decimal pl-4 text-muted-foreground">
+          {steps.map((step, i) => (
+            <li key={i} className="truncate">
+              {step}
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
+  if (event.type === "step_start") {
+    return (
+      <div className="truncate text-xs text-muted-foreground">
+        {t("progressStep", {
+          index: (event.index ?? 0) + 1,
+          step: event.step ?? "",
+        })}
+      </div>
+    );
+  }
+  if (event.type === "step_done") {
+    return (
+      <div className="text-xs">
+        <div className="text-muted-foreground">
+          {t("progressStepDone", { index: (event.index ?? 0) + 1 })}
+        </div>
+        {event.output ? (
+          <pre className="mt-0.5 max-h-24 overflow-auto rounded bg-muted/50 px-2 py-1 text-[11px] whitespace-pre-wrap text-foreground/80">
+            {event.output}
+          </pre>
+        ) : null}
+      </div>
+    );
+  }
+  if (event.type === "replan") {
+    return (
+      <div className="text-xs text-muted-foreground">
+        {event.done
+          ? t("progressReplanDone")
+          : t("progressReplan", { count: (event.remaining ?? []).length })}
+      </div>
+    );
+  }
+  if (event.type === "error") {
+    return <div className="text-xs text-destructive">{event.error}</div>;
+  }
+  return null;
+}
+
+const SEVERITY_CLASSES: Record<string, string> = {
+  critical: "bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300",
+  warning: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
+  info: "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300",
+};
+
+const STATUS_CLASSES: Record<string, string> = {
+  running: "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300",
+  success:
+    "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
+  exhausted:
+    "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
+  failed: "bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300",
+};
+
+type Tab = "alerts" | "runs" | "cases";
+
+export default function ActiveAlertsPanel() {
+  const {
+    isStreaming,
+    reportRevision,
+    diagnosing,
+    diagnoseProgress,
+    triggerAIOps,
+  } = useOnCallChat();
+  const t = useTranslations("oncallOps");
+  const format = useFormatter();
+  const [open, setOpen] = useState(diagnosing !== null);
+  const [tab, setTab] = useState<Tab>("alerts");
+  const [alerts, setAlerts] = useState<AlertItem[]>([]);
+  const [sourceErrors, setSourceErrors] = useState<
+    { source: string; error: string }[]
+  >([]);
+  const [alertsError, setAlertsError] = useState(false);
+  const [alertsLoading, setAlertsLoading] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [runs, setRuns] = useState<RunSummary[]>([]);
+  const [runsLoading, setRunsLoading] = useState(false);
+  const [expandedRunId, setExpandedRunId] = useState<string | null>(null);
+  const [runDetail, setRunDetail] = useState<z.infer<
+    typeof runDetailDataSchema
+  > | null>(null);
+  const [runDetailLoading, setRunDetailLoading] = useState(false);
+
+  const [cases, setCases] = useState<CaseItem[]>([]);
+  const [casesLoading, setCasesLoading] = useState(false);
+  const [expandedCaseId, setExpandedCaseId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      setAlertsLoading(true);
+      try {
+        const resp = await fetch("/api/active_alerts");
+        const parsed = activeAlertsResponseSchema.safeParse(await resp.json());
+        if (cancelled) {
+          return;
+        }
+        if (parsed.success && parsed.data.data != null) {
+          setAlerts(parsed.data.data.items);
+          setSourceErrors(parsed.data.data.sourceErrors);
+          setAlertsError(false);
+        } else {
+          setAlerts([]);
+          setSourceErrors([]);
+          setAlertsError(true);
+        }
+      } catch {
+        if (cancelled) {
+          return;
+        }
+        setAlerts([]);
+        setSourceErrors([]);
+        setAlertsError(true);
+      } finally {
+        if (!cancelled) {
+          setAlertsLoading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [open, reloadKey, reportRevision]);
+
+  useEffect(() => {
+    if (!open || tab !== "runs") {
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      setRunsLoading(true);
+      try {
+        const resp = await fetch("/api/ai_ops/runs");
+        const parsed = runsResponseSchema.safeParse(await resp.json());
+        if (cancelled) {
+          return;
+        }
+        setRuns(parsed.success ? (parsed.data.data?.items ?? []) : []);
+      } catch {
+        if (!cancelled) {
+          setRuns([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setRunsLoading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [open, tab, reloadKey, reportRevision]);
+
+  useEffect(() => {
+    if (!open || tab !== "cases") {
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      setCasesLoading(true);
+      try {
+        const resp = await fetch("/api/diagnostic_cases");
+        const parsed = casesResponseSchema.safeParse(await resp.json());
+        if (cancelled) {
+          return;
+        }
+        setCases(parsed.success ? (parsed.data.data?.items ?? []) : []);
+      } catch {
+        if (!cancelled) {
+          setCases([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setCasesLoading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [open, tab, reloadKey, reportRevision]);
+
+  const openRun = useCallback(
+    async (id: string) => {
+      if (expandedRunId === id) {
+        setExpandedRunId(null);
+        setRunDetail(null);
+        return;
+      }
+      setExpandedRunId(id);
+      setRunDetail(null);
+      setRunDetailLoading(true);
+      try {
+        const resp = await fetch(`/api/ai_ops/runs/${id}`);
+        const parsed = runDetailResponseSchema.safeParse(await resp.json());
+        setRunDetail(parsed.success ? (parsed.data.data ?? null) : null);
+      } catch {
+        setRunDetail(null);
+      } finally {
+        setRunDetailLoading(false);
+      }
+    },
+    [expandedRunId],
+  );
+
+  return (
+    <div className="pointer-events-none fixed right-4 bottom-4 z-20 flex flex-col items-end gap-2">
+      {open && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          className="pointer-events-auto flex max-h-[70svh] w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-lift"
+        >
+          <div className="border-b px-3 py-2">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <BellRing className="size-4 text-primary" />
+                <span className="text-sm font-semibold text-foreground">
+                  {t("title")}
+                </span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="size-7"
+                  onClick={() => {
+                    setReloadKey((k) => k + 1);
+                  }}
+                  title={t("refresh")}
+                >
+                  <RefreshCw className="size-3.5" />
+                </Button>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="size-7"
+                  onClick={() => {
+                    setOpen(false);
+                  }}
+                  title={t("close")}
+                >
+                  <X className="size-3.5" />
+                </Button>
+              </div>
+            </div>
+            <div className="mt-1.5 flex gap-1">
+              {(["alerts", "runs", "cases"] as const).map((key) => (
+                <Button
+                  key={key}
+                  size="sm"
+                  variant={tab === key ? "secondary" : "ghost"}
+                  className="h-7 px-2 text-xs"
+                  onClick={() => {
+                    setTab(key);
+                  }}
+                >
+                  {key === "alerts"
+                    ? t("alertsTab")
+                    : key === "runs"
+                      ? t("runsTab")
+                      : t("casesTab")}
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2">
+            {tab === "alerts" ? (
+              <div className="flex flex-col gap-2">
+                {sourceErrors.length > 0 && (
+                  <div className="rounded-md border border-amber-300 bg-amber-50 px-2 py-1.5 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+                    <div className="font-medium">{t("sourceErrors")}</div>
+                    {sourceErrors.map((e) => (
+                      <div key={e.source} className="truncate">
+                        {e.source}: {e.error}
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {alertsError && (
+                  <div className="rounded-md border px-2 py-1.5 text-xs text-muted-foreground">
+                    {t("alertsUnavailable")}
+                  </div>
+                )}
+                {alertsLoading && (
+                  <div className="py-6 text-center text-xs text-muted-foreground">
+                    {t("loading")}
+                  </div>
+                )}
+                {!alertsLoading && !alertsError && alerts.length === 0 && (
+                  <div className="py-6 text-center text-xs text-muted-foreground">
+                    {t("noAlerts")}
+                  </div>
+                )}
+                {alerts.map((alert) => (
+                  <div
+                    key={`${alert.source}:${alert.fingerprint}`}
+                    className="rounded-lg border px-2.5 py-2"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-medium text-foreground">
+                          {alert.alert_name}
+                        </div>
+                        <div className="mt-0.5 text-xs text-muted-foreground">
+                          {alert.service} · {alert.duration}
+                        </div>
+                      </div>
+                      <span
+                        className={cn(
+                          "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium",
+                          SEVERITY_CLASSES[alert.severity] ??
+                            "bg-muted text-muted-foreground",
+                        )}
+                      >
+                        {alert.severity}
+                      </span>
+                    </div>
+                    {alert.description !== "" && (
+                      <div className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                        {alert.description}
+                      </div>
+                    )}
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="h-6 px-2 text-xs"
+                        disabled={isStreaming}
+                        onClick={() => void triggerAIOps(alert)}
+                      >
+                        {diagnosing === alert.alert_name ? (
+                          <RefreshCw className="size-3 animate-spin" />
+                        ) : (
+                          <Stethoscope className="size-3" />
+                        )}
+                        <span>{t("diagnose")}</span>
+                      </Button>
+                      {alert.context_url !== "" && (
+                        <a
+                          href={alert.context_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-xs text-primary underline-offset-2 hover:underline"
+                        >
+                          {t("context")}
+                        </a>
+                      )}
+                    </div>
+                    {diagnosing === alert.alert_name &&
+                      diagnoseProgress.length > 0 && (
+                        <div className="mt-1.5 flex flex-col gap-0.5 rounded-md bg-muted/60 px-2 py-1.5 text-[11px] leading-snug text-muted-foreground">
+                          {diagnoseProgress.map((line, i) => (
+                            <div key={i} className="truncate">
+                              {line}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                  </div>
+                ))}
+              </div>
+            ) : tab === "runs" ? (
+              <div className="flex flex-col gap-2">
+                {runsLoading && (
+                  <div className="py-6 text-center text-xs text-muted-foreground">
+                    {t("loading")}
+                  </div>
+                )}
+                {!runsLoading && runs.length === 0 && (
+                  <div className="py-6 text-center text-xs text-muted-foreground">
+                    {t("runsEmpty")}
+                  </div>
+                )}
+                {runs.map((run) => (
+                  <div key={run.id} className="rounded-lg border px-2.5 py-2">
+                    <Button
+                      variant="ghost"
+                      size="row"
+                      type="button"
+                      className="flex items-start justify-between gap-2"
+                      onClick={() => void openRun(run.id)}
+                    >
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-medium text-foreground">
+                          {run.alertName ?? t("genericRun")}
+                        </div>
+                        <div className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                          <Clock className="size-3" />
+                          {format.dateTime(new Date(run.startedAt), "short")}
+                        </div>
+                      </div>
+                      <span
+                        className={cn(
+                          "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium",
+                          STATUS_CLASSES[run.status] ??
+                            "bg-muted text-muted-foreground",
+                        )}
+                      >
+                        {run.status}
+                      </span>
+                    </Button>
+                    {expandedRunId === run.id && (
+                      <div className="mt-2 border-t pt-2">
+                        {runDetailLoading && (
+                          <div className="py-3 text-center text-xs text-muted-foreground">
+                            {t("loading")}
+                          </div>
+                        )}
+                        {!runDetailLoading && runDetail === null && (
+                          <div className="py-3 text-center text-xs text-muted-foreground">
+                            {t("runDetailUnavailable")}
+                          </div>
+                        )}
+                        {!runDetailLoading && runDetail !== null && (
+                          <>
+                            {runDetail.events.length > 0 && (
+                              <div className="mb-3">
+                                <div className="mb-1.5 text-xs font-medium text-muted-foreground">
+                                  {t("runTimeline")}
+                                </div>
+                                <div className="flex flex-col gap-1.5">
+                                  {runDetail.events.map((ev, i) => (
+                                    <RunTimelineEvent key={i} event={ev} />
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                            {runDetail.report !== "" ? (
+                              <Markdown
+                                content={runDetail.report}
+                                className="max-w-none text-xs leading-relaxed wrap-break-word text-foreground"
+                              />
+                            ) : (
+                              <div className="py-2 text-xs text-muted-foreground">
+                                {runDetail.error ?? t("noReport")}
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-col gap-2">
+                {casesLoading && (
+                  <div className="py-6 text-center text-xs text-muted-foreground">
+                    {t("loading")}
+                  </div>
+                )}
+                {!casesLoading && cases.length === 0 && (
+                  <div className="py-6 text-center text-xs text-muted-foreground">
+                    {t("casesEmpty")}
+                  </div>
+                )}
+                {cases.map((item) => (
+                  <div key={item.id} className="rounded-lg border px-2.5 py-2">
+                    <Button
+                      variant="ghost"
+                      size="row"
+                      type="button"
+                      className="flex items-start justify-between gap-2"
+                      onClick={() => {
+                        setExpandedCaseId(
+                          expandedCaseId === item.id ? null : item.id,
+                        );
+                      }}
+                    >
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-medium text-foreground">
+                          {item.title}
+                        </div>
+                        <div className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                          <Clock className="size-3" />
+                          {format.dateTime(new Date(item.createdAt), "short")}
+                        </div>
+                      </div>
+                      {item.alertName !== "" && (
+                        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                          {item.alertName}
+                        </span>
+                      )}
+                    </Button>
+                    {expandedCaseId === item.id && (
+                      <div className="mt-2 border-t pt-2 text-xs text-muted-foreground">
+                        {item.summary}
+                        <div className="mt-1 font-mono text-[10px] opacity-70">
+                          {item.fileName}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </motion.div>
+      )}
+      <Button
+        size="icon"
+        variant={open ? "default" : "secondary"}
+        className="pointer-events-auto relative size-11 rounded-full shadow-lift"
+        onClick={() => {
+          setOpen((v) => !v);
+        }}
+        title={t("title")}
+        aria-expanded={open}
+      >
+        <Siren className="size-5" />
+        {!open && alerts.length > 0 && (
+          <span className="absolute -top-1 -right-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-semibold text-white ring-2 ring-card">
+            {alerts.length}
+          </span>
+        )}
+      </Button>
+    </div>
+  );
+}

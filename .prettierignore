@@ -1,0 +1,7 @@
+.cache/
+.nitro/
+.output/
+.tanstack/
+data/workspaces/
+generated/
+src/routeTree.gen.ts

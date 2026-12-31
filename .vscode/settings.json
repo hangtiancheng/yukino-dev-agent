@@ -1,0 +1,6 @@
+{
+  "cSpell.words": ["oncall"],
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
+}
